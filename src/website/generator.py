@@ -891,6 +891,8 @@ class WebsiteGenerator:
                 
                 # Tracking Rik occurrences for unique anchors
                 rik_occurrence_map = defaultdict(int)
+                # Track previous Sama's Rik keys so SB pill appears once per Rik+Samam group
+                prev_bhashyam_keys = set()
 
                 # Build Sama entries
                 sama_entries = ""
@@ -927,9 +929,14 @@ class WebsiteGenerator:
                             clean_meta = re.sub(r'\s*[|॥।]+\s*', ' ॥ ', clean_meta)
                             rik_metadata_html = f'<div class="rik-metadata">॥ {clean_meta} ॥</div>'
                     
-                    # Rik text & in-place Sayana Bhashyam trigger + pane
+                    # Rik text & in-place Sayana Bhashyam trigger + pane (once per Rik+Samam group)
                     rik_html = ""
                     bhashyam_pane_html = ""
+                    cur_bhashyam_keys = {
+                        (ref.get('excel_grn'), ref.get('ksv_num'))
+                        for ref in (getattr(sama, 'bhashyam_refs', []) or [])
+                        if ref.get('ksv_num') is not None
+                    }
                     if sama.rik_text and getattr(self, 'has_riks', True):
                         formatted_rik, _ = format_rik_text_html(sama.rik_text, current_footnotes_dict, kandah_counter, kandah_seen_footnotes, kandah_all_footnotes)
                         bhashyam_buttons = []
@@ -937,6 +944,9 @@ class WebsiteGenerator:
                             for ref in (getattr(sama, 'bhashyam_refs', []) or []):
                                 ksv_num = ref.get('ksv_num')
                                 if ksv_num is None:
+                                    continue
+                                ref_key = (ref.get('excel_grn'), ksv_num)
+                                if ref_key in prev_bhashyam_keys:
                                     continue
                                 rv_ref = ref.get('rv_ref', '')
                                 rv_badge = f" • RV {rv_ref}" if rv_ref else ""
@@ -963,6 +973,7 @@ class WebsiteGenerator:
                             {bhashyam_bar_html}
                         </div>
                         {bhashyam_pane_html}'''
+                    prev_bhashyam_keys = cur_bhashyam_keys
                     
                     # Sama title and metadata (displayed above Sama/Mantra text - in green)
                     sama_header_items = []
