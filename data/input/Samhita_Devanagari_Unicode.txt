@@ -1,6 +1,6 @@
 जैमिनीयसामवेद संहिता
 
-Version 3.37 26-11-2026 21:41:28
+Version 3.38 30-11-2026 17:23:00
 
 # Start of SuperSection Title -- supersection_1 ## DO NOT EDIT
 आग्नेयपाठः
@@ -83,7 +83,7 @@ Version 3.37 26-11-2026 21:41:28
 ।। भारद्वाजो बार्हस्पत्योऽग्निर्गायत्री ।।
 # End of Rik Metadata -- subsection_6 ## DO NOT EDIT
 # Start of Rik Text -- subsection_6 ## DO NOT EDIT
-अग्निर्वृ(1)णि(1)जङ्घनात् । द्रविणास्यु(4)र्वीपन्या(2)या । सामी(2)द्धश्शुक्रा(2)आहूतः ॥ ४ ॥
+अग्निर्वृ(1)त्रा(2)णि(1)जङ्घनात् । द्रविणास्यु(4)र्वीपन्या(2)या । सामी(2)द्धश्शुक्रा(2)आहूतः ॥ ४ ॥
 # End of Rik Text -- subsection_6 ## DO NOT EDIT
 
 # Start of SubSection Title -- subsection_6 ## DO NOT EDIT

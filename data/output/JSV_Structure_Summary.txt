@@ -1,6 +1,6 @@
 ================================================================================
-JAIMINEEYA SAMAVEDA SAMHITA - STRUCTURE SUMMARY (v3.73)
-Generated: 14-11-2026 16:31:05
+JAIMINEEYA SAMAVEDA SAMHITA - STRUCTURE SUMMARY (v3.38)
+Generated: 30-11-2026 17:23:31
 ================================================================================
 
 Counts from JSON output (used by both website and PDF generation)
