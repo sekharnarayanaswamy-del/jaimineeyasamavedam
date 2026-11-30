@@ -30,6 +30,7 @@ class Sama:
     rik_chandas: str = ""
     rik_classifications: List[Dict] = field(default_factory=list)
     rik_ids: List[int] = field(default_factory=list)  # Relative Rik IDs in Kandah
+    bhashyam_refs: List[Dict] = field(default_factory=list)  # KSV Sayana Bhashyam refs per Rik
 
 
 @dataclass

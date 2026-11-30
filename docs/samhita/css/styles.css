@@ -753,6 +753,243 @@ background: var(--bg-sidebar);
     text-align: center;
 }
 
+.rik-bhashyam-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed rgba(139, 90, 43, 0.25);
+}
+
+.bhashyam-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.8rem;
+    border: 1px solid #C8B48A;
+    border-radius: 999px;
+    background: #FFFDF7;
+    color: #5D4037;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.bhashyam-toggle-btn:hover {
+    background: #F5ECD8;
+    border-color: var(--primary-gold);
+    color: #3E2723;
+}
+
+.bhashyam-toggle-btn[aria-expanded="true"] {
+    background: #2E6B5E;
+    border-color: #2E6B5E;
+    color: #FFFFFF;
+}
+
+.bhashyam-toggle-btn .sanskrit-text {
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.bhashyam-btn-meta {
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+/* In-Place Sayana Bhashyam Commentary Pane */
+.bhashyam-pane {
+    background: #F4F7F4;
+    border-left: 4px solid #2E6B5E;
+    border-radius: 0 8px 8px 0;
+    padding: var(--spacing-md) var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    box-shadow: 0 2px 8px rgba(44, 44, 44, 0.05);
+}
+
+.bhashyam-pane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(46, 107, 94, 0.2);
+}
+
+.bhashyam-pane-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.bhashyam-title-sa {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1F4E45;
+    line-height: 1.3;
+}
+
+.bhashyam-title-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #4B635E;
+    font-weight: 500;
+}
+
+.bhashyam-close-btn {
+    background: transparent;
+    border: 1px solid rgba(46, 107, 94, 0.25);
+    border-radius: 4px;
+    color: #2E6B5E;
+    width: 28px;
+    height: 28px;
+    line-height: 1;
+    cursor: pointer;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.bhashyam-close-btn:hover {
+    background: rgba(46, 107, 94, 0.1);
+}
+
+.bhashyam-section {
+    margin-bottom: 0.85rem;
+}
+
+.bhashyam-section:last-of-type {
+    margin-bottom: 0.4rem;
+}
+
+.bhashyam-section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2E6B5E;
+    margin-bottom: 0.3rem;
+}
+
+.bhashyam-english-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: #2C2C2C;
+    margin: 0;
+}
+
+.bhashyam-translation-item {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(46, 107, 94, 0.14);
+    border-radius: 6px;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.bhashyam-translation-item:last-child {
+    margin-bottom: 0;
+}
+
+.bhashyam-translation-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.bhashyam-translation-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #1F4E45;
+}
+
+.bhashyam-translation-badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #4B635E;
+    background: rgba(46, 107, 94, 0.1);
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+}
+
+.bhashyam-sanskrit-wrap.is-collapsed {
+    max-height: 9.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.bhashyam-sanskrit-wrap.is-collapsed::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2.5rem;
+    background: linear-gradient(transparent, #F4F7F4);
+    pointer-events: none;
+}
+
+.bhashyam-sanskrit-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.12rem;
+    line-height: 1.9;
+    color: #1F2937;
+    margin: 0 0 0.45rem 0;
+}
+
+.bhashyam-expand-btn {
+    background: transparent;
+    border: none;
+    color: #2E6B5E;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.2rem 0;
+}
+
+.bhashyam-expand-btn:hover {
+    text-decoration: underline;
+}
+
+.bhashyam-source-note {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: #5C6B67;
+    margin-top: 0.25rem;
+}
+
+.bhashyam-pane-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.65rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(46, 107, 94, 0.15);
+}
+
+.bhashyam-ext-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #2E6B5E;
+    text-decoration: none;
+}
+
+.bhashyam-ext-link:hover {
+    text-decoration: underline;
+}
+
 /* Mantra Text Box */
 .mantra-box {
     background: var(--bg-verse);

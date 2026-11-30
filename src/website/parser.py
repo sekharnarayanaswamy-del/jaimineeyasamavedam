@@ -127,6 +127,7 @@ class JSVParser:
                         s.rik_devata = sub_data.get('rik_devata', '')
                         s.rik_chandas = sub_data.get('rik_chandas', '')
                         s.rik_classifications = sub_data.get('rik_classifications', [])
+                        s.bhashyam_refs = sub_data.get('bhashyam_refs', [])
                         s.rik_ids = sub_data.get('rik_ids', [])
                         if not s.rik_ids and sub_data.get('rik_id'):
                             s.rik_ids = [sub_data.get('rik_id')]

@@ -179,6 +179,7 @@ class WebsiteGenerator:
         self._generate_css()
         self._generate_js()
         self._generate_search_index()
+        self._generate_bhashyam_data()
         self._generate_homepage()
         self._generate_indices()
         self._generate_kandah_pages()
@@ -232,6 +233,40 @@ class WebsiteGenerator:
 
     def _generate_search_index(self):
         generate_search_index_file(self.parvas, self.output_dir, self.has_riks, self.has_samams, self.has_metadata)
+
+    def _generate_bhashyam_data(self):
+        """Emit compact JS bundle of Sayana Bhashyam & English meanings for referenced KSV Riks."""
+        if not getattr(self, 'has_riks', True) or not getattr(self, 'has_metadata', True) or self.mode == 'collection':
+            return
+        bhashyam_path = Path(__file__).resolve().parents[2] / 'data' / 'corpora' / 'bhashyam' / 'sayana_bhashyam.json'
+        if not bhashyam_path.exists():
+            return
+        try:
+            with open(bhashyam_path, 'r', encoding='utf-8') as f:
+                raw_data = json.load(f)
+        except Exception as exc:
+            print(f"  [WARN] Could not load Sayana Bhashyam data: {exc}")
+            return
+
+        all_entries = raw_data.get('entries', {})
+        referenced_ksv = set()
+        for parva in self.parvas:
+            for kandah in parva.kandahs:
+                for sama in kandah.samas:
+                    for ref in getattr(sama, 'bhashyam_refs', []) or []:
+                        if ref.get('ksv_num') is not None:
+                            referenced_ksv.add(str(ref['ksv_num']))
+
+        subset = {}
+        for k in sorted(referenced_ksv, key=lambda x: int(x)):
+            if k in all_entries:
+                subset[k] = all_entries[k]
+
+        out_file = self.output_dir / 'sayana_bhashyam.js'
+        js_payload = f"window.JSV_SAYANA_BHASHYAM = {json.dumps(subset, ensure_ascii=False)};\n"
+        with open(out_file, 'w', encoding='utf-8') as f:
+            f.write(js_payload)
+        print(f"  Generated sayana_bhashyam.js ({len(subset)} KSV entries)")
 
     def _get_html_head(self, title: str, depth: int = 0) -> str:
         """Generate HTML head section"""
@@ -892,15 +927,42 @@ class WebsiteGenerator:
                             clean_meta = re.sub(r'\s*[|॥।]+\s*', ' ॥ ', clean_meta)
                             rik_metadata_html = f'<div class="rik-metadata">॥ {clean_meta} ॥</div>'
                     
-                    # Rik text
+                    # Rik text & in-place Sayana Bhashyam trigger + pane
                     rik_html = ""
+                    bhashyam_pane_html = ""
                     if sama.rik_text and getattr(self, 'has_riks', True):
                         formatted_rik, _ = format_rik_text_html(sama.rik_text, current_footnotes_dict, kandah_counter, kandah_seen_footnotes, kandah_all_footnotes)
+                        bhashyam_buttons = []
+                        if self.mode != 'collection' and getattr(self, 'has_metadata', True):
+                            for ref in (getattr(sama, 'bhashyam_refs', []) or []):
+                                ksv_num = ref.get('ksv_num')
+                                if ksv_num is None:
+                                    continue
+                                rv_ref = ref.get('rv_ref', '')
+                                rv_badge = f" • RV {rv_ref}" if rv_ref else ""
+                                rik_lbl = f"ऋक् {ref['rik_id']} • " if (len(sama.bhashyam_refs) > 1 and ref.get('rik_id')) else ""
+                                bhashyam_buttons.append(
+                                    f'<button type="button" class="bhashyam-toggle-btn" '
+                                    f'data-ksv-num="{ksv_num}" aria-expanded="false" '
+                                    f'title="View Sāyaṇa Bhāṣyam & English Meaning (KSV #{ksv_num})">'
+                                    f'<span class="bhashyam-btn-icon" aria-hidden="true">📖</span> '
+                                    f'<span class="sanskrit-text">{rik_lbl}सायणभाष्यम्</span> '
+                                    f'<span class="bhashyam-btn-meta">(KSV #{ksv_num}{rv_badge})</span>'
+                                    f'</button>'
+                                )
+                        bhashyam_bar_html = (
+                            f'<div class="rik-bhashyam-bar">{"".join(bhashyam_buttons)}</div>'
+                            if bhashyam_buttons else ""
+                        )
+                        if bhashyam_buttons:
+                            bhashyam_pane_html = '<div class="bhashyam-pane" hidden></div>'
                         rik_html = f'''
                         <div class="rik-box">
                             {rik_metadata_html}
                             <div class="rik-text sanskrit-text">{formatted_rik}</div>
-                        </div>'''
+                            {bhashyam_bar_html}
+                        </div>
+                        {bhashyam_pane_html}'''
                     
                     # Sama title and metadata (displayed above Sama/Mantra text - in green)
                     sama_header_items = []
@@ -1199,6 +1261,7 @@ class WebsiteGenerator:
     </div>
     <div class="search-overlay" id="search-overlay"></div>
     <script src="../../search-index.js"></script>
+    {f'<script src="../../sayana_bhashyam.js?v={int(datetime.now().timestamp())}"></script>' if (getattr(self, 'has_riks', True) and getattr(self, 'has_metadata', True) and self.mode != 'collection') else ''}
     <script src="../../js/main.js?v={int(datetime.now().timestamp())}"></script>
 </body>
 </html>'''
