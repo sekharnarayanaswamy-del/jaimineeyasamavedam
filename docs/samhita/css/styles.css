@@ -432,9 +432,52 @@ background: var(--bg-sidebar);
 .top-nav {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 1.5rem;
     margin-bottom: var(--spacing-md);
     font-family: var(--font-heading);
+}
+
+.gloss-lang-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #FFFDF7;
+    border: 1px solid #C8B48A;
+    border-radius: 999px;
+    padding: 0.15rem 0.25rem 0.15rem 0.65rem;
+    margin-right: auto;
+}
+
+.gloss-lang-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #5D4037;
+    margin-right: 0.2rem;
+}
+
+.gloss-lang-btn {
+    border: none;
+    background: transparent;
+    color: #5D4037;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.gloss-lang-btn:hover {
+    background: #F5ECD8;
+}
+
+.gloss-lang-btn.active {
+    background: #2E6B5E;
+    color: #FFFFFF;
 }
 
 .top-nav a {
@@ -881,6 +924,14 @@ background: var(--bg-sidebar);
     font-family: 'Inter', sans-serif;
     font-size: 0.96rem;
     line-height: 1.62;
+    color: #2C2C2C;
+    margin: 0;
+}
+
+.bhashyam-hindi-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.08rem;
+    line-height: 1.75;
     color: #2C2C2C;
     margin: 0;
 }

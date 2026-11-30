@@ -507,7 +507,22 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // In-place Sayana Bhashyam Commentary Pane
+    // In-place Sayana Bhashyam Commentary Pane + Global Gloss Language (EN / HI)
+    const GLOSS_LANG_KEY = 'jsv_gloss_lang';
+    let currentGlossLang = 'en';
+    try {
+        const savedLang = localStorage.getItem(GLOSS_LANG_KEY);
+        if (savedLang === 'en' || savedLang === 'hi') currentGlossLang = savedLang;
+    } catch (e) {}
+
+    const syncGlossLangButtons = () => {
+        document.querySelectorAll('.gloss-lang-btn').forEach(btn => {
+            const isActive = btn.getAttribute('data-gloss-lang') === currentGlossLang;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+    };
+
     const renderBhashyamPane = (pane, ksvNum, entry) => {
         pane.innerHTML = '';
 
@@ -548,27 +563,31 @@ document.addEventListener('DOMContentLoaded', function() {
         header.appendChild(closeBtn);
         pane.appendChild(header);
 
-        // 1. English Meanings Section (Wilson / Literal / Griffith)
+        // 1. Translations & AI-Assisted Gloss Section (Wilson / Literal EN or HI / Griffith)
         const enItems = [];
         if (entry.wilson_meaning) {
             enItems.push({
                 label: 'H.H. Wilson (after Sāyaṇa)',
                 text: entry.wilson_meaning,
-                badge: 'Traditional'
+                badge: 'Traditional',
+                isDeva: false
             });
         }
-        if (entry.literal_meaning) {
+        if (entry.literal_meaning || entry.literal_meaning_hi) {
+            const useHindi = currentGlossLang === 'hi' && entry.literal_meaning_hi;
             enItems.push({
-                label: 'Literal English (Sāyaṇa & Padapāṭha)',
-                text: entry.literal_meaning,
-                badge: 'AI-Assisted Gloss'
+                label: useHindi ? 'भावार्थः (सायणभाष्य-पदपाठाधारितः)' : 'Literal English (Sāyaṇa & Padapāṭha)',
+                text: useHindi ? entry.literal_meaning_hi : (entry.literal_meaning || entry.literal_meaning_hi),
+                badge: useHindi ? 'AI-Assisted Gloss · हिन्दी' : 'AI-Assisted Gloss · EN',
+                isDeva: Boolean(useHindi)
             });
         }
         if (entry.english_meaning) {
             enItems.push({
                 label: entry.english_source || 'Ralph T. H. Griffith',
                 text: entry.english_meaning,
-                badge: 'Poetic'
+                badge: 'Poetic',
+                isDeva: false
             });
         }
 
@@ -578,7 +597,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const enLbl = document.createElement('div');
             enLbl.className = 'bhashyam-section-label';
-            enLbl.textContent = enItems.length > 1 ? 'English Translations & Literal Meaning' : 'English Meaning';
+            enLbl.textContent = enItems.length > 1 ? 'Translations & Literal Meaning' : 'English Meaning';
             enSec.appendChild(enLbl);
 
             enItems.forEach(item => {
@@ -589,7 +608,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 metaRow.className = 'bhashyam-translation-meta';
 
                 const nameSpan = document.createElement('span');
-                nameSpan.className = 'bhashyam-translation-name';
+                nameSpan.className = item.isDeva ? 'bhashyam-translation-name sanskrit-text' : 'bhashyam-translation-name';
                 nameSpan.textContent = item.label;
                 metaRow.appendChild(nameSpan);
 
@@ -603,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 card.appendChild(metaRow);
 
                 const enText = document.createElement('p');
-                enText.className = 'bhashyam-english-text';
+                enText.className = item.isDeva ? 'bhashyam-hindi-text sanskrit-text' : 'bhashyam-english-text';
                 enText.textContent = item.text;
                 card.appendChild(enText);
 
@@ -717,6 +736,28 @@ document.addEventListener('DOMContentLoaded', function() {
             pane.setAttribute('data-active-ksv', ksvNum);
             pane.hidden = false;
             this.setAttribute('aria-expanded', 'true');
+        });
+    });
+
+    syncGlossLangButtons();
+    document.querySelectorAll('.gloss-lang-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const lang = this.getAttribute('data-gloss-lang');
+            if (lang !== 'en' && lang !== 'hi') return;
+            currentGlossLang = lang;
+            try {
+                localStorage.setItem(GLOSS_LANG_KEY, lang);
+            } catch (e) {}
+            syncGlossLangButtons();
+
+            // Re-render any currently open Bhashyam panes live
+            const data = window.JSV_SAYANA_BHASHYAM || {};
+            document.querySelectorAll('.bhashyam-pane:not([hidden])').forEach(pane => {
+                const activeKsv = pane.getAttribute('data-active-ksv');
+                if (activeKsv && data[activeKsv]) {
+                    renderBhashyamPane(pane, activeKsv, data[activeKsv]);
+                }
+            });
         });
     });
 });

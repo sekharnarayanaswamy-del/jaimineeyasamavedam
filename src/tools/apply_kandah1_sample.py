@@ -24,6 +24,11 @@ KANDAH1_SAMPLE = {
             "being praised (gṛṇānaḥ), come to offer the oblations to the gods (havyadātaye); "
             "as the invoker (hotā), sit down (ni ṣatsi) upon the strewn sacred grass (barhiṣi)."
         ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! हवि के भक्षण के लिए (वीतये) आप आइए (आ याहि); "
+            "हमारे द्वारा स्तुति किए जाते हुए (गृणानः), देवताओं को हवि प्रदान करने के लिए (हव्यदातये), "
+            "होता (आह्वानकर्ता) बनकर बिछाए हुए कुशा के आसन (बर्हिषि) पर विराजिए (निषत्सि)।"
+        ),
     },
     "2": {
         "wilson_meaning": (
@@ -35,6 +40,11 @@ KANDAH1_SAMPLE = {
             "for you have been established (hitaḥ) by the gods (devebhiḥ) among the human race "
             "/ sacrificers descended from Manu (mānuṣe jane)."
         ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! आप सात संस्थाओं वाले समस्त यज्ञों (विश्वेषां यज्ञानाम्) के होता "
+            "(होम-निष्पादक व देवताओं के आह्वानकर्ता) हैं; क्योंकि मनु से सम्बन्धित मनुष्य-यजमानों में "
+            "(मानुषे जने) देवताओं द्वारा (देवेभिः) आप होतृ-पद पर स्थापित किए गए हैं (हितः)।"
+        ),
     },
     "3": {
         "wilson_meaning": (
@@ -45,6 +55,11 @@ KANDAH1_SAMPLE = {
             "We choose/worship (vṛṇīmahe) Agni as the messenger of the gods (dūtam), "
             "the invoker of the gods (hotāram), possessor of all wealth (viśvavedasam), "
             "and the skilful performer/wise director (sukratum) of this sacrifice (asya yajñasya)."
+        ),
+        "literal_meaning_hi": (
+            "हम इस यज्ञकर्म में देवदूत (दूतम्), देवताओं के आह्वानकर्ता (होतारम्), "
+            "समस्त ऐश्वर्य से युक्त (विश्ववेदसम्) तथा शोभन कर्म या उत्तम प्रज्ञा वाले (सुक्रतुम्) "
+            "अग्निदेव का वरण करते हैं (वृणीमहे)।"
         ),
     },
     "4": {
@@ -58,6 +73,12 @@ KANDAH1_SAMPLE = {
             "resplendent (śukraḥ), and fed with oblations (āhutaḥ) — thoroughly smite "
             "obscuring foes and demons (vṛtrāṇi jaṅghanat)."
         ),
+        "literal_meaning_hi": (
+            "स्तुति द्वारा स्तूयमान (विपन्यया), स्तोताओं के लिए धन अथवा अपने लिए हवि-रूप धन की "
+            "कामना करने वाले (द्रविणस्युः), सम्यक् प्रदीप्त (समिद्धः), शुभ्र तेजोमय (शुक्रः) तथा "
+            "हवियों से अभिहुत (आहुतः) अग्निदेव आवरणकारी राक्षस आदि शत्रुओं व अन्धकार (वृत्राणि) का "
+            "भली-भाँति संहार करें (जङ्घनत्)।"
+        ),
     },
     "5": {
         "wilson_meaning": (
@@ -69,6 +90,11 @@ KANDAH1_SAMPLE = {
             "your dearest guest (preṣṭham vaḥ atithim), beloved like a friend (mitram iva priyam), "
             "O Agni, who like a chariot (ratham na) is the winner/source of wealth (vedyam)."
         ),
+        "literal_meaning_hi": (
+            "हे यजमानों! धनदान के कारण आपके अत्यन्त प्रिय (प्रेष्ठम्), अतिथि के समान पूज्य (अतिथिम्), "
+            "मित्र के समान प्रिय (मित्रमिव प्रियम्) तथा रथ के समान धन-लाभ कराने वाले (रथं न वेद्यम्) "
+            "अग्निदेव की मैं (काव्य उशना) आपके यज्ञकर्म की सिद्धि के लिए स्तुति करता हूँ (स्तुषे)।"
+        ),
     },
     "6": {
         "wilson_meaning": (
@@ -78,6 +104,11 @@ KANDAH1_SAMPLE = {
             "O Agni, protect us (pāhi naḥ) with great honours or abundant riches (mahobhiḥ) "
             "from every non-giving enemy (viśvasyāḥ arāteḥ), and also (uta) from the hatred/hostility "
             "of a mortal foe (dviṣaḥ martyasya)."
+        ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! आप पूजाओं अथवा महान् धनों से (महोभिः) प्रत्येक प्रकार के अदाता शत्रु से "
+            "(विश्वस्याः अरातेः) तथा द्वेष करने वाले मर्त्य प्राणी से भी (उत मर्त्यस्य द्विषः) "
+            "हमारी रक्षा कीजिए (नः पाहि)।"
         ),
     },
     "7": {
@@ -90,6 +121,11 @@ KANDAH1_SAMPLE = {
             "such other praises (itthā itarāḥ giraḥ — unlike those spoken by the Asuras); "
             "and having come, grow strong (vardhāse) with these Soma-drops (ebhiḥ indubhiḥ)."
         ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! आइए (आ इहि); मैं आपके लिए (ते) इस प्रकार की भली स्तुतियों "
+            "(इत्था इतराः गिरः — असुरों से भिन्न स्तुतियों) का भली-भाँति उच्चारण करता हूँ (सु ब्रवाणि); "
+            "और आकर आप इन सोमरसों से (एभिः इन्दुभिः) वृद्धि को प्राप्त होइए (वर्धस्व)।"
+        ),
     },
     "8": {
         "wilson_meaning": (
@@ -101,6 +137,11 @@ KANDAH1_SAMPLE = {
             "even from the highest common abode / heaven (paramāt cit sadhasthāt), "
             "with a song of praise that longs for you (tvām kāmayā girā)."
         ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! वत्स ऋषि आपके मन को (ते मनः) उत्कृष्टतम सह-स्थान अर्थात् द्युलोक से भी "
+            "(परमाच्चित् सधस्थात्) आपकी कामना करने वाली स्तुतिवाणी द्वारा (त्वां कामया गिरा) "
+            "इस यज्ञ की ओर आकृष्ट करते हैं (आ यमत्)।"
+        ),
     },
     "9": {
         "wilson_meaning": (
@@ -111,6 +152,11 @@ KANDAH1_SAMPLE = {
             "O Agni, the seer Atharvan churned you forth (nir amanthata) from the lotus-leaf "
             "(puṣkarāt adhi), which is the head/summit (mūrdhnaḥ) and supporter of the whole world "
             "bearing the sacrifice (viśvasya vāghataḥ)."
+        ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! अथर्वा ऋषि ने समस्त जगत् के धारक व यज्ञ के वाहक (विश्वस्य वाघतः) और "
+            "मस्तक के समान सर्वोत्कृष्ट (मूर्ध्नः) कमलपत्र (पुष्करात् अधि) पर अरणिमन्थन द्वारा "
+            "आपको उत्पन्न किया (निरमन्थत)।"
         ),
     },
     "10": {
@@ -130,6 +176,12 @@ KANDAH1_SAMPLE = {
             "leading to special dwelling in heaven (vivasvat), for great protection (mahe ūtaye); "
             "for (hi) you are (asi) the luminous god (devaḥ) visible before our eyes (naḥ dṛśe) "
             "— unlike Indra and others who are unseen, you shine visibly in the Gārhapatya and other fires."
+        ),
+        "literal_meaning_hi": (
+            "हे अग्निदेव! हमारे महान् रक्षण के लिए (महे ऊतये) स्वर्गादि लोकों में विशेष निवास का "
+            "कारणभूत यह यज्ञकर्म (विवस्वत्) आप हमारे लिए सम्पादित कीजिए (आ भर); क्योंकि हमारे प्रत्यक्ष "
+            "दर्शन के लिए (नः दृशे) आप ही द्योतमान देव हैं (देवः असि — इन्द्र आदि अप्रत्यक्ष हैं, "
+            "पर आप गार्हपत्यादि रूप से प्रत्यक्ष दिखते हैं)।"
         ),
     },
 }

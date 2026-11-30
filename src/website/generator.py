@@ -294,11 +294,20 @@ class WebsiteGenerator:
 </head>'''
 
     def _get_top_nav_html(self, depth=0):
-        """Get HTML for top-right navigation links"""
+        """Get HTML for top-right navigation links and global gloss language selector"""
         prefix = '../' * depth
         L = self.labels
+        gloss_selector = ''
+        if getattr(self, 'has_riks', True) and getattr(self, 'has_metadata', True) and self.mode != 'collection':
+            gloss_selector = '''
+                <div class="gloss-lang-selector" role="group" aria-label="AI-assisted gloss language">
+                    <span class="gloss-lang-label">Gloss:</span>
+                    <button type="button" class="gloss-lang-btn" data-gloss-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="gloss-lang-btn" data-gloss-lang="hi" aria-pressed="false">हिन्दी</button>
+                </div>'''
         return f'''
             <nav class="top-nav">
+                {gloss_selector}
                 <a href="https://jaimineeyasamavedam.org/"><i class="nav-icon">🏠</i>{L['home']}</a>
                 <a href="#"><i class="nav-icon">🔍</i>{L['search']}</a>
             </nav>'''
