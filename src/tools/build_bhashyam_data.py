@@ -341,6 +341,41 @@ def main() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUT_DIR / "sayana_bhashyam.json"
+
+    # Merge reproducible Chowkhamba OCR patch & non-KSV extras, and preserve existing sample fields
+    chowk_patch_path = OUT_DIR / "chowkhamba_bhashya_patch.json"
+    if chowk_patch_path.exists():
+        chowk_patch = json.loads(chowk_patch_path.read_text(encoding="utf-8"))
+        for k_str, pdata in chowk_patch.items():
+            if k_str in entries and not (entries[k_str].get("sanskrit_bhashya") or "").strip():
+                entries[k_str]["sanskrit_bhashya"] = pdata.get("sanskrit_bhashya", "")
+                entries[k_str]["needs_proofreading"] = bool(pdata.get("needs_proofreading", True))
+                if pdata.get("sanskrit_source_note"):
+                    entries[k_str]["sanskrit_source_note"] = pdata["sanskrit_source_note"]
+
+    overrides_path = OUT_DIR / "bhashyam_key_overrides.json"
+    if overrides_path.exists():
+        overrides = json.loads(overrides_path.read_text(encoding="utf-8"))
+        for k_str, extra_entry in overrides.get("extra_entries", {}).items():
+            entries.setdefault(k_str, extra_entry)
+
+    if out_path.exists():
+        prev_entries = json.loads(out_path.read_text(encoding="utf-8")).get("entries", {})
+        for k_str, prev in prev_entries.items():
+            if k_str in entries:
+                for fld in ("wilson_meaning", "literal_meaning", "literal_meaning_hi"):
+                    if not entries[k_str].get(fld) and prev.get(fld):
+                        entries[k_str][fld] = prev[fld]
+                if not entries[k_str].get("sanskrit_bhashya") and prev.get("sanskrit_bhashya"):
+                    entries[k_str]["sanskrit_bhashya"] = prev["sanskrit_bhashya"]
+
+    stats["with_bhashya"] = sum(1 for e in entries.values() if (e.get("sanskrit_bhashya") or "").strip())
+    stats["with_english"] = sum(1 for e in entries.values() if (e.get("english_meaning") or "").strip())
+    stats["with_both"] = sum(
+        1 for e in entries.values()
+        if (e.get("sanskrit_bhashya") or "").strip() and (e.get("english_meaning") or "").strip()
+    )
+
     payload = {
         "meta": {
             "title": "Sāyaṇa Bhāṣyam & English Meaning (Kauthuma Reference)",
@@ -348,8 +383,9 @@ def main() -> None:
             "with_sanskrit_bhashya": stats["with_bhashya"],
             "with_english_meaning": stats["with_english"],
             "with_both": stats["with_both"],
-            "sanskrit_source": "Sāyaṇācārya Bhāṣya (proofread via rigveda.sanatana.in for Rigveda-parallel Ṛks; KSV Saṃhitā & Padapāṭha from JSV–KSV Reconciliation Table)",
+            "sanskrit_source": "Sāyaṇācārya Bhāṣya (proofread via rigveda.sanatana.in for Rigveda-parallel Ṛks; Chowkhamba 1994 OCR draft for non-RV Ṛks; KSV Saṃhitā & Padapāṭha from JSV–KSV Reconciliation Table)",
             "english_source": "Ralph T. H. Griffith (The Hymns of the Sāmaveda, 1895 / Rigveda parallel)",
+            "with_chowkhamba_ocr_bhashya": sum(1 for e in entries.values() if e.get("needs_proofreading")),
         },
         "entries": entries,
     }

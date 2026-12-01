@@ -249,16 +249,19 @@ class WebsiteGenerator:
             return
 
         all_entries = raw_data.get('entries', {})
-        referenced_ksv = set()
+        referenced_keys = set()
         for parva in self.parvas:
             for kandah in parva.kandahs:
                 for sama in kandah.samas:
                     for ref in getattr(sama, 'bhashyam_refs', []) or []:
-                        if ref.get('ksv_num') is not None:
-                            referenced_ksv.add(str(ref['ksv_num']))
+                        bkey = ref.get('bhashyam_key')
+                        if bkey is not None:
+                            referenced_keys.add(str(bkey))
+                        elif ref.get('ksv_num') is not None:
+                            referenced_keys.add(str(ref['ksv_num']))
 
         subset = {}
-        for k in sorted(referenced_ksv, key=lambda x: int(x)):
+        for k in sorted(referenced_keys, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)):
             if k in all_entries:
                 subset[k] = all_entries[k]
 
@@ -902,10 +905,39 @@ class WebsiteGenerator:
                 rik_occurrence_map = defaultdict(int)
                 # Track previous Sama's Rik keys so SB pill appears once per Rik+Samam group
                 prev_bhashyam_keys = set()
+                prev_rik_key = None
+
+                def _norm_rik_dedup_text(txt: str) -> str:
+                    s = re.sub(r"\(\d+\)", "", str(txt or ""))
+                    s = re.sub(r"[\u0951-\u0954\u1cd0-\u1cff]", "", s)
+                    s = re.sub(r"॥\s*[०-९\d]+\s*॥", "", s)
+                    s = re.sub(r"[।॥\|\s]+", "", s)
+                    return s
+
+                def _ref_bhashyam_key(ref):
+                    if ref.get('bhashyam_key') is not None:
+                        return str(ref['bhashyam_key'])
+                    if ref.get('ksv_num') is not None:
+                        return str(ref['ksv_num'])
+                    return None
 
                 # Build Sama entries
                 sama_entries = ""
                 for sama in kandah.samas:
+                    # Determine Rik identity using normalized Rik text + bhāṣyam keys
+                    # so multi-samam Riks (e.g. Aaranam 1.6.37/38) deduplicate even when Global # or ॥ N ॥ increments
+                    rtxt = (getattr(sama, 'rik_text', None) or '').strip()
+                    norm_rtxt = _norm_rik_dedup_text(rtxt)
+                    bkeys = tuple(
+                        bk for bk in (_ref_bhashyam_key(ref) for ref in (getattr(sama, 'bhashyam_refs', None) or []))
+                        if bk is not None
+                    )
+                    cur_rik_key = (norm_rtxt, bkeys) if (norm_rtxt or bkeys) else None
+                    is_repeated_rik = bool(
+                        getattr(self, 'has_samams', True) and cur_rik_key is not None and cur_rik_key == prev_rik_key
+                    )
+                    prev_rik_key = cur_rik_key
+
                     # Update: reliance on parser-assigned sama.sama_number which 
                     # now matches the starting mantra sequence ID.
                     # Parse footnote dict for this sama
@@ -925,9 +957,21 @@ class WebsiteGenerator:
                                     current_footnotes_dict[parts.group(1)] = parts.group(2)
                     
                     
-                    # Rik metadata (displayed above Rik text - in purple like renderPDF.py)
+                    # Rik metadata: only display text string if classification table is NOT shown
+                    has_nonempty_cls = any(
+                        (c.get('Rishi') or '').strip() or (c.get('Devata') or '').strip() or (c.get('Chandas') or '').strip()
+                        for c in (getattr(sama, 'rik_classifications', None) or [])
+                    )
+                    has_classification_table = bool(
+                        not is_repeated_rik
+                        and self.mode != 'collection'
+                        and getattr(self, 'has_riks', True)
+                        and getattr(self, 'has_metadata', True)
+                        and sama.rik_classifications
+                        and (bool(rtxt) or has_nonempty_cls)
+                    )
                     rik_metadata_html = ""
-                    if sama.rik_metadata and getattr(self, 'has_metadata', True):
+                    if not has_classification_table and sama.rik_metadata and getattr(self, 'has_metadata', True):
                         # Clean existing dandas/dots to prevent double symbols
                         # Added single danda '।' (U+0964) to the strip set
                         clean_meta = sama.rik_metadata.strip(' .|॥।\n\r\t')
@@ -942,31 +986,42 @@ class WebsiteGenerator:
                     rik_html = ""
                     bhashyam_pane_html = ""
                     cur_bhashyam_keys = {
-                        (ref.get('excel_grn'), ref.get('ksv_num'))
+                        (ref.get('excel_grn'), _ref_bhashyam_key(ref))
                         for ref in (getattr(sama, 'bhashyam_refs', []) or [])
-                        if ref.get('ksv_num') is not None
+                        if _ref_bhashyam_key(ref) is not None
                     }
-                    if sama.rik_text and getattr(self, 'has_riks', True):
+                    if not is_repeated_rik and sama.rik_text and getattr(self, 'has_riks', True):
                         formatted_rik, _ = format_rik_text_html(sama.rik_text, current_footnotes_dict, kandah_counter, kandah_seen_footnotes, kandah_all_footnotes)
                         bhashyam_buttons = []
                         if self.mode != 'collection' and getattr(self, 'has_metadata', True):
                             for ref in (getattr(sama, 'bhashyam_refs', []) or []):
+                                bkey = _ref_bhashyam_key(ref)
+                                if bkey is None:
+                                    continue
+                                ref_key = (ref.get('excel_grn'), bkey)
+                                if not getattr(self, 'has_samams', True) and ref_key in prev_bhashyam_keys:
+                                    continue
                                 ksv_num = ref.get('ksv_num')
-                                if ksv_num is None:
-                                    continue
-                                ref_key = (ref.get('excel_grn'), ksv_num)
-                                if ref_key in prev_bhashyam_keys:
-                                    continue
                                 rv_ref = ref.get('rv_ref', '')
-                                rv_badge = f" • RV {rv_ref}" if rv_ref else ""
+                                is_flagged_no_ksv = (ksv_num is None and not rv_ref)
+                                if ksv_num is not None:
+                                    rv_badge = f" • RV {rv_ref}" if rv_ref else ""
+                                    meta_badge = f"KSV #{ksv_num}{rv_badge}"
+                                elif rv_ref:
+                                    meta_badge = f"RV {rv_ref}"
+                                else:
+                                    meta_badge = "JSV-only • No KSV Ref"
                                 rik_lbl = f"ऋक् {ref['rik_id']} • " if (len(sama.bhashyam_refs) > 1 and ref.get('rik_id')) else ""
+                                btn_cls = "bhashyam-toggle-btn is-flagged" if is_flagged_no_ksv else "bhashyam-toggle-btn"
+                                btn_icon = "⚠" if is_flagged_no_ksv else "📖"
+                                btn_lbl = f"{rik_lbl}सायणभाष्यम् (अनुपलब्धम्)" if is_flagged_no_ksv else f"{rik_lbl}सायणभाष्यम्"
                                 bhashyam_buttons.append(
-                                    f'<button type="button" class="bhashyam-toggle-btn" '
-                                    f'data-ksv-num="{ksv_num}" aria-expanded="false" '
-                                    f'title="View Sāyaṇa Bhāṣyam & English Meaning (KSV #{ksv_num})">'
-                                    f'<span class="bhashyam-btn-icon" aria-hidden="true">📖</span> '
-                                    f'<span class="sanskrit-text">{rik_lbl}सायणभाष्यम्</span> '
-                                    f'<span class="bhashyam-btn-meta">(KSV #{ksv_num}{rv_badge})</span>'
+                                    f'<button type="button" class="{btn_cls}" '
+                                    f'data-ksv-num="{bkey}" aria-expanded="false" '
+                                    f'title="View Sāyaṇa Bhāṣyam &amp; Meaning ({meta_badge})">'
+                                    f'<span class="bhashyam-btn-icon" aria-hidden="true">{btn_icon}</span> '
+                                    f'<span class="sanskrit-text">{btn_lbl}</span> '
+                                    f'<span class="bhashyam-btn-meta">({meta_badge})</span>'
                                     f'</button>'
                                 )
                         bhashyam_bar_html = (
@@ -1159,7 +1214,7 @@ class WebsiteGenerator:
                                         <td class="class-value">{c['Chandas']}</td>
                                     </tr>''' for c in sama.rik_classifications])}
                             </table>
-                        </div>""" if (self.mode != 'collection' and getattr(self, 'has_riks', True) and getattr(self, 'has_metadata', True) and sama.rik_classifications) else ""}
+                        </div>""" if has_classification_table else ""}
 
                         {rik_html}
                         {mantra_html}

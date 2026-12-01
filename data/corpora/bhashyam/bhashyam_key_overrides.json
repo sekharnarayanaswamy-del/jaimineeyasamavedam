@@ -1,0 +1,204 @@
+{
+  "Samhita": {
+    "115": {
+      "bhashyam_key": "JSV-SAM-115",
+      "rv_ref": ""
+    },
+    "116": {
+      "bhashyam_key": "JSV-SAM-116",
+      "rv_ref": ""
+    },
+    "234": {
+      "bhashyam_key": "JSV-SAM-234",
+      "rv_ref": ""
+    }
+  },
+  "Aaranam": {
+    "16": {
+      "bhashyam_key": "JSV-AAR-16",
+      "rv_ref": ""
+    },
+    "20": {
+      "bhashyam_key": "JSV-AAR-20",
+      "rv_ref": ""
+    },
+    "59": {
+      "bhashyam_key": "RV-1.187.5",
+      "rv_ref": "1.187.5"
+    },
+    "60": {
+      "bhashyam_key": "RV-8.61.15",
+      "rv_ref": "8.61.15"
+    },
+    "70": {
+      "bhashyam_key": "RV-10.90.6",
+      "rv_ref": "10.90.6"
+    },
+    "71": {
+      "bhashyam_key": "RV-10.90.15",
+      "rv_ref": "10.90.15"
+    },
+    "77": {
+      "bhashyam_key": "JSV-AAR-77",
+      "rv_ref": ""
+    }
+  },
+  "extra_entries": {
+    "RV-1.187.5": {
+      "ksv_num": null,
+      "bhashyam_key": "RV-1.187.5",
+      "ksv_ref": "",
+      "rv_ref": "1.187.5",
+      "ksv_samhita": "ओ३म् तव त्ये पितो ददतस्तव स्वादिष्ठ ते पितो । प्र स्वाद्मानो रसानां तुविग्रीवा इवेरते ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "हेपितो पालकान्न त्येतेत्वदर्थिनोनरास्तवभोक्तारोभवन्तीतिशॆषः केतेनराः हेस्वादिष्ठस्वादुतम पितोपालक तवत्वदनुग्रहात् तेत्वांददतः प्रयच्छन्तोभवन्ति यद्वातेपितोइत्यादरार्थं अभ्यासेहिभूयां समर्थंमन्यन्ते किञ्च तवरसानां स्वाद्वम्लादीनांषण्णांस्वाद्मानः स्वादयितारोभक्षयितारएवतुविग्री- वाइव तुवीतिबहुनाम प्रवृद्धग्रीवाएवप्रेरतेप्रकर्षेणगच्छन्ति संचरन्ति इवशब्दएवकारार्थः पूरणोवा भूलोकेअत्तारएवदृढाङ्गाभवन्तीतिप्रसिद्धं अनशनेहिग्रीवाअधोलंबते यद्वा तवरसानामत्तारः असं- ख्यातग्रीवाइवभवन्ति रसानांबाहुल्यादितिभावः एवंबहुरसोपेतमन्नमितितस्यस्तुतिः ॥ ५ ॥",
+      "english_meaning": "These gifts of thine, O Food, O Food most sweet to taste, These savours of thy juices work like creatures that have mighty necks.",
+      "english_source": "Ralph T. H. Griffith (Rigveda parallel)",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": ""
+    },
+    "RV-8.61.15": {
+      "ksv_num": null,
+      "bhashyam_key": "RV-8.61.15",
+      "ksv_ref": "",
+      "rv_ref": "8.61.15",
+      "ksv_samhita": "ओ३म् इन्द्रः स्पळुत वृत्रहा परस्पा नो वरेण्यः । स नो रक्षिषच्चरमं स मध्यमं स पश्चात्पातु नः पुरः ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "अयमिन्द्रः स्पट् सर्वस्य ज्ञाता स्पशतिर्ज्ञानकर्मा उतायं वृत्रहा वृत्रहन्ता परस्पाः परस्य पालयिता नोस्माकं वरेण्यः वरणीयः सइन्द्रोनोस्माकं पुत्रमितिशेषः रक्षिषत् रक्षतु चरमं पुत्रं तथा सरक्षिषत् । समध्यमं पुत्रं रक्षिषत् सनोस्मान्पश्चात्पातु रक्षतु नः पुरः पुरस्ता द्रक्षतु ॥ १५ ॥",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": ""
+    },
+    "RV-10.90.6": {
+      "ksv_num": null,
+      "bhashyam_key": "RV-10.90.6",
+      "ksv_ref": "",
+      "rv_ref": "10.90.6",
+      "ksv_samhita": "ओ३म् यत्पुरुषेण हविषा देवा यज्ञमतन्वत । वसन्तो अस्यासीदाज्यं ग्रीष्म इध्मः शरद्धविः ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "यद्यदा पूर्वोक्तद्रमेणैव शरीरेषूत्पन्नेषु सत्सु देवा उत्तरसृष्टिसिद्ध्यर्थं बाह्यद्रव्यस्यानुत्पन्नत्वेन हविरन्तरासम्भवात्पुरुषस्वरूपेण मनसा हविष्ट्वेन सङ्कल्प्य पुरुषेण पुरुपाख्येन हविषा मानसं यज्ञमतन्वत अन्वतिष्थन्। तदानीमस्य यज्ञस्य वसन्तो वसन्तर्तुरेवाज्यमासीत्। अभूत्। तमेवाज्यत्वेन सङ्कल्पितवन्त इत्यर्थः। एवं ग्रीष्म इध्म आसीत्। तमेवेध्मत्वेन सङ्कल्पितवन्त इत्यर्थः। तथा शरद्धविरासीत्। तामेव पुरॊडाशादिहविष्ट्वेन सङ्कल्पितवन्त इत्यर्थः। पूर्वं पुरुषस्य हविः सामान्यरूपत्वेन सङ्कल्पः। अनन्तरं वसन्तादीनामाज्यादिविशेशरूपत्वे सङ्कल्प इति द्रष्टव्यम्॥६॥",
+      "english_meaning": "When Gods prepared the sacrifice with Puruṣa as their offering, Its oil was spring, the holy gift was autumn; summer was the wood.",
+      "english_source": "Ralph T. H. Griffith (Rigveda parallel)",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": ""
+    },
+    "RV-10.90.15": {
+      "ksv_num": null,
+      "bhashyam_key": "RV-10.90.15",
+      "ksv_ref": "",
+      "rv_ref": "10.90.15",
+      "ksv_samhita": "ओ३म् सप्तास्यासन्परिधयस्त्रिः सप्त समिधः कृताः । देवा यद्यज्ञं तन्वाना अबध्नन्पुरुषं पशुम् ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "अस्य साङ्कल्पिकयज्ञस्य गायत्र्यादीनि सप्त च्छन्दांसि परिधय आसन्। ऐष्टिकस्याहवनीयस्य त्रयः परिधय उत्तरवेदिकास्त्रय आदित्यश्च सप्तमः परिधिप्रतिनिधिरूपः। अत एवाम्नायते। न पुरस्तात्परिदध्यादादिदित्यो ह्येवोद्यन्पुरस्ताद्रक्षाम्स्यपहन्तीति। तत एत आदित्यसहिताः सप्त परिधयोऽत्र सप्त च्छन्दोरुपाः। तथा समिधस्त्रिः सप्त त्रिगुणीकृतसप्तसङ्ख्याका एकविंशतिः कृताः। द्वादश मासाः पञ्चर्तवस्त्रय इमे लोका असावादित्य एकविंशः। तै. सं. ५-१-१०-३। इति श्रुताः पदार्था एकविंशतिदारुयुक्तेन्धनत्वेन भाविताः। यद्यः पुरुषो वैराजोऽस्ति तं पुरुशं देवाः प्रजापतिप्राणेन्द्रियरूपा यज्ञं तन्वाना मानसं यज्ञं तन्वानाः कुर्वाणाः पशुमबध्नन्। विराट् पुरुशमेव पशुत्वेन भावितवन्तः। एतदेवाभिप्रेत्य पूर्वत्र यत्पुरुषेण हविषेत्युक्तम्॥१६॥",
+      "english_meaning": "Seven fencing-sticks had he, thrice seven layers of fuel were prepared, When the Gods, offering sacrifice, bound, as their victim, Puruṣa.",
+      "english_source": "Ralph T. H. Griffith (Rigveda parallel)",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": ""
+    },
+    "JSV-SAM-115": {
+      "ksv_num": null,
+      "bhashyam_key": "JSV-SAM-115",
+      "ksv_ref": "",
+      "rv_ref": "",
+      "ksv_samhita": "आयामग्नि श्रेष्ठातमः । आयंवामाधूमक्तमः । आयंसाहस्रासातमः । अस्मिन्नास्तुसूवीर्यम् ॥ ९ ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": "",
+      "note": "Extra samam in JSV (JUB 3.1.2)"
+    },
+    "JSV-SAM-116": {
+      "ksv_num": null,
+      "bhashyam_key": "JSV-SAM-116",
+      "ksv_ref": "",
+      "rv_ref": "",
+      "ksv_samhita": "आदित्यःशुक्रा ऊदगात्पूरास्तात् । ज्योतिः कृण्वन्वीतामोबाधामानः । आभासमानाप्रादीशोनूसार्वाः । भद्रस्या कर्तारूचायन्नाआगात् ॥ १० ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": "",
+      "note": "Extra samam in JSV (JUB 3.2.1)"
+    },
+    "JSV-SAM-234": {
+      "ksv_num": null,
+      "bhashyam_key": "JSV-SAM-234",
+      "ksv_ref": "",
+      "rv_ref": "",
+      "ksv_samhita": "आयामेनंसचतांसुतः । मन्दीमिन्द्रायामन्दीने । चक्रिंविश्वानीचाक्राये ॥ १० ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": "",
+      "note": "Different samam in JSV (JUB 3.2.2)"
+    },
+    "JSV-AAR-16": {
+      "ksv_num": null,
+      "bhashyam_key": "JSV-AAR-16",
+      "ksv_ref": "",
+      "rv_ref": "",
+      "ksv_samhita": "ऊदुब्रह्माणैरतश्रवस्या । इन्द्रंसामर्येमाहयावसिष्ठा । आयोर्विश्वानीश्रावासताताना । ऊपश्रोतामाइवातो वाचांसि ॥ ५ ॥\nआभित्वाशूरनोनुमः । आदूग्धाइवाधेनावाः । ईशानामास्याजगतःस्वदृशं । ईशानमिन्द्रातस्थूषाः ॥ ६ ॥\nइदञ्छन्दोजमादग्ने ऋतावृधाः । येनादेवासो आमृतत्वामायान् । तत्र द्यावा पृथिवीधक्ता मस्मान् । यत्रादेवानांगूह्यन्नीधाम ॥ ७ ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": "",
+      "note": ""
+    },
+    "JSV-AAR-20": {
+      "ksv_num": null,
+      "bhashyam_key": "JSV-AAR-20",
+      "ksv_ref": "",
+      "rv_ref": "",
+      "ksv_samhita": "तेमन्वतःप्रथामन्नामागोनां । त्रिस्सप्ताःपारामन्नामाजानाम् । \nताजानातिरभ्या १ नूषातक्षाः । आविर्भूवन्नारूणीर्याशासागावाः ॥ २ ॥साहार्षाभासाहावात्साऊदेता । विश्वारूपाणीबिभ्रातीद्यूर्ध्नीः । ऊरूः पृथूरायंवो अस्तुलोकः । ईमआपासुप्रापाणा ईहस्ता ॥ ३ ॥आरत्सूपर्णाःपाततु । माश्वानामाशीतङ्करात् । तीर्थानीसुप्रापाणानी । सूगङगोषादनं करात् ॥ ४ ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": "",
+      "note": ""
+    },
+    "JSV-AAR-77": {
+      "ksv_num": null,
+      "bhashyam_key": "JSV-AAR-77",
+      "ksv_ref": "",
+      "rv_ref": "",
+      "ksv_samhita": "यादीतस्तन्वोमामा । दोषारासास्यभेजिरे । नाराशंसेनासोमेना । आहन्तत्पूनारादेदे ॥ १ ॥यूष्मादस्पारासस्पारी । यस्येदमाराजोयूजाः । तुजेजनेवानंस्वाः १ । इन्द्रस्यारन्त्यंबृहात् ॥ २ ॥योनोवनूष्यन्नाभीदातीमार्क्त्याः । ऊगणावा मन्यामानास्तुरोवा । क्षीधीयूधाशावासा   वातामिन्द्राः । आभिष्यामवृषामाणस्त्वोताः ॥ ३ ॥ इन्द्रन्नारोनेमाधीताहवन्ते । यत्पार्यायूनाजन्ते धीयस्ताः । शूरोनृषाताश्रावासाश्चकामे ।  आगोमातीव्राजेभाजात्वन्नाः ॥ ४ ॥ ब्रह्माजज्ञानंप्राथामंपुरास्तात् । वीसीमातस्सूरुचोवेनआवात् । साबुध्न्याऊपामाआस्याविष्ठाः ।  साताश्चायोनीमासाताश्चा वीवाः ॥ ५ ॥",
+      "ksv_padapatha": "",
+      "sanskrit_bhashya": "",
+      "english_meaning": "",
+      "english_source": "",
+      "wikisource_url": "",
+      "wilson_meaning": "",
+      "literal_meaning": "",
+      "literal_meaning_hi": "",
+      "note": ""
+    }
+  }
+}

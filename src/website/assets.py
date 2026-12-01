@@ -522,10 +522,12 @@ const highlightText = (text, query, devanagariQuery) => {
 
         const metaSpan = document.createElement('span');
         metaSpan.className = 'bhashyam-title-meta';
-        const refParts = [`KSV #${ksvNum}`];
+        const refParts = [];
+        if (entry.ksv_num) refParts.push(`KSV #${entry.ksv_num}`);
+        else if (String(ksvNum).startsWith('JSV-')) refParts.push('JSV');
         if (entry.ksv_ref) refParts.push(entry.ksv_ref);
         if (entry.rv_ref) refParts.push(`RV ${entry.rv_ref}`);
-        metaSpan.textContent = `• ${refParts.join(' · ')}`;
+        metaSpan.textContent = refParts.length ? `• ${refParts.join(' · ')}` : '';
         titleWrap.appendChild(metaSpan);
 
         const closeBtn = document.createElement('button');
@@ -615,54 +617,84 @@ const highlightText = (text, query, devanagariQuery) => {
         }
 
         // 2. Sanskrit Original (Sayana Bhashyam) Section
-        const saSec = document.createElement('div');
-        saSec.className = 'bhashyam-section bhashyam-section-sa';
+        if (!entry.sanskrit_bhashya && !entry.ksv_num && !entry.rv_ref) {
+            const flagBox = document.createElement('div');
+            flagBox.className = 'bhashyam-flag-box';
 
-        const saLbl = document.createElement('div');
-        saLbl.className = 'bhashyam-section-label';
-        saLbl.textContent = entry.sanskrit_bhashya
-            ? 'सायणभाष्यम् (Sanskrit Original)'
-            : 'कौथुम-पदपाठः (KSV Padapāṭha)';
-        saSec.appendChild(saLbl);
+            const flagTitle = document.createElement('div');
+            flagTitle.className = 'bhashyam-flag-title';
+            flagTitle.textContent = '⚠ Flagged: No Corresponding KSV Ṛk';
+            flagBox.appendChild(flagTitle);
 
-        if (entry.sanskrit_bhashya) {
-            const saWrap = document.createElement('div');
-            saWrap.className = 'bhashyam-sanskrit-wrap';
-            const isLong = entry.sanskrit_bhashya.length > 480;
-            if (isLong) saWrap.classList.add('is-collapsed');
+            const flagDesc = document.createElement('div');
+            flagDesc.className = 'bhashyam-flag-desc';
+            const noteSuffix = entry.note ? ` (${entry.note})` : '';
+            flagDesc.textContent = `This Jaiminīya Saṃhitā/Āraṇyakam Ṛk has no corresponding mantra in the Kauthuma Saṃhitā (KSV) reconciliation table${noteSuffix}, so Sāyaṇa Bhāṣyam text is not available.`;
+            flagBox.appendChild(flagDesc);
 
-            entry.sanskrit_bhashya.split(/\n\n+/).forEach(para => {
-                const p = document.createElement('p');
-                p.className = 'bhashyam-sanskrit-text sanskrit-text';
-                p.textContent = para;
-                saWrap.appendChild(p);
-            });
-            saSec.appendChild(saWrap);
+            pane.appendChild(flagBox);
+        } else if (entry.sanskrit_bhashya || entry.ksv_padapatha || entry.wikisource_url) {
+            const saSec = document.createElement('div');
+            saSec.className = 'bhashyam-section bhashyam-section-sa';
 
-            if (isLong) {
-                const moreBtn = document.createElement('button');
-                moreBtn.type = 'button';
-                moreBtn.className = 'bhashyam-expand-btn';
-                moreBtn.textContent = 'Show full Bhāṣyam ▾';
-                moreBtn.addEventListener('click', () => {
-                    const collapsed = saWrap.classList.toggle('is-collapsed');
-                    moreBtn.textContent = collapsed ? 'Show full Bhāṣyam ▾' : 'Collapse Bhāṣyam ▴';
+            const saLbl = document.createElement('div');
+            saLbl.className = 'bhashyam-section-label';
+            saLbl.textContent = entry.sanskrit_bhashya
+                ? 'सायणभाष्यम् (Sanskrit Original)'
+                : 'कौथुम-पदपाठः (KSV Padapāṭha)';
+            if (entry.sanskrit_bhashya && entry.needs_proofreading) {
+                const ocrBadge = document.createElement('span');
+                ocrBadge.className = 'bhashyam-ocr-badge';
+                ocrBadge.textContent = 'OCR Draft · Needs Proofreading';
+                saLbl.appendChild(ocrBadge);
+            }
+            saSec.appendChild(saLbl);
+
+            if (entry.sanskrit_bhashya) {
+                const saWrap = document.createElement('div');
+                saWrap.className = 'bhashyam-sanskrit-wrap';
+                const isLong = entry.sanskrit_bhashya.length > 480;
+                if (isLong) saWrap.classList.add('is-collapsed');
+
+                entry.sanskrit_bhashya.split(/\n\n+/).forEach(para => {
+                    const p = document.createElement('p');
+                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
+                    p.textContent = para;
+                    saWrap.appendChild(p);
                 });
-                saSec.appendChild(moreBtn);
+                saSec.appendChild(saWrap);
+
+                if (isLong) {
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'bhashyam-expand-btn';
+                    moreBtn.textContent = 'Show full Bhāṣyam ▾';
+                    moreBtn.addEventListener('click', () => {
+                        const collapsed = saWrap.classList.toggle('is-collapsed');
+                        moreBtn.textContent = collapsed ? 'Show full Bhāṣyam ▾' : 'Collapse Bhāṣyam ▴';
+                    });
+                    saSec.appendChild(moreBtn);
+                }
+                if (entry.sanskrit_source_note) {
+                    const srcNote = document.createElement('div');
+                    srcNote.className = 'bhashyam-source-note';
+                    srcNote.textContent = entry.sanskrit_source_note;
+                    saSec.appendChild(srcNote);
+                }
+            } else {
+                if (entry.ksv_padapatha) {
+                    const p = document.createElement('p');
+                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
+                    p.textContent = entry.ksv_padapatha;
+                    saSec.appendChild(p);
+                }
+                const note = document.createElement('div');
+                note.className = 'bhashyam-source-note';
+                note.textContent = 'KSV mantra present, but Sanskrit Sāyaṇa Bhāṣyam text is not yet sourced in this edition; see the Kauthuma Saṃhitā edition below.';
+                saSec.appendChild(note);
             }
-        } else {
-            if (entry.ksv_padapatha) {
-                const p = document.createElement('p');
-                p.className = 'bhashyam-sanskrit-text sanskrit-text';
-                p.textContent = entry.ksv_padapatha;
-                saSec.appendChild(p);
-            }
-            const note = document.createElement('div');
-            note.className = 'bhashyam-source-note';
-            note.textContent = 'This mantra is specific to the Sāmaveda (non-Ṛgvedic); full Sanskrit Sāyaṇa Bhāṣyam is referenced in the Kauthuma Saṃhitā edition below.';
-            saSec.appendChild(note);
+            pane.appendChild(saSec);
         }
-        pane.appendChild(saSec);
 
         // Footer with external reference links
         const footer = document.createElement('div');
@@ -1596,6 +1628,62 @@ background: var(--bg-sidebar);
 .bhashyam-btn-meta {
     font-size: 0.78rem;
     opacity: 0.85;
+}
+
+.bhashyam-toggle-btn.is-flagged {
+    border-color: #D9A05B;
+    background: #FFF9EE;
+    color: #8A4B08;
+}
+
+.bhashyam-toggle-btn.is-flagged:hover {
+    background: #FDEFD8;
+    border-color: #C27D2C;
+}
+
+.bhashyam-toggle-btn.is-flagged[aria-expanded="true"] {
+    background: #9A5510;
+    border-color: #9A5510;
+    color: #FFFFFF;
+}
+
+.bhashyam-flag-box {
+    background: #FFF8EB;
+    border: 1px solid #E6B87A;
+    border-left: 4px solid #C27D2C;
+    border-radius: 6px;
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+.bhashyam-flag-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #8A4B08;
+    margin-bottom: 0.25rem;
+}
+
+.bhashyam-flag-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #5C3D18;
+}
+
+.bhashyam-ocr-badge {
+    display: inline-block;
+    margin-left: 0.55rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    vertical-align: middle;
 }
 
 /* In-Place Sayana Bhashyam Commentary Pane */

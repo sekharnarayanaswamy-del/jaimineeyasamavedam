@@ -19,6 +19,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[2]
 BHASHYAM_JSON = ROOT / "data" / "corpora" / "bhashyam" / "sayana_bhashyam.json"
+OVERRIDES_JSON = ROOT / "data" / "corpora" / "bhashyam" / "bhashyam_key_overrides.json"
 
 TARGETS = [
     (
@@ -84,12 +85,13 @@ def load_excel_rows(xls_path: Path) -> list[dict]:
     return rows
 
 
-def enrich_file(label: str, ast_path: Path, xls_path: Path, bhashyam_entries: dict) -> None:
+def enrich_file(label: str, ast_path: Path, xls_path: Path, bhashyam_entries: dict, overrides: dict | None = None) -> None:
     if not ast_path.exists():
         print(f"[SKIP] Missing AST: {ast_path}")
         return
     xls_rows = load_excel_rows(xls_path)
     ast = json.loads(ast_path.read_text(encoding="utf-8"))
+    label_overrides = (overrides or {}).get(label, {})
 
     total_riks = 0
     matched_riks = 0
@@ -115,21 +117,25 @@ def enrich_file(label: str, ast_path: Path, xls_path: Path, bhashyam_entries: di
                         continue
                     matched_riks += 1
                     ksv_num = best["ksv_num"]
-                    entry = bhashyam_entries.get(str(ksv_num), {}) if ksv_num else {}
+                    ov = label_overrides.get(str(best["grn"]), {}) if ksv_num is None else {}
+                    bkey = ov.get("bhashyam_key")
+                    entry_key = str(bkey) if bkey is not None else (str(ksv_num) if ksv_num else None)
+                    entry = bhashyam_entries.get(entry_key, {}) if entry_key else {}
                     if ksv_num:
                         with_ksv += 1
                     else:
                         no_ksv += 1
-                    refs.append(
-                        {
-                            "rik_id": rnum if rnum is not None else (sub_data.get("rik_ids") or [None])[min(idx, max(0, len(sub_data.get("rik_ids", [])) - 1))],
-                            "excel_grn": best["grn"],
-                            "ksv_num": ksv_num,
-                            "ksv_ref": entry.get("ksv_ref", ""),
-                            "rv_ref": entry.get("rv_ref", ""),
-                            "note": best["note"],
-                        }
-                    )
+                    ref_obj = {
+                        "rik_id": rnum if rnum is not None else (sub_data.get("rik_ids") or [None])[min(idx, max(0, len(sub_data.get("rik_ids", [])) - 1))],
+                        "excel_grn": best["grn"],
+                        "ksv_num": ksv_num,
+                        "ksv_ref": entry.get("ksv_ref", ""),
+                        "rv_ref": ov.get("rv_ref") or entry.get("rv_ref", ""),
+                        "note": best["note"],
+                    }
+                    if bkey is not None:
+                        ref_obj["bhashyam_key"] = bkey
+                    refs.append(ref_obj)
 
                 sub_data["bhashyam_refs"] = refs
                 rc_list = sub_data.get("rik_classifications") or []
@@ -145,8 +151,9 @@ def enrich_file(label: str, ast_path: Path, xls_path: Path, bhashyam_entries: di
 def main() -> None:
     bhashyam = json.loads(BHASHYAM_JSON.read_text(encoding="utf-8"))
     entries = bhashyam.get("entries", {})
+    overrides = json.loads(OVERRIDES_JSON.read_text(encoding="utf-8")) if OVERRIDES_JSON.exists() else {}
     for label, ast_path, xls_path in TARGETS:
-        enrich_file(label, ast_path, xls_path, entries)
+        enrich_file(label, ast_path, xls_path, entries, overrides=overrides)
 
 
 if __name__ == "__main__":
