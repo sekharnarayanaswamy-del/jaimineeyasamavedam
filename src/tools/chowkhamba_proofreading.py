@@ -504,8 +504,14 @@ def export_workbook(xlsx_path: Path = XLSX_PATH, preserve_existing: bool = True)
     ws2.freeze_panes = "C2"
 
     xlsx_path.parent.mkdir(parents=True, exist_ok=True)
-    wb.save(xlsx_path)
-    print(f"Exported {row_idx - 2} proofreading entries + {len(pending_keys)} pending/flagged rows -> {xlsx_path}")
+    out_path = xlsx_path
+    try:
+        wb.save(out_path)
+    except PermissionError:
+        out_path = xlsx_path.with_name(f"{xlsx_path.stem}_updated{xlsx_path.suffix}")
+        wb.save(out_path)
+        print(f"[WARNING] {xlsx_path} is open/locked; wrote updated workbook to {out_path}")
+    print(f"Exported {row_idx - 2} proofreading entries + {len(pending_keys)} pending/flagged rows -> {out_path}")
 
 
 def cmd_build_clean() -> None:

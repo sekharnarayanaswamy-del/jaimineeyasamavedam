@@ -127,6 +127,29 @@ def match_rv_ids(ksv_map: dict[int, dict]) -> dict[int, str]:
             rv_by_4.setdefault(nt[i : i + 4], []).append((item["id"], nt))
 
     rv_overrides = {
+        25: "6.16.43",
+        117: "8.72.12",
+        139: "1.18.1",
+        140: "8.93.18",
+        142: "8.64.7",
+        166: "1.8.5",
+        173: "8.93.28",
+        203: "4.30.1",
+        213: "8.93.25",
+        285: "7.32.8",
+        289: "8.33.4",
+        292: "8.1.6",
+        295: "8.1.10",
+        301: "8.3.17",
+        307: "8.1.20",
+        351: "6.44.1",
+        366: "5.38.1",
+        402: "8.21.3",
+        439: "5.31.4",
+        447: "8.56.5",
+        491: "9.41.1",
+        583: "9.108.3",
+        614: "3.5.5",
         619: "10.90.2",
         620: "10.90.3",
         621: "10.90.5",
@@ -195,9 +218,13 @@ def clean_bhashya_html(raw: str) -> str:
             p = re.sub(r"\s+", " ", p).strip()
             if p:
                 cleaned.append(p)
-        return "\n\n".join(cleaned)
-    txt = re.sub(r"<[^>]+>", " ", raw)
-    return re.sub(r"\s+", " ", txt).strip()
+        res = "\n\n".join(cleaned)
+    else:
+        txt = re.sub(r"<[^>]+>", " ", raw)
+        res = re.sub(r"\s+", " ", txt).strip()
+    if "sayana bhashya empty" in res.lower() or not re.search(r"[\u0900-\u097f]", res):
+        return ""
+    return res
 
 
 def load_sv_english_map() -> dict[tuple[int, int, int], str]:

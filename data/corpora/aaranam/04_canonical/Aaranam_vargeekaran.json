@@ -1941,7 +1941,7 @@
                   "excel_grn": 48,
                   "ksv_num": 614,
                   "ksv_ref": "7.3.13",
-                  "rv_ref": "",
+                  "rv_ref": "3.5.5",
                   "note": ""
                 },
                 {
@@ -7043,7 +7043,7 @@
                   "excel_grn": 160,
                   "ksv_num": 25,
                   "ksv_ref": "1.3.5",
-                  "rv_ref": "",
+                  "rv_ref": "6.16.43",
                   "note": ""
                 }
               ]
@@ -7960,7 +7960,7 @@
                   "excel_grn": 180,
                   "ksv_num": 351,
                   "ksv_ref": "4.6.10",
-                  "rv_ref": "",
+                  "rv_ref": "6.44.1",
                   "note": ""
                 }
               ]
