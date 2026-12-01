@@ -31,12 +31,13 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parents[2]
 BHASHYAM_PATH = ROOT / "data" / "corpora" / "bhashyam" / "sayana_bhashyam.json"
+VEDA_ANUKRITI_PATH = ROOT / "data" / "archive" / "legacy_2026" / "input" / "veda_anukriti - Jitendra Bansal.xlsx"
 OUT_DIR = ROOT / "data" / "output"
 
 CORPORA = [
@@ -99,8 +100,42 @@ def classify(ref: dict, entry: dict | None) -> str:
     return STATUS_NO_KSV
 
 
+def _normalize_rv_ref(raw: object) -> str:
+    """Normalize a Ṛgveda reference such as '०६.०१६.१०' -> '6.16.10'."""
+    if raw is None:
+        return ""
+    s = str(raw).strip().translate(DEVA_TO_ASCII)
+    parts = re.findall(r"\d{1,2}\.\d{1,3}\.\d{1,3}", s)
+    if not parts:
+        return ""
+    return ", ".join(dict.fromkeys(".".join(str(int(z)) for z in p.split(".")) for p in parts))
+
+
+def load_veda_anukriti_rv_map() -> dict[int, str]:
+    """Load KSV Mantra # -> RV reference mapping from the veda_anukriti SAM sheet."""
+    if not VEDA_ANUKRITI_PATH.exists():
+        return {}
+    wb = load_workbook(VEDA_ANUKRITI_PATH, read_only=True, data_only=True)
+    if "SAM" not in wb.sheetnames:
+        return {}
+    ws = wb["SAM"]
+    mapping: dict[int, str] = {}
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        if not row or row[0] is None:
+            continue
+        try:
+            ksv_num = int(str(row[0]).strip().translate(DEVA_TO_ASCII))
+        except ValueError:
+            continue
+        rv = _normalize_rv_ref(row[11] if len(row) > 11 else None)
+        if rv:
+            mapping[ksv_num] = rv
+    return mapping
+
+
 def collect_rows() -> list[dict]:
     entries = json.loads(BHASHYAM_PATH.read_text(encoding="utf-8")).get("entries", {})
+    va_rv_map = load_veda_anukriti_rv_map()
     rows: list[dict] = []
 
     for corpus, path in CORPORA:
@@ -130,7 +165,11 @@ def collect_rows() -> list[dict]:
                         status = classify(ref, entry)
 
                         ksv_num = ref.get("ksv_num")
-                        rv_ref = ref.get("rv_ref") or (entry or {}).get("rv_ref", "") or ""
+                        rv_ref = (ref.get("rv_ref") or (entry or {}).get("rv_ref", "") or "").strip()
+                        if not rv_ref and ksv_num is not None:
+                            rv_ref = va_rv_map.get(int(ksv_num), "")
+                        if not rv_ref:
+                            rv_ref = "tbd"
                         if status == STATUS_NO_KSV:
                             reason = "No corresponding KSV Rik (JSV/JUB-specific)"
                             note = ref.get("note", "") or ""
@@ -266,6 +305,9 @@ def build_workbook(rows: list[dict], out_path: Path) -> None:
     add("  • RV parallel known, bhāṣya not sourced", len(rv_empty))
     add("  • No dataset entry", len(no_entry))
     add("Unique KSV mantras pending bhāṣya", len(unique_pending))
+    with_rv = sum(1 for r in rows if r["rv_ref"] != "tbd")
+    add("Riks with Rigveda Reference (RV Ref)", with_rv)
+    add("Riks without Rigveda Reference (\"tbd\")", len(rows) - with_rv)
     ws.append([])
     ws.append(["Per corpus", "Total Riks", "Available", "Missing"])
     for cell in ws[ws.max_row]:
@@ -342,14 +384,22 @@ def main() -> None:
         print(f"  {status:20s} {counts.get(status, 0)}")
 
     xlsx = OUT_DIR / "JSV_Sayana_Bhashya_Coverage.xlsx"
-    build_workbook(rows, xlsx)
     write_csv(OUT_DIR / "JSV_Sayana_Bhashya_No_KSV.csv",
               [r for r in rows if r["status"] == STATUS_NO_KSV])
     write_csv(OUT_DIR / "JSV_Sayana_Bhashya_KSV_Pending.csv",
               [r for r in rows if r["status"] == STATUS_KSV_EMPTY])
     write_markdown(rows, OUT_DIR / "JSV_Sayana_Bhashya_Coverage.md")
 
-    print(f"\nWrote:\n  {xlsx}")
+    written_xlsx = xlsx
+    try:
+        build_workbook(rows, xlsx)
+    except PermissionError:
+        written_xlsx = OUT_DIR / "JSV_Sayana_Bhashya_Coverage_updated.xlsx"
+        build_workbook(rows, written_xlsx)
+        print(f"\n[WARNING] {xlsx} is open/locked in another application (e.g. Excel).")
+        print(f"          Close Excel and re-run, or open the updated file below.")
+
+    print(f"\nWrote:\n  {written_xlsx}")
     print(f"  {OUT_DIR / 'JSV_Sayana_Bhashya_No_KSV.csv'}")
     print(f"  {OUT_DIR / 'JSV_Sayana_Bhashya_KSV_Pending.csv'}")
     print(f"  {OUT_DIR / 'JSV_Sayana_Bhashya_Coverage.md'}")

@@ -21,7 +21,7 @@
 
 | KSV # | KSV Ref | RV Ref | English meaning shown | Source |
 |---|---|---|---|---|
-| 643 | 1.1.3 | — | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
-| 646 | 1.1.6 | — | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
-| 649 | 1.1.9 | — | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
-| 650 | 1.2.1 | — | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
+| 643 | 1.1.3 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
+| 646 | 1.1.6 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
+| 649 | 1.1.9 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
+| 650 | 1.2.1 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
