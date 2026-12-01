@@ -386,6 +386,15 @@ def main() -> None:
         for k_str, extra_entry in overrides.get("extra_entries", {}).items():
             entries.setdefault(k_str, extra_entry)
 
+    gloss_patch_path = OUT_DIR / "glosses_en_hi_wilson.json"
+    if gloss_patch_path.exists():
+        gloss_patch = json.loads(gloss_patch_path.read_text(encoding="utf-8"))
+        for k_str, gdata in gloss_patch.items():
+            if k_str in entries:
+                for fld in ("wilson_meaning", "literal_meaning", "literal_meaning_hi"):
+                    if not entries[k_str].get(fld) and gdata.get(fld):
+                        entries[k_str][fld] = gdata[fld]
+
     if out_path.exists():
         prev_entries = json.loads(out_path.read_text(encoding="utf-8")).get("entries", {})
         for k_str, prev in prev_entries.items():
@@ -413,6 +422,9 @@ def main() -> None:
             "sanskrit_source": "Sāyaṇācārya Bhāṣya (proofread via rigveda.sanatana.in for Rigveda-parallel Ṛks; Chowkhamba 1994 OCR draft for non-RV Ṛks; KSV Saṃhitā & Padapāṭha from JSV–KSV Reconciliation Table)",
             "english_source": "Ralph T. H. Griffith (The Hymns of the Sāmaveda, 1895 / Rigveda parallel)",
             "with_chowkhamba_ocr_bhashya": sum(1 for e in entries.values() if e.get("needs_proofreading")),
+            "with_literal_meaning": sum(1 for e in entries.values() if (e.get("literal_meaning") or "").strip()),
+            "with_literal_meaning_hi": sum(1 for e in entries.values() if (e.get("literal_meaning_hi") or "").strip()),
+            "with_wilson_meaning": sum(1 for e in entries.values() if (e.get("wilson_meaning") or "").strip()),
         },
         "entries": entries,
     }
