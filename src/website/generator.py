@@ -584,10 +584,16 @@ class WebsiteGenerator:
         
         self.total_riks_classified = 0
         all_rik_nums = set()
-        
+        per_khanda_rik_total = 0
+
         for parva in self.parvas:
             for kandah in parva.kandahs:
+                seen_khanda_riks = set()
                 for sama in kandah.samas:
+                    if (sama.rik_text or '').strip():
+                        for rid in (sama.rik_ids or []):
+                            if rid is not None:
+                                seen_khanda_riks.add(rid)
                     # Link relative to classification/ folder
                     link_rel = f"../kandah/{parva.id}/{kandah.kandah_number}.html#sama-{sama.sama_number}"
                     location = f"{parva.parva_number}.{kandah.kandah_number}.{sama.sama_number}"
@@ -619,8 +625,9 @@ class WebsiteGenerator:
                             if c.get('Chandas'):
                                 key = self._normalize_index_key(c['Chandas'])
                                 if key: self.chandas_index[key].append(ref)
-        
-        self.total_riks_classified = len(all_rik_nums)
+                per_khanda_rik_total += len(seen_khanda_riks)
+
+        self.total_riks_classified = per_khanda_rik_total or len(all_rik_nums)
 
     def _generate_indices(self):
         """Generate all index pages"""
@@ -903,9 +910,10 @@ class WebsiteGenerator:
                 
                 # Tracking Rik occurrences for unique anchors
                 rik_occurrence_map = defaultdict(int)
-                # Track previous Sama's Rik keys so SB pill appears once per Rik+Samam group
+                # Track previous Sama's Rik keys so Rik/metadata/SB pill appear once per Rik+Samam group
                 prev_bhashyam_keys = set()
-                prev_rik_key = None
+                prev_norm_rtxt = ""
+                prev_bkeys = ()
 
                 def _norm_rik_dedup_text(txt: str) -> str:
                     s = re.sub(r"\(\d+\)", "", str(txt or ""))
@@ -924,19 +932,22 @@ class WebsiteGenerator:
                 # Build Sama entries
                 sama_entries = ""
                 for sama in kandah.samas:
-                    # Determine Rik identity using normalized Rik text + bhāṣyam keys
-                    # so multi-samam Riks (e.g. Aaranam 1.6.37/38) deduplicate even when Global # or ॥ N ॥ increments
+                    # Determine Rik identity using bhāṣyam keys (handles minor recitational
+                    # sandhi/spelling variants on the same KSV Ṛk, e.g. 1.3.4 vs 1.3.6)
+                    # falling back to normalized Ṛk text when unmapped.
                     rtxt = (getattr(sama, 'rik_text', None) or '').strip()
                     norm_rtxt = _norm_rik_dedup_text(rtxt)
                     bkeys = tuple(
                         bk for bk in (_ref_bhashyam_key(ref) for ref in (getattr(sama, 'bhashyam_refs', None) or []))
                         if bk is not None
                     )
-                    cur_rik_key = (norm_rtxt, bkeys) if (norm_rtxt or bkeys) else None
+                    same_bkeys = bool(norm_rtxt and prev_norm_rtxt and bkeys and bkeys == prev_bkeys)
+                    same_norm_text = bool(norm_rtxt and norm_rtxt == prev_norm_rtxt and bkeys == prev_bkeys)
                     is_repeated_rik = bool(
-                        getattr(self, 'has_samams', True) and cur_rik_key is not None and cur_rik_key == prev_rik_key
+                        getattr(self, 'has_samams', True) and (same_bkeys or same_norm_text)
                     )
-                    prev_rik_key = cur_rik_key
+                    prev_norm_rtxt = norm_rtxt
+                    prev_bkeys = bkeys
 
                     # Update: reliance on parser-assigned sama.sama_number which 
                     # now matches the starting mantra sequence ID.
