@@ -89,6 +89,8 @@
 \usepackage{ragged2e} 
 \usepackage{stackengine} 
 \usepackage{fancyhdr}    
+\usepackage{setspace}
+\setstretch{1.90}
 \usepackage[perpage,para,bottom]{footmisc} % Resets footnote numbering on every page, flowing text in paragraph, anchored to bottom - MUST BE BEFORE hyperref
 \setlength{\skip\footins}{24pt plus 4pt minus 2pt} % Generous clearance for descending swara markings above the dividing line
 \usepackage{hyperref}    
@@ -102,8 +104,6 @@
 \titlespacing*{\chapter}{0pt}{-27.5pt}{-4.7pt}
 \titleformat{\section}[block]{\normalfont\Large\bfseries\centering}{}{0pt}{\headerfont}
 \titlespacing*{\section}{0pt}{0.0pt}{4pt}
-\usepackage{setspace}
-\setstretch{1.90}
 % --- CRITICAL: MICROTYPE FOR SPACING ---
 % This allows LaTeX to stretch letters by 20% to avoid gaps between words 
 \usepackage[stretch=20, shrink=20]{microtype}  % <--- THE MAGIC FIX for spacing
@@ -238,8 +238,9 @@
     linkcolor=black,     
     filecolor=magenta,      
     urlcolor=cyan,
-    pdftitle={Vedic Text},
+    pdftitle={\VAR{doc_title_sa or 'जैमिनीयसामवेद'}},
     pdfpagemode=UseOutlines, 
+    pdfpagelayout=OneColumn,
 }
 
 
@@ -290,7 +291,9 @@
 \renewcommand\@makefnmark{\hbox{\textsuperscript{\raisebox{0.35ex}{\normalfont\@thefnmark}}}}
 \long\def\@makefntext#1{%
   \leavevmode
-  \@makefnmark\nobreak\hskip 0.25em\relax#1\unskip\penalty -10\hskip 2.0em plus 1.0em minus 0.5em\relax
+  \Hy@raisedlink{\hyper@@anchor{\Hy@footnote@currentHref}{\relax}}%
+  \ifnum\value{footnote}=1\textbf{को.प : }\else,\enspace\fi
+  \@makefnmark\nobreak\hskip 0.15em\relax#1\unskip
 }
 \makeatother
 % ------------------------

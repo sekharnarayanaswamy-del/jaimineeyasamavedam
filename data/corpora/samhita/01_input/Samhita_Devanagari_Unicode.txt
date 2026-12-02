@@ -5,7 +5,7 @@
 
 जैमिनीयसामवेद संहिता
 
-Version 3.38 30-11-2026 17:23:00
+Version 3.40 30-11-2026 20:41:46
 
 # Start of SuperSection Title -- supersection_1 ## DO NOT EDIT
 आग्नेयपाठः
@@ -28,8 +28,8 @@ Version 3.38 30-11-2026 17:23:00
 ओ(त) ग्ना(त) इ(श) ।आ या(थाच्) ही(s1) वा(चा) इ(श) । ता या(टा) इ(श)(s2) ता या(टि) इ(श) । गृ णा(चा) नो(श) हव्या दा(चि) ।ता या(टा) इ(श) ता या(टि) इ(श) । नाइ हो(कि) ता(च) । सा(ट) त्सा(ट) इ बा(खा) औहो वा(शि) । ही(ख) षि(श) ॥१॥
 #End of Mantra Sets -- subsection_1 ## DO NOT EDIT
 # Start of Footnote -- subsection_1 ## DO NOT EDIT
-s1 - हि - को.प , ही - तो.प 
-s2 - इ(श) - को.प, इ -तो.प 
+s1 - हि
+s2 - इ(श)
 # End of Footnote -- subsection_1 ## DO NOT EDIT
 # Start of Rik Metadata -- subsection_2 ## DO NOT EDIT
 ।। भारद्वाजो बार्हस्पत्योऽग्निर्गायत्री ।।
@@ -45,7 +45,7 @@ s2 - इ(श) - को.प, इ -तो.प
 अग्नआयाही वी(तू) ।तायाइगृणानो(षू) हव्यदाता(टी) या(त) इ(श)। नीहोता(चि) सत्सीब र्हा(टी) इ षी(ता)। ब र्हा(टा) इ षा(खा) औहोवा(शि) ।ब(च) र्हीषी(खा)(s3)॥२॥
 #End of Mantra Sets -- subsection_2 ## DO NOT EDIT
 # Start of Footnote -- subsection_2 ## DO NOT EDIT
-s3 - षी(टख)- को.प , ष(ख) - तो.प
+s3 - षी(टख)
 # End of Footnote -- subsection_2 ## DO NOT EDIT
 
 # Start of Rik Metadata -- subsection_3 ## DO NOT EDIT
@@ -62,7 +62,7 @@ s3 - षी(टख)- को.प , ष(ख) - तो.प
 अग्नआयाहीवा(तू) इताया(ति) इ(श) । गृणानोहव्यदा(यू)(s4) ता(प) ये(श) । निहोता(खि) सा(ण) त्। सा(ट) इबा(ता) र्हा(पा) आइषो(प्लि) । हाइ(शा) ॥३॥
 #End of Mantra Sets -- subsection_3 ## DO NOT EDIT
 # Start of Footnote -- subsection_3 ## DO NOT EDIT
-s4 - दा(यूप)- को.प , दा(यू) - तो.प
+s4 - दा(यूप)
 # End of Footnote -- subsection_3 ## DO NOT EDIT
 
 # Start of Rik Metadata -- subsection_4 ## DO NOT EDIT

@@ -185,6 +185,14 @@ def main():
         with open(case_tex_path, "w", encoding="utf-8") as f_out:
             f_out.write(full_doc)
 
+        # Pass 1: generate aux file with labels
+        subprocess.run(
+            ["lualatex", "--interaction=nonstopmode", case_tex_filename],
+            cwd=str(TEMP_DIR),
+            capture_output=True,
+            text=True
+        )
+        # Pass 2: resolve internal hyperref links and footnote anchors
         res = subprocess.run(
             ["lualatex", "--interaction=nonstopmode", case_tex_filename],
             cwd=str(TEMP_DIR),
@@ -200,20 +208,50 @@ def main():
             else:
                 raise RuntimeError(f"Failed to generate {pdf_temp}")
 
-        # Extract strictly Page 1 (the single page comparison)
-        src_pdf = pymupdf.open(pdf_temp)
-        print(f"Raw compilation produced {len(src_pdf)} pages for {c['id']}")
+        # Extract strictly Page 1 while preserving all hyperref links and named destinations
+        one_page_pdf = pymupdf.open(pdf_temp)
+        print(f"Raw compilation produced {len(one_page_pdf)} pages for {c['id']}")
+        if len(one_page_pdf) > 1:
+            one_page_pdf.delete_pages(range(1, len(one_page_pdf)))
 
-        one_page_pdf = pymupdf.open()
-        one_page_pdf.insert_pdf(src_pdf, from_page=0, to_page=0) # Strictly Page 1
+        # Convert footnote links to direct, explicit LINK_GOTO destinations for guaranteed PDF viewer scrolling
+        p0 = one_page_pdf[0]
+        rects_kop = p0.search_for('को.प')
+        target_y = max(50, rects_kop[0].y0 - 15) if rects_kop else 720.0
 
-        # Save to output locations
+        existing_links = p0.get_links()
+        for l in existing_links:
+            p0.delete_link(l)
+
+        explicit_links = []
+        for l in existing_links:
+            direct_link = {
+                'kind': pymupdf.LINK_GOTO,
+                'from': l['from'],
+                'page': 0,
+                'to': pymupdf.Point(50, target_y),
+                'zoom': 0.0
+            }
+            p0.insert_link(direct_link)
+            explicit_links.append(direct_link)
+
+        # Enable continuous scrolling layout so viewers (like Acrobat) enable vertical scroll on 1-page files
+        one_page_pdf.set_pagelayout('OneColumn')
+
+        # Save to output locations (with lock-safe fallback)
         out_samhita = PDF_OUT_SAMHITA / c["pdf_name"]
         out_combined = PDF_OUT_COMBINED / c["pdf_name"]
 
-        one_page_pdf.save(out_samhita)
-        shutil.copyfile(out_samhita, out_combined)
-        print(f"[OK] Saved single page: {out_samhita} ({out_samhita.stat().st_size:,} bytes)")
+        try:
+            one_page_pdf.save(out_samhita)
+            shutil.copyfile(out_samhita, out_combined)
+            print(f"[OK] Saved single page: {out_samhita} ({out_samhita.stat().st_size:,} bytes) with {len(explicit_links)} direct footnote scroll links")
+        except Exception as e:
+            out_samhita = PDF_OUT_SAMHITA / (c["pdf_name"].replace(".pdf", "_updated.pdf"))
+            out_combined = PDF_OUT_COMBINED / (c["pdf_name"].replace(".pdf", "_updated.pdf"))
+            one_page_pdf.save(out_samhita)
+            shutil.copyfile(out_samhita, out_combined)
+            print(f"[WARN] File locked in viewer; saved updated edition to {out_samhita.name} with {len(explicit_links)} links")
 
         # Render preview PNG image for conversational inspection
         pix = one_page_pdf[0].get_pixmap(dpi=150)
@@ -222,17 +260,31 @@ def main():
         pix.save(img_path)
         print(f"[OK] Rendered preview image: {img_path}")
 
-        # Add to the multi-page comparison document
+        # Add to the multi-page comparison document and preserve intra-page footnote links
         comparison_doc.insert_pdf(one_page_pdf)
+        for l in comparison_doc[idx].get_links():
+            comparison_doc[idx].delete_link(l)
+        for el in explicit_links:
+            comp_link = dict(el)
+            comp_link['page'] = idx # target the respective page in the combined comparison PDF
+            comparison_doc[idx].insert_link(comp_link)
         generated_single_pages.append(out_samhita)
 
     # Save 4-page combined flip-through comparison PDF
     comparison_pdf_samhita = PDF_OUT_SAMHITA / "Samhita_Agneyam_comparison_all_4cases_A4_bw.pdf"
     comparison_pdf_combined = PDF_OUT_COMBINED / "Samhita_Agneyam_comparison_all_4cases_A4_bw.pdf"
 
-    comparison_doc.save(comparison_pdf_samhita)
-    shutil.copyfile(comparison_pdf_samhita, comparison_pdf_combined)
-    print(f"\n[SUCCESS] Generated 4-page comparison flipbook: {comparison_pdf_samhita} ({comparison_pdf_samhita.stat().st_size:,} bytes)")
+    comparison_doc.set_pagelayout('OneColumn')
+    try:
+        comparison_doc.save(comparison_pdf_samhita)
+        shutil.copyfile(comparison_pdf_samhita, comparison_pdf_combined)
+        print(f"\n[SUCCESS] Generated 4-page comparison flipbook: {comparison_pdf_samhita} ({comparison_pdf_samhita.stat().st_size:,} bytes)")
+    except Exception as e:
+        comparison_pdf_samhita = PDF_OUT_SAMHITA / "Samhita_Agneyam_comparison_all_4cases_A4_bw_updated.pdf"
+        comparison_pdf_combined = PDF_OUT_COMBINED / "Samhita_Agneyam_comparison_all_4cases_A4_bw_updated.pdf"
+        comparison_doc.save(comparison_pdf_samhita)
+        shutil.copyfile(comparison_pdf_samhita, comparison_pdf_combined)
+        print(f"\n[WARN] Flipbook was locked; saved updated edition to {comparison_pdf_samhita.name}")
 
     # -------------------------------------------------------------
     # Generate Visual Composite Comparison Images
