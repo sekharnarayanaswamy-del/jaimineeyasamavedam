@@ -429,3 +429,21 @@ Validation of active runs against golden anchors is fully automated:
   ```
   Safely promotes verified active run assets and renders to `data/baselines/golden/`.
 
+---
+
+## Sāyaṇa Bhāṣyam Data Pipeline & References
+
+The web portal bundles in-place Sāyaṇa Bhāṣyam (`data/corpora/bhashyam/sayana_bhashyam.json` -> `docs/{samhita,aaranam,samhita-rik}/sayana_bhashyam.js`) built from reproducible datasets under `data/corpora/bhashyam/`:
+
+* **Sources integrated by `src/tools/build_bhashyam_data.py`**:
+  1. `hvram1/rigveda.sanatana.in` (`578` entries: `574` KSV + `4` Āraṇyakam RV-only extras) — primary proofread Sanskrit Bhāṣyam for Rigveda-parallel Riks.
+  2. `data/corpora/bhashyam/mahanamni_bhashya_patch.json` (`4` entries: `KSV #643, #646, #649, #650`) — Mahānāmnī Ārcika & Purīṣapadāni visually verified from B. R. Sharma (ed.), *Sāmaveda Saṃhitā (Kauthumī) with Three Commentaries*, Harvard Oriental Series Vol. 57 (2000), pp. 897–905.
+  3. `data/corpora/bhashyam/chowkhamba_bhashya_patch.json` (`56` entries, paired with `chowkhamba_ocr_sources.json`) — OCR drafts from Pt. Rāmasvarūpa Śarmā Gauḍa (ed.), *Sāmaveda Saṃhitā*, Chowkhamba Vidyabhawan (1994), flagged `needs_proofreading: true`.
+  4. Sanskrit Wikisource (*Sāmaveda Saṃhitā Vol. 1*, `सामवेदसंहिता भागः १`, pp. 109–110) — `KSV #10`.
+  5. Kauthuma text/Padapāṭha/refs from JSV–KSV Reconciliation Tables, `udapaana/data` (`030301_आर्चिकम्.json`), and *Veda Anukṛti* (`veda_anukriti - Jitendra Bansal.xlsx`).
+  6. English/Hindi apparatus (`data/corpora/bhashyam/glosses_en_hi_wilson.json`): Ralph T. H. Griffith (`DharmicData` / `deva.veda`), H. H. Wilson prose translations, and AI-assisted English/Hindi literal glosses (`literal_meaning`, `literal_meaning_hi`).
+* **AST enrichment & reporting**:
+  - `src/tools/enrich_ast_bhashyam.py` populates per-Rik `bhashyam_refs` in `Samhita_ast.json` and `Aaranam_vargeekaran.json` (with non-KSV extras from `bhashyam_key_overrides.json`).
+  - `src/tools/report_bhashya_coverage.py` audits all `954` Riks (`948` available, `6` JSV-only `NO_KSV_RIK`, `0` `KSV_NO_BHASHYA`) into `data/output/JSV_Sayana_Bhashya_Coverage.{xlsx,md}`.
+  - `src/tools/chowkhamba_proofreading.py` exports and applies manual edits from `data/output/JSV_Chowkhamba_Proofreading.xlsx`.
+

@@ -262,3 +262,29 @@ To rebuild the font or regenerate the glyph table after editing mappings:
 python scripts/build_swara_font.py
 python scripts/generate_glyph_grid.py
 ```
+
+---
+
+## 📚 Sāyaṇa Bhāṣyam & Translation References
+
+The Devanagari web editions (`docs/samhita`, `docs/aaranam`, `docs/samhita-rik`) display in-place Sāyaṇācārya Bhāṣyam (`948 / 954` KSV-linked JSV Riks across `639` Sanskrit commentary entries, with the `6` JSV-only Riks explicitly flagged) along with Padapāṭha, English translations, and English/Hindi literal glosses (`645 / 645` entries). Because Kauthuma and Jaiminīya share the majority of their Ṛc corpus (and `rigveda.sanatana.in` currently publishes Ṛgveda and Yajurveda rather than Sāmaveda), Sāyaṇa's commentary is compiled from the following verified scholarly sources in priority order:
+
+### 1. Sanskrit Sāyaṇācārya Bhāṣyam & Kauthuma Apparatus
+| Role | Source / Edition | Entries / Scope | Notes |
+| :--- | :--- | :--- | :--- |
+| **Ṛgveda-Parallel Ṛks (Primary)** | [`hvram1/rigveda.sanatana.in`](https://github.com/hvram1/rigveda.sanatana.in) / [sanatana.in](https://sanatana.in/) | `578` entries (`574` KSV + `4` non-KSV Āraṇyakam Ṛks) | Proofread Devanagari Sāyaṇa Bhāṣyam pulled for all JSV/KSV mantras with verified Ṛgveda parallels. |
+| **Mahānāmnī Ārcika & Purīṣapadāni** | B. R. Sharma (ed.), *Sāmaveda Saṃhitā (Kauthumī) with Padapāṭha and Commentaries of Mādhava, Bharatasvāmī, and Sāyaṇācārya*, Harvard Oriental Series Vol. 57 (2000), pp. 897–905 ([Archive.org](https://archive.org/details/samaveda-with-three-commentaries)) | `4` entries (`KSV #643, #646, #649, #650`) | Covers Śakvarī / Mahānāmnī & Āditya Vrata (`5` Āraṇyakam occurrences); visually verified against printed scans. |
+| **Non-Ṛgvedic Sāmaveda Ṛks** | Pt. Rāmasvarūpa Śarmā Gauḍa (ed.), *Sāmaveda Saṃhitā (Sāyaṇabhāṣyasahitā Hindībhāṣānuvādasaṁvalitā)*, Chowkhamba Vidyabhawan, Varanasi (1994 reprint) ([Archive.org](https://archive.org/details/siAm_samaveda-samhita-with-sayana-commentary-edited-with-hindi-trans.-by-pt.-rama-sva)) | `56` entries (`55` non-RV KSVs + `KSV #447` / `RV 8.56.5`) | OCR drafts flagged `needs_proofreading` in the UI and tracked for manual review via `data/output/JSV_Chowkhamba_Proofreading.xlsx`. |
+| **KSV #10 Reference** | Sanskrit Wikisource — [*सामवेदसंहिता भागः १*](https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_१) (pp. 109–110) | `1` entry (`KSV #10`) | Clean non-Ṛgvedic Pūrvārcika entry (`अग्ने विवस्वदा भर`). |
+| **KSV Text, Padapāṭha & Ref Concordance** | Local JSV–KSV Reconciliation Tables (`data/output/Rik Reconciliation table (JSV-KSV).xlsx`, `... - Aaranam_latest.xlsx`), [`udapaana/data`](https://github.com/udapaana/data) Kauthuma Ārcikam (`030301_आर्चिकम्.json`), and Jitendra Bansal's *Veda Anukṛti* (`veda_anukriti - Jitendra Bansal.xlsx`) | All `635` KSV entries + cross-Vedic RV links | Supplies KSV Saṃhitā, KSV Padapāṭha, `Prapāṭhaka.Daśati.Mantra` refs, and `RV Ref` links (`878 / 954` Riks linked; remaining marked `tbd`). |
+
+### 2. English & Hindi Translations
+- **Ralph T. H. Griffith**: *The Hymns of the Sāmaveda* (1895, via [`bhavykhatri/DharmicData`](https://github.com/bhavykhatri/DharmicData)) and *The Hymns of the Ṛgveda* (via [`indraai/deva.veda`](https://github.com/indraai/deva.veda)) — poetic English translations (`621 / 645` entries).
+- **H. H. Wilson**: *Rig-Veda Sanhitā* (prose translation grounded in Sāyaṇācārya's Bhāṣyam) — proofread entries for Ṛgveda-parallel mantras (`491 / 645` entries).
+- **AI-Assisted Literal Glosses (English & हिन्दी `भावार्थः`)**: Generated across all `645 / 645` entries grounded in Sāyaṇa's Bhāṣyam (where available), KSV Padapāṭha, and Saṃhitā mantra text (`6` JSV-only Riks `JSV-SAM-115, 116, 234` and `JSV-AAR-16, 20, 77` have mantra-based EN/HI glosses and display a warning banner noting no KSV/RV Sāyaṇa Bhāṣyam exists).
+
+### 3. Reproducible Bhashyam Pipeline Tools (`src/tools/`)
+- `build_bhashyam_data.py` — builds `data/corpora/bhashyam/sayana_bhashyam.json` combining RV/HOS/Chowkhamba/Wikisource/Griffith/Wilson/gloss patches.
+- `enrich_ast_bhashyam.py` — attaches per-Rik `bhashyam_refs` (`ksv_num`, `rv_ref`, `bhashyam_key`) to `Samhita_ast.json` and `Aaranam_vargeekaran.json`.
+- `chowkhamba_proofreading.py` — cleans OCR boundaries/citations and syncs `data/output/JSV_Chowkhamba_Proofreading.xlsx`.
+- `report_bhashya_coverage.py` — generates `data/output/JSV_Sayana_Bhashya_Coverage.{xlsx,md}` and status CSVs.
