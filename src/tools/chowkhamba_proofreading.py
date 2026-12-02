@@ -391,9 +391,14 @@ def export_workbook(xlsx_path: Path = XLSX_PATH, preserve_existing: bool = True)
         jsv_rik = locs[0]["rik_text"] if locs else ""
 
         prev_edit, prev_status, prev_notes = prior_edits.get(k, ("", "", ""))
-        is_verified = (prev_status == "VERIFIED") or (not entry.get("needs_proofreading", True) and not pdata.get("needs_proofreading", True))
+        is_verified = (
+            (prev_status == "VERIFIED")
+            or (bool(entry.get("sanskrit_bhashya")) and not entry.get("needs_proofreading", False))
+            or (not entry.get("needs_proofreading", True) and not pdata.get("needs_proofreading", True))
+        )
         status_val = "VERIFIED" if is_verified else "NEEDS_PROOFREADING"
-        edit_val = prev_edit if prev_edit else draft
+        note_val = prev_notes or entry.get("sanskrit_source_note", "")
+        edit_val = draft if (is_verified and entry.get("sanskrit_source_note", "").startswith("Sāyaṇa Bhāṣya")) else (prev_edit if prev_edit else draft)
 
         row_vals = [
             int(k),
@@ -409,7 +414,7 @@ def export_workbook(xlsx_path: Path = XLSX_PATH, preserve_existing: bool = True)
             draft,
             edit_val,
             status_val,
-            prev_notes,
+            note_val,
             ARCHIVE_URL,
         ]
         ws.append(row_vals)

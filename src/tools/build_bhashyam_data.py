@@ -369,15 +369,27 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUT_DIR / "sayana_bhashyam.json"
 
-    # Merge reproducible Mahanamni (HOS 2000), Chowkhamba OCR patch & non-KSV extras
+    # Merge reproducible Mahanamni & Purvarchika/Aranyakam (B. R. Sharma HOS 2000),
+    # remaining Chowkhamba OCR fallback (if any), and non-KSV extras.
     mahanamni_patch_path = OUT_DIR / "mahanamni_bhashya_patch.json"
     if mahanamni_patch_path.exists():
         mahanamni_patch = json.loads(mahanamni_patch_path.read_text(encoding="utf-8"))
         for k_str, mdata in mahanamni_patch.items():
             if k_str in entries and not (entries[k_str].get("sanskrit_bhashya") or "").strip():
                 entries[k_str]["sanskrit_bhashya"] = mdata.get("sanskrit_bhashya", "")
+                entries[k_str].pop("needs_proofreading", None)
                 if mdata.get("sanskrit_source_note"):
                     entries[k_str]["sanskrit_source_note"] = mdata["sanskrit_source_note"]
+
+    hos_patch_path = OUT_DIR / "hos_bhashya_patch.json"
+    if hos_patch_path.exists():
+        hos_patch = json.loads(hos_patch_path.read_text(encoding="utf-8"))
+        for k_str, hdata in hos_patch.items():
+            if k_str in entries and not (entries[k_str].get("sanskrit_bhashya") or "").strip():
+                entries[k_str]["sanskrit_bhashya"] = hdata.get("sanskrit_bhashya", "")
+                entries[k_str].pop("needs_proofreading", None)
+                if hdata.get("sanskrit_source_note"):
+                    entries[k_str]["sanskrit_source_note"] = hdata["sanskrit_source_note"]
 
     chowk_patch_path = OUT_DIR / "chowkhamba_bhashya_patch.json"
     if chowk_patch_path.exists():
@@ -428,7 +440,7 @@ def main() -> None:
             "with_sanskrit_bhashya": stats["with_bhashya"],
             "with_english_meaning": stats["with_english"],
             "with_both": stats["with_both"],
-            "sanskrit_source": "Sāyaṇācārya Bhāṣya (proofread via rigveda.sanatana.in for Rigveda-parallel Ṛks; Chowkhamba 1994 OCR draft for non-RV Ṛks; KSV Saṃhitā & Padapāṭha from JSV–KSV Reconciliation Table)",
+            "sanskrit_source": "Sāyaṇācārya Bhāṣya (rigveda.sanatana.in for Rigveda-parallel Ṛks; B. R. Sharma HOS Vol. 57, 2000 critical ed. for Purvārcika, Āraṇyakam & Mahānāmnī non-RV Ṛks; Sanskrit Wikisource for KSV #10; KSV Saṃhitā & Padapāṭha from JSV–KSV Reconciliation Table)",
             "english_source": "Ralph T. H. Griffith (The Hymns of the Sāmaveda, 1895 / Rigveda parallel)",
             "with_chowkhamba_ocr_bhashya": sum(1 for e in entries.values() if e.get("needs_proofreading")),
             "with_literal_meaning": sum(1 for e in entries.values() if (e.get("literal_meaning") or "").strip()),
