@@ -490,26 +490,11 @@ const highlightText = (text, query, devanagariQuery) => {
         });
     });
 
-    // In-place Sayana Bhashyam Commentary Pane + Global Gloss Language (EN / HI)
-    const GLOSS_LANG_KEY = 'jsv_gloss_lang';
-    let currentGlossLang = 'en';
-    try {
-        const savedLang = localStorage.getItem(GLOSS_LANG_KEY);
-        if (savedLang === 'en' || savedLang === 'hi') currentGlossLang = savedLang;
-    } catch (e) {}
-
-    const syncGlossLangButtons = () => {
-        document.querySelectorAll('.gloss-lang-btn').forEach(btn => {
-            const isActive = btn.getAttribute('data-gloss-lang') === currentGlossLang;
-            btn.classList.toggle('active', isActive);
-            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        });
-    };
-
+    // In-place Sayana Bhashyam Commentary Pane (per-gloss EN / HI toggle, default English)
     const renderBhashyamPane = (pane, ksvNum, entry, paneLang = null) => {
         const activeGlossLang = (paneLang === 'en' || paneLang === 'hi')
             ? paneLang
-            : (pane.getAttribute('data-gloss-lang') || currentGlossLang);
+            : (pane.getAttribute('data-gloss-lang') || 'en');
         pane.setAttribute('data-gloss-lang', activeGlossLang);
         pane.innerHTML = '';
 
@@ -784,28 +769,6 @@ const highlightText = (text, query, devanagariQuery) => {
             pane.setAttribute('data-active-ksv', ksvNum);
             pane.hidden = false;
             this.setAttribute('aria-expanded', 'true');
-        });
-    });
-
-    syncGlossLangButtons();
-    document.querySelectorAll('.gloss-lang-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const lang = this.getAttribute('data-gloss-lang');
-            if (lang !== 'en' && lang !== 'hi') return;
-            currentGlossLang = lang;
-            try {
-                localStorage.setItem(GLOSS_LANG_KEY, lang);
-            } catch (e) {}
-            syncGlossLangButtons();
-
-            // Re-render any currently open Bhashyam panes live
-            const data = window.JSV_SAYANA_BHASHYAM || {};
-            document.querySelectorAll('.bhashyam-pane:not([hidden])').forEach(pane => {
-                const activeKsv = pane.getAttribute('data-active-ksv');
-                if (activeKsv && data[activeKsv]) {
-                    renderBhashyamPane(pane, activeKsv, data[activeKsv], lang);
-                }
-            });
         });
     });
 });
@@ -1256,47 +1219,6 @@ background: var(--bg-sidebar);
     gap: 1.5rem;
     margin-bottom: var(--spacing-md);
     font-family: var(--font-heading);
-}
-
-.gloss-lang-selector {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: #FFFDF7;
-    border: 1px solid #C8B48A;
-    border-radius: 999px;
-    padding: 0.15rem 0.25rem 0.15rem 0.65rem;
-    margin-right: auto;
-}
-
-.gloss-lang-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #5D4037;
-    margin-right: 0.2rem;
-}
-
-.gloss-lang-btn {
-    border: none;
-    background: transparent;
-    color: #5D4037;
-    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.gloss-lang-btn:hover {
-    background: #F5ECD8;
-}
-
-.gloss-lang-btn.active {
-    background: #2E6B5E;
-    color: #FFFFFF;
 }
 
 .top-nav a {

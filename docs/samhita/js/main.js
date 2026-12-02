@@ -507,26 +507,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // In-place Sayana Bhashyam Commentary Pane + Global Gloss Language (EN / HI)
-    const GLOSS_LANG_KEY = 'jsv_gloss_lang';
-    let currentGlossLang = 'en';
-    try {
-        const savedLang = localStorage.getItem(GLOSS_LANG_KEY);
-        if (savedLang === 'en' || savedLang === 'hi') currentGlossLang = savedLang;
-    } catch (e) {}
-
-    const syncGlossLangButtons = () => {
-        document.querySelectorAll('.gloss-lang-btn').forEach(btn => {
-            const isActive = btn.getAttribute('data-gloss-lang') === currentGlossLang;
-            btn.classList.toggle('active', isActive);
-            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        });
-    };
-
+    // In-place Sayana Bhashyam Commentary Pane (per-gloss EN / HI toggle, default English)
     const renderBhashyamPane = (pane, ksvNum, entry, paneLang = null) => {
         const activeGlossLang = (paneLang === 'en' || paneLang === 'hi')
             ? paneLang
-            : (pane.getAttribute('data-gloss-lang') || currentGlossLang);
+            : (pane.getAttribute('data-gloss-lang') || 'en');
         pane.setAttribute('data-gloss-lang', activeGlossLang);
         pane.innerHTML = '';
 
@@ -801,28 +786,6 @@ document.addEventListener('DOMContentLoaded', function() {
             pane.setAttribute('data-active-ksv', ksvNum);
             pane.hidden = false;
             this.setAttribute('aria-expanded', 'true');
-        });
-    });
-
-    syncGlossLangButtons();
-    document.querySelectorAll('.gloss-lang-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const lang = this.getAttribute('data-gloss-lang');
-            if (lang !== 'en' && lang !== 'hi') return;
-            currentGlossLang = lang;
-            try {
-                localStorage.setItem(GLOSS_LANG_KEY, lang);
-            } catch (e) {}
-            syncGlossLangButtons();
-
-            // Re-render any currently open Bhashyam panes live
-            const data = window.JSV_SAYANA_BHASHYAM || {};
-            document.querySelectorAll('.bhashyam-pane:not([hidden])').forEach(pane => {
-                const activeKsv = pane.getAttribute('data-active-ksv');
-                if (activeKsv && data[activeKsv]) {
-                    renderBhashyamPane(pane, activeKsv, data[activeKsv], lang);
-                }
-            });
         });
     });
 });

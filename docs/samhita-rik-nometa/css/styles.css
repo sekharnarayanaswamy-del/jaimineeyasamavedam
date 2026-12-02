@@ -439,47 +439,6 @@ background: var(--bg-sidebar);
     font-family: var(--font-heading);
 }
 
-.gloss-lang-selector {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: #FFFDF7;
-    border: 1px solid #C8B48A;
-    border-radius: 999px;
-    padding: 0.15rem 0.25rem 0.15rem 0.65rem;
-    margin-right: auto;
-}
-
-.gloss-lang-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #5D4037;
-    margin-right: 0.2rem;
-}
-
-.gloss-lang-btn {
-    border: none;
-    background: transparent;
-    color: #5D4037;
-    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.gloss-lang-btn:hover {
-    background: #F5ECD8;
-}
-
-.gloss-lang-btn.active {
-    background: #2E6B5E;
-    color: #FFFFFF;
-}
-
 .top-nav a {
     color: var(--text-secondary);
     font-size: 1rem;
@@ -1027,6 +986,48 @@ background: var(--bg-sidebar);
     background: rgba(46, 107, 94, 0.1);
     padding: 0.1rem 0.45rem;
     border-radius: 999px;
+}
+
+.bhashyam-gloss-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18rem;
+    background: rgba(46, 107, 94, 0.08);
+    border: 1px solid rgba(46, 107, 94, 0.16);
+    border-radius: 999px;
+    padding: 0.08rem 0.14rem 0.08rem 0.5rem;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #4B635E;
+}
+
+.bhashyam-gloss-tag {
+    margin-right: 0.2rem;
+    white-space: nowrap;
+}
+
+.bhashyam-gloss-lang-btn {
+    border: none;
+    background: transparent;
+    color: #4B635E;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.bhashyam-gloss-lang-btn:hover {
+    background: rgba(46, 107, 94, 0.14);
+}
+
+.bhashyam-gloss-lang-btn.active {
+    background: #2E6B5E;
+    color: #FFFFFF;
 }
 
 .bhashyam-sanskrit-wrap.is-collapsed {
