@@ -1,10 +1,10 @@
 # JSV Sāyaṇa Bhāṣyam Coverage Report
 
 - Total individual Riks (Saṃhitā + Āraṇyakam): **954**
-- Bhāṣya available: **943**
-- Missing bhāṣya: **11**
+- Bhāṣya available: **948**
+- Missing bhāṣya: **6**
   - No corresponding KSV Rik (flagged): **6**
-  - KSV Rik present but bhāṣya not sourced: **5** (4 unique KSV mantras)
+  - KSV Rik present but bhāṣya not sourced: **0** (0 unique KSV mantras)
 
 ## Flagged: Riks with no corresponding KSV Rik
 
@@ -21,7 +21,3 @@
 
 | KSV # | KSV Ref | RV Ref | English meaning shown | Source |
 |---|---|---|---|---|
-| 643 | 1.1.3 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
-| 646 | 1.1.6 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
-| 649 | 1.1.9 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |
-| 650 | 1.2.1 | tbd | no | https://sa.wikisource.org/wiki/सामवेदसंहिता_भागः_२ |

@@ -369,7 +369,16 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = OUT_DIR / "sayana_bhashyam.json"
 
-    # Merge reproducible Chowkhamba OCR patch & non-KSV extras, and preserve existing sample fields
+    # Merge reproducible Mahanamni (HOS 2000), Chowkhamba OCR patch & non-KSV extras
+    mahanamni_patch_path = OUT_DIR / "mahanamni_bhashya_patch.json"
+    if mahanamni_patch_path.exists():
+        mahanamni_patch = json.loads(mahanamni_patch_path.read_text(encoding="utf-8"))
+        for k_str, mdata in mahanamni_patch.items():
+            if k_str in entries and not (entries[k_str].get("sanskrit_bhashya") or "").strip():
+                entries[k_str]["sanskrit_bhashya"] = mdata.get("sanskrit_bhashya", "")
+                if mdata.get("sanskrit_source_note"):
+                    entries[k_str]["sanskrit_source_note"] = mdata["sanskrit_source_note"]
+
     chowk_patch_path = OUT_DIR / "chowkhamba_bhashya_patch.json"
     if chowk_patch_path.exists():
         chowk_patch = json.loads(chowk_patch_path.read_text(encoding="utf-8"))
