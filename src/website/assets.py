@@ -506,7 +506,11 @@ const highlightText = (text, query, devanagariQuery) => {
         });
     };
 
-    const renderBhashyamPane = (pane, ksvNum, entry) => {
+    const renderBhashyamPane = (pane, ksvNum, entry, paneLang = null) => {
+        const activeGlossLang = (paneLang === 'en' || paneLang === 'hi')
+            ? paneLang
+            : (pane.getAttribute('data-gloss-lang') || currentGlossLang);
+        pane.setAttribute('data-gloss-lang', activeGlossLang);
         pane.innerHTML = '';
 
         const header = document.createElement('div');
@@ -559,12 +563,13 @@ const highlightText = (text, query, devanagariQuery) => {
             });
         }
         if (entry.literal_meaning || entry.literal_meaning_hi) {
-            const useHindi = currentGlossLang === 'hi' && entry.literal_meaning_hi;
+            const useHindi = activeGlossLang === 'hi' && entry.literal_meaning_hi;
             enItems.push({
                 label: useHindi ? 'भावार्थः (सायणभाष्य-पदपाठाधारितः)' : 'Literal English (Sāyaṇa & Padapāṭha)',
                 text: useHindi ? entry.literal_meaning_hi : (entry.literal_meaning || entry.literal_meaning_hi),
                 badge: useHindi ? 'AI-Assisted Gloss · हिन्दी' : 'AI-Assisted Gloss · EN',
-                isDeva: Boolean(useHindi)
+                isDeva: Boolean(useHindi),
+                isAiGloss: Boolean(entry.literal_meaning && entry.literal_meaning_hi)
             });
         }
         if (entry.english_meaning) {
@@ -597,7 +602,33 @@ const highlightText = (text, query, devanagariQuery) => {
                 nameSpan.textContent = item.label;
                 metaRow.appendChild(nameSpan);
 
-                if (enItems.length > 1 && item.badge) {
+                if (item.isAiGloss) {
+                    const pill = document.createElement('div');
+                    pill.className = 'bhashyam-gloss-pill';
+                    pill.setAttribute('role', 'group');
+                    pill.setAttribute('aria-label', 'Switch AI gloss language');
+
+                    const tag = document.createElement('span');
+                    tag.className = 'bhashyam-gloss-tag';
+                    tag.textContent = 'AI-Assisted Gloss';
+                    pill.appendChild(tag);
+
+                    [['en', 'EN'], ['hi', 'हिन्दी']].forEach(([code, lbl]) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        const isActive = (activeGlossLang === 'hi' && code === 'hi') || (activeGlossLang !== 'hi' && code === 'en');
+                        b.className = isActive ? 'bhashyam-gloss-lang-btn active' : 'bhashyam-gloss-lang-btn';
+                        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                        b.textContent = lbl;
+                        b.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            renderBhashyamPane(pane, ksvNum, entry, code);
+                        });
+                        pill.appendChild(b);
+                    });
+
+                    metaRow.appendChild(pill);
+                } else if (enItems.length > 1 && item.badge) {
                     const badge = document.createElement('span');
                     badge.className = 'bhashyam-translation-badge';
                     badge.textContent = item.badge;
@@ -743,6 +774,8 @@ const highlightText = (text, query, devanagariQuery) => {
                 return;
             }
 
+            // Open or switch to this KSV's commentary
+            pane.removeAttribute('data-gloss-lang');
             const data = window.JSV_SAYANA_BHASHYAM || {};
             const entry = data[ksvNum];
             if (!entry) return;
@@ -770,7 +803,7 @@ const highlightText = (text, query, devanagariQuery) => {
             document.querySelectorAll('.bhashyam-pane:not([hidden])').forEach(pane => {
                 const activeKsv = pane.getAttribute('data-active-ksv');
                 if (activeKsv && data[activeKsv]) {
-                    renderBhashyamPane(pane, activeKsv, data[activeKsv]);
+                    renderBhashyamPane(pane, activeKsv, data[activeKsv], lang);
                 }
             });
         });
@@ -1813,6 +1846,48 @@ background: var(--bg-sidebar);
     background: rgba(46, 107, 94, 0.1);
     padding: 0.1rem 0.45rem;
     border-radius: 999px;
+}
+
+.bhashyam-gloss-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18rem;
+    background: rgba(46, 107, 94, 0.08);
+    border: 1px solid rgba(46, 107, 94, 0.16);
+    border-radius: 999px;
+    padding: 0.08rem 0.14rem 0.08rem 0.5rem;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #4B635E;
+}
+
+.bhashyam-gloss-tag {
+    margin-right: 0.2rem;
+    white-space: nowrap;
+}
+
+.bhashyam-gloss-lang-btn {
+    border: none;
+    background: transparent;
+    color: #4B635E;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.bhashyam-gloss-lang-btn:hover {
+    background: rgba(46, 107, 94, 0.14);
+}
+
+.bhashyam-gloss-lang-btn.active {
+    background: #2E6B5E;
+    color: #FFFFFF;
 }
 
 .bhashyam-sanskrit-wrap.is-collapsed {
