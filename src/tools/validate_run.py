@@ -34,6 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from core.manifest import extract_ast_metrics, record_stage
 from core.version import get_engine_version, get_corpus_edition, get_file_hash
 from core.swara_engine import count_samams
 
@@ -101,26 +102,6 @@ def resolve_file(primary_rel: str, fallback_rel: str) -> Path:
         return p1
     p2 = REPO_ROOT / fallback_rel
     return p2
-
-
-def extract_ast_metrics(data: dict) -> Dict[str, int]:
-    """Computes Pathas, Khandas, and Samas counts from standard AST."""
-    supers = data.get("supersections", data.get("supersection", {}))
-    pathas = len(supers)
-    khandas = sum(len([k for k in s.get("sections", {}).keys() if k.startswith("section_")]) for s in supers.values() if isinstance(s, dict))
-    samas = 0
-    for ss in supers.values():
-        if not isinstance(ss, dict): continue
-        for sec in ss.get("sections", {}).values():
-            if not isinstance(sec, dict): continue
-            for sub in sec.get("subsections", {}).values():
-                if not isinstance(sub, dict): continue
-                mantras = sub.get("corrected-mantra_sets", [])
-                for ms in mantras:
-                    txt = ms.get("corrected-mantra", "")
-                    cnt = count_samams(txt)
-                    samas += cnt if cnt > 0 else 1
-    return {"pathas": pathas, "khandas": khandas, "samas": samas}
 
 
 def diff_ast_trees(golden_data: dict, active_data: dict) -> Dict[str, Any]:
@@ -312,31 +293,26 @@ def validate_corpus(corpus: str, quick: bool = False) -> Tuple[bool, Dict[str, A
     results["overall_passed"] = overall_ok
     results["status"] = "PASSED" if overall_ok else "FAILED"
 
-    # Update Active Run Manifest
-    manifest_file = cfg["run_manifest"]
-    manifest_data = {}
-    if manifest_file.exists():
-        try:
-            with open(manifest_file, "r", encoding="utf-8") as f:
-                manifest_data = json.load(f)
-        except Exception:
-            pass
-
-    manifest_data["corpus"] = corpus
-    manifest_data["edition"] = get_corpus_edition(corpus)
-    manifest_data["last_validated"] = results["timestamp"]
-    manifest_data["validation_status"] = results["status"]
-    manifest_data["validation_summary"] = results["diff_summary"]
-    manifest_data["hashes"] = {
+    # Update Active Run Manifest via shared core.manifest helper
+    val_hashes = {
         "input_sha256": compute_sha256(active_input),
         "ast_sha256": compute_sha256(active_ast),
-        "canonical_sha256": compute_sha256(resolve_file(cfg["canonical_rel"], cfg["fallback_canonical"]))
+        "canonical_sha256": compute_sha256(resolve_file(cfg["canonical_rel"], cfg["fallback_canonical"])),
     }
-    manifest_data["metrics"] = metrics
-
-    manifest_file.parent.mkdir(parents=True, exist_ok=True)
-    with open(manifest_file, "w", encoding="utf-8") as f:
-        json.dump(manifest_data, f, indent=2, ensure_ascii=False)
+    manifest_file, _ = record_stage(
+        corpus,
+        "validate",
+        status=results["status"],
+        hashes=val_hashes,
+        metrics=metrics,
+        extra={"summary": results["diff_summary"]},
+        top_extra={
+            "last_validated": results["timestamp"],
+            "validation_status": results["status"],
+            "validation_summary": results["diff_summary"],
+        },
+        force_write=True,
+    )
 
     print(f"\n  Active Run Manifest Updated: {manifest_file.relative_to(REPO_ROOT)}")
     print(f"  Validation Status          : {BOLD}{GREEN if overall_ok else RED}{results['status']}{RESET}")
@@ -410,14 +386,16 @@ def promote_to_golden(corpus: str) -> bool:
         print(f"  [SUCCESS] Golden Baseline Anchor AST updated: {golden_ast.relative_to(REPO_ROOT)}")
 
     # 3. Update Run Manifest status to PROMOTED
-    run_manifest_file = cfg["run_manifest"]
-    if run_manifest_file.exists():
-        with open(run_manifest_file, "r", encoding="utf-8") as f:
-            run_data = json.load(f)
-        run_data["validation_status"] = "PROMOTED_TO_GOLDEN"
-        run_data["golden_promoted_at"] = now_str
-        with open(run_manifest_file, "w", encoding="utf-8") as f:
-            json.dump(run_data, f, indent=2, ensure_ascii=False)
+    record_stage(
+        corpus,
+        "validate",
+        status="PROMOTED_TO_GOLDEN",
+        top_extra={
+            "validation_status": "PROMOTED_TO_GOLDEN",
+            "golden_promoted_at": now_str,
+        },
+        force_write=True,
+    )
 
     # 4. Synchronize with LATEST.json
     latest_path = BASELINES_DIR / "LATEST.json"

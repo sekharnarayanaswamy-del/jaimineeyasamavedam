@@ -1,273 +1,62 @@
 {
   "corpus": "aaranam",
-  "edition": "1.16",
-  "timestamp": "11-11-2026 16:11:15",
-  "stage_status": {
-    "01_input": "PRESENT",
-    "02_ast": "UP_TO_DATE",
-    "03_reconciliation": "ENRICHED",
-    "04_canonical": "VALIDATED",
-    "05_renders": "COMPILED",
-    "06_reports": "CURRENT"
-  },
+  "edition": "3.29",
+  "engine_version": "v4.1.0+253ed25a-dirty",
+  "git_commit": "253ed25a",
+  "updated_at": "03-12-2026 00:26:40",
   "hashes": {
-    "input_sha256": "03bffffc1fe715e98754402a18a2fa6e6495f62839d9d355514cbe68c6d2e959",
-    "ast_sha256": "30d35b0701163bb163564f84abd4a3bc32e2dbf6741088f0f0e1e2d16b6bb7e7",
-    "canonical_sha256": "e5a84d6956b4bfeb8055ca3755076e06736341853276af20661b6618bf554c47",
-    "kpully_input_sha256": null
+    "input_sha256": "149cb2aa7070e421cd490c464fe94bb3c40acd2cb3df54761d7df6be7886681c",
+    "ast_sha256": "f7e97cd453089490cf54aabc55460df5ee44a2756f4466210bbcacc8005334f0",
+    "canonical_sha256": "838433029309b49c4b6977fd2eb511fe206c1fe8c811aff3e129f4f830eda20e",
+    "kpully_input_sha256": null,
+    "bhashyam_sha256": "ac402d1e87a5288da4ad2c93114e6529938d084a987f27845a9bf630a95ac7e7",
+    "web_template_sha256": "9ee12f47ebeb8d7f9fa7d1ee692338e14a4d71d0c20222fb2a8f1bd8806ff247"
   },
-  "kpully_edition": null,
   "metrics": {
     "pathas": 6,
     "khandas": 25,
-    "samas": 295
+    "samas": 296
   },
-  "artifacts": {
-    "01_input": [
-      {
-        "name": "Aaranam_latest.txt",
-        "path": "data/corpora/aaranam/01_input/Aaranam_latest.txt",
-        "size_bytes": 513024,
-        "size_formatted": "501.0 KB",
-        "sha256": "149cb2aa7070e421cd490c464fe94bb3c40acd2cb3df54761d7df6be7886681c"
-      }
-    ],
-    "02_ast": [
-      {
-        "name": "Aaranam_ast.json",
-        "path": "data/corpora/aaranam/02_ast/Aaranam_ast.json",
-        "size_bytes": 620376,
-        "size_formatted": "605.8 KB",
-        "sha256": "30d35b0701163bb163564f84abd4a3bc32e2dbf6741088f0f0e1e2d16b6bb7e7"
-      }
-    ],
-    "03_reconciliation": [
-      {
-        "name": "Aaranam_Rik_Table.csv",
-        "path": "data/corpora/aaranam/03_reconciliation/Aaranam_Rik_Table.csv",
-        "size_bytes": 98523,
-        "size_formatted": "96.2 KB"
-      },
-      {
-        "name": "Aaranam_Rik_Table_Baseline.csv",
-        "path": "data/corpora/aaranam/03_reconciliation/Aaranam_Rik_Table_Baseline.csv",
-        "size_bytes": 98459,
-        "size_formatted": "96.2 KB"
-      },
-      {
-        "name": "Rik Reconciliation table (JSV-KSV) - Aaranam_latest.xlsx",
-        "path": "data/corpora/aaranam/03_reconciliation/Rik Reconciliation table (JSV-KSV) - Aaranam_latest.xlsx",
-        "size_bytes": 72721,
-        "size_formatted": "71.0 KB"
-      }
-    ],
-    "04_canonical": [
-      {
-        "name": "Aaranam_vargeekaran.json",
-        "path": "data/corpora/aaranam/04_canonical/Aaranam_vargeekaran.json",
-        "size_bytes": 763715,
-        "size_formatted": "745.8 KB",
-        "sha256": "e5a84d6956b4bfeb8055ca3755076e06736341853276af20661b6618bf554c47"
-      }
-    ],
-    "05_renders": {
-      "pdf": [
-        {
-          "name": "Aaranam_book_bw_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_book_bw_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 1438377,
-          "size_formatted": "1.37 MB",
-          "sha256": "159bfda736f8bdbd113896a1039dc7b92226c2cbca0b610320b5783b42cf2d9a",
-          "compiled_timestamp": "11-11-2026 16:10:28"
-        },
-        {
-          "name": "Aaranam_book_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_book_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 1513098,
-          "size_formatted": "1.44 MB",
-          "sha256": "ecbc09769ca1d02adfe5037c073a1906c7a313c86c1fb430fc79828378bfc223",
-          "compiled_timestamp": "11-11-2026 16:08:17"
-        },
-        {
-          "name": "Aaranam_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 537714,
-          "size_formatted": "525.1 KB",
-          "sha256": "7838d3f405325244ccf127eb951e7fe292ca1fd9b644e0c0677b61c9d4a641e8",
-          "compiled_timestamp": "01-10-2026 23:59:00"
-        },
-        {
-          "name": "Aaranam_Rik_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_Rik_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 133439,
-          "size_formatted": "130.3 KB",
-          "sha256": "6dea6f2a96117fc3d1778fa4ea6d11bf2c0938b1408e4bdc51d9645fa0939ea2",
-          "compiled_timestamp": "01-10-2026 23:59:00"
-        },
-        {
-          "name": "Aaranam_Rik_NoMeta_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_Rik_NoMeta_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "NoMeta (Continuous Chanting)",
-          "size_bytes": 121221,
-          "size_formatted": "118.4 KB",
-          "sha256": "e80a3a2f20d08d8a255519510b4c16286001b5f088d892273ab6707cdfae026a",
-          "compiled_timestamp": "01-10-2026 23:59:00"
-        },
-        {
-          "name": "Aaranam_Samam_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_Samam_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 498449,
-          "size_formatted": "486.8 KB",
-          "sha256": "9e8e8702e38682a0a9c421b476f19a4bef40b73208269c493a41966cc7a6eb33",
-          "compiled_timestamp": "01-10-2026 23:59:00"
-        },
-        {
-          "name": "Aaranam_Samam_NoMeta_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aaranam_Samam_NoMeta_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "NoMeta (Continuous Chanting)",
-          "size_bytes": 498453,
-          "size_formatted": "486.8 KB",
-          "sha256": "de5b8d95cdee8086d889cedf8ddb17604dad98bc04652a6ab857f433448f4ab9",
-          "compiled_timestamp": "01-10-2026 23:59:00"
-        },
-        {
-          "name": "Aranyakam_book_bw_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aranyakam_book_bw_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Standard",
-          "size_bytes": 1438377,
-          "size_formatted": "1.37 MB",
-          "sha256": "159bfda736f8bdbd113896a1039dc7b92226c2cbca0b610320b5783b42cf2d9a",
-          "compiled_timestamp": "11-11-2026 16:10:28"
-        },
-        {
-          "name": "Aranyakam_book_Devanagari.pdf",
-          "path": "data/corpora/aaranam/05_renders/pdf/Aranyakam_book_Devanagari.pdf",
-          "format": "PDF",
-          "script": "Devanagari (Standard)",
-          "mode": "Standard",
-          "size_bytes": 1513098,
-          "size_formatted": "1.44 MB",
-          "sha256": "ecbc09769ca1d02adfe5037c073a1906c7a313c86c1fb430fc79828378bfc223",
-          "compiled_timestamp": "11-11-2026 16:08:17"
-        }
-      ],
-      "html": [
-        {
-          "name": "Aaranam.html",
-          "path": "data/corpora/aaranam/05_renders/html/Aaranam.html",
-          "format": "HTML",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 8483516,
-          "size_formatted": "8.09 MB",
-          "sha256": "a33a95d87c0babfa230639cadd7b5828a27ab83cff550a709cda6f13b54d5312",
-          "compiled_timestamp": "07-11-2026 17:20:37"
-        },
-        {
-          "name": "Aaranam_Devanagari.html",
-          "path": "data/corpora/aaranam/05_renders/html/Aaranam_Devanagari.html",
-          "format": "HTML",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 8284831,
-          "size_formatted": "7.90 MB",
-          "sha256": "efe72cf1f0c0b4c5f79b6d52e13a33c8dd76a35105c8466bdb6d94db6b094ee7",
-          "compiled_timestamp": "07-11-2026 18:40:32"
-        },
-        {
-          "name": "Aaranam_Rik_Devanagari.html",
-          "path": "data/corpora/aaranam/05_renders/html/Aaranam_Rik_Devanagari.html",
-          "format": "HTML",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 893524,
-          "size_formatted": "872.6 KB",
-          "sha256": "1ba4c2179ac22374ed8870b8db8028d54fa2f7f28afaf2caf3b8ba0de3100fda",
-          "compiled_timestamp": "13-10-2026 12:27:04"
-        },
-        {
-          "name": "Aaranam_Rik_NoMeta_Devanagari.html",
-          "path": "data/corpora/aaranam/05_renders/html/Aaranam_Rik_NoMeta_Devanagari.html",
-          "format": "HTML",
-          "script": "Devanagari (Standard)",
-          "mode": "NoMeta (Continuous Chanting)",
-          "size_bytes": 864148,
-          "size_formatted": "843.9 KB",
-          "sha256": "a3cb39ffd3288edf29059cc1ae0d00f74ecfadb94c131210756e6aa94c855f2e",
-          "compiled_timestamp": "13-10-2026 12:27:04"
-        },
-        {
-          "name": "Aaranam_Samam_Devanagari.html",
-          "path": "data/corpora/aaranam/05_renders/html/Aaranam_Samam_Devanagari.html",
-          "format": "HTML",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 5595088,
-          "size_formatted": "5.34 MB",
-          "sha256": "ea1fbd4a06fa2d28823ca47c58f2c8497dc3732dda9a6027e742f3eb9ed498a0",
-          "compiled_timestamp": "13-10-2026 12:27:04"
-        },
-        {
-          "name": "Aaranam_Samam_NoMeta_Devanagari.html",
-          "path": "data/corpora/aaranam/05_renders/html/Aaranam_Samam_NoMeta_Devanagari.html",
-          "format": "HTML",
-          "script": "Devanagari (Standard)",
-          "mode": "NoMeta (Continuous Chanting)",
-          "size_bytes": 5595088,
-          "size_formatted": "5.34 MB",
-          "sha256": "ea1fbd4a06fa2d28823ca47c58f2c8497dc3732dda9a6027e742f3eb9ed498a0",
-          "compiled_timestamp": "13-10-2026 12:27:05"
-        }
-      ],
-      "txt": [
-        {
-          "name": "Aaranam_Devanagari_Unicode.txt",
-          "path": "data/corpora/aaranam/05_renders/txt/Aaranam_Devanagari_Unicode.txt",
-          "format": "TXT",
-          "script": "Devanagari (Standard)",
-          "mode": "Combined (Study Edition)",
-          "size_bytes": 516155,
-          "size_formatted": "504.1 KB",
-          "sha256": "7b978eaca0808f19924bf6977914776736ebd466069effbf1733c12112ddaab2",
-          "compiled_timestamp": "11-10-2026 15:26:18"
-        }
-      ]
+  "validation_status": "PASSED",
+  "last_validated": "03-12-2026 00:26:40",
+  "validation_summary": "Validated Curation: 2 verses modified; 152 intact.",
+  "stages": {
+    "enrich": {
+      "status": "DONE",
+      "target": "data/corpora/aaranam/04_canonical/Aaranam_vargeekaran.json",
+      "total_riks": 207,
+      "matched_riks": 207,
+      "with_ksv": 200,
+      "no_ksv": 7,
+      "bhashyam_sha256": "ac402d1e87a5288da4ad2c93114e6529938d084a987f27845a9bf630a95ac7e7",
+      "canonical_sha256": "838433029309b49c4b6977fd2eb511fe206c1fe8c811aff3e129f4f830eda20e",
+      "at": "03-12-2026 00:26:31"
     },
-    "06_reports": [
-      {
-        "name": "Aaranam_Continuity_Report_Final.txt",
-        "path": "data/corpora/aaranam/06_reports/Aaranam_Continuity_Report_Final.txt",
-        "size_bytes": 1061,
-        "size_formatted": "1.0 KB"
-      },
-      {
-        "name": "Aaranam_vargeekaran_continuity_report.txt",
-        "path": "data/corpora/aaranam/06_reports/Aaranam_vargeekaran_continuity_report.txt",
-        "size_bytes": 1024,
-        "size_formatted": "1.0 KB"
-      }
-    ]
-  },
-  "validation_status": "PASSED"
+    "ingest": {
+      "status": "DONE",
+      "input": "data/corpora/aaranam/01_input/Aaranam_latest.txt",
+      "ast": "data/corpora/aaranam/02_ast/Aaranam_ast.json",
+      "input_sha256": "149cb2aa7070e421cd490c464fe94bb3c40acd2cb3df54761d7df6be7886681c",
+      "ast_sha256": "f7e97cd453089490cf54aabc55460df5ee44a2756f4466210bbcacc8005334f0",
+      "canonical_sha256": "838433029309b49c4b6977fd2eb511fe206c1fe8c811aff3e129f4f830eda20e",
+      "at": "03-12-2026 00:26:34"
+    },
+    "web": {
+      "status": "DONE",
+      "targets": [
+        "docs/aaranam"
+      ],
+      "bhashyam_sha256": "ac402d1e87a5288da4ad2c93114e6529938d084a987f27845a9bf630a95ac7e7",
+      "web_template_sha256": "9ee12f47ebeb8d7f9fa7d1ee692338e14a4d71d0c20222fb2a8f1bd8806ff247",
+      "at": "03-12-2026 00:26:35"
+    },
+    "validate": {
+      "status": "PASSED",
+      "summary": "Validated Curation: 2 verses modified; 152 intact.",
+      "input_sha256": "149cb2aa7070e421cd490c464fe94bb3c40acd2cb3df54761d7df6be7886681c",
+      "ast_sha256": "f7e97cd453089490cf54aabc55460df5ee44a2756f4466210bbcacc8005334f0",
+      "canonical_sha256": "838433029309b49c4b6977fd2eb511fe206c1fe8c811aff3e129f4f830eda20e",
+      "at": "03-12-2026 00:26:40"
+    }
+  }
 }

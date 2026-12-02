@@ -147,6 +147,28 @@ def enrich_file(label: str, ast_path: Path, xls_path: Path, bhashyam_entries: di
     ast_path.write_text(json.dumps(ast, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[{label}] Saved {ast_path.name}: total_riks={total_riks}, matched={matched_riks}, with_ksv={with_ksv}, no_ksv={no_ksv}")
 
+    import sys
+    if str(ROOT / "src") not in sys.path:
+        sys.path.insert(0, str(ROOT / "src"))
+    from core.manifest import compute_paths_sha256, record_stage
+
+    out_hash_key = "canonical_sha256" if "04_canonical" in str(ast_path).replace("\\", "/") else "ast_sha256"
+    record_stage(
+        label.lower(),
+        "enrich",
+        hashes={
+            "bhashyam_sha256": compute_paths_sha256([BHASHYAM_JSON]),
+            out_hash_key: compute_paths_sha256([ast_path]),
+        },
+        extra={
+            "target": str(ast_path.relative_to(ROOT)).replace("\\", "/"),
+            "total_riks": total_riks,
+            "matched_riks": matched_riks,
+            "with_ksv": with_ksv,
+            "no_ksv": no_ksv,
+        },
+    )
+
 
 def main() -> None:
     bhashyam = json.loads(BHASHYAM_JSON.read_text(encoding="utf-8"))

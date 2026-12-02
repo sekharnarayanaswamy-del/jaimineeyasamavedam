@@ -452,6 +452,35 @@ def main() -> None:
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved {out_path} -> total={len(entries)}, bhashya={stats['with_bhashya']}, english={stats['with_english']}, both={stats['with_both']}")
 
+    import sys
+    if str(ROOT / "src") not in sys.path:
+        sys.path.insert(0, str(ROOT / "src"))
+    from core.manifest import compute_paths_sha256, record_stage
+
+    patches_hash = compute_paths_sha256([
+        OUT_DIR / "mahanamni_bhashya_patch.json",
+        OUT_DIR / "hos_bhashya_patch.json",
+        OUT_DIR / "glosses_en_hi_wilson.json",
+        OUT_DIR / "bhashyam_key_overrides.json",
+    ])
+    record_stage(
+        "bhashyam",
+        "build",
+        hashes={
+            "bhashyam_sha256": compute_paths_sha256([out_path]),
+            "patches_sha256": patches_hash,
+        },
+        metrics={
+            "total_entries": len(entries),
+            "with_sanskrit_bhashya": stats["with_bhashya"],
+            "with_english_meaning": stats["with_english"],
+            "with_literal_meaning": payload["meta"]["with_literal_meaning"],
+            "with_literal_meaning_hi": payload["meta"]["with_literal_meaning_hi"],
+            "with_wilson_meaning": payload["meta"]["with_wilson_meaning"],
+        },
+        extra={"output": "data/corpora/bhashyam/sayana_bhashyam.json"},
+    )
+
 
 if __name__ == "__main__":
     main()

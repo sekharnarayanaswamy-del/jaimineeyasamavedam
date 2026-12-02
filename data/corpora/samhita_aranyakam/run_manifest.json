@@ -1,0 +1,30 @@
+{
+  "corpus": "samhita_aranyakam",
+  "edition": "3.34+3.28",
+  "engine_version": "v4.1.0+253ed25a-dirty",
+  "git_commit": "253ed25a",
+  "updated_at": "03-12-2026 00:26:36",
+  "hashes": {
+    "ast_sha256": "2b2f3684d961a9f9cd699d242bce44b851cbea59aa4b469ca3a0adc74dcc8288",
+    "template_sha256": "da4900f02c7eadf9cd2de3c67dd5e33a491b075b2c8bf717b5e9e5188f4fc044"
+  },
+  "metrics": {
+    "pathas": 12,
+    "khandas": 84,
+    "samas": 1522
+  },
+  "stages": {
+    "render": {
+      "status": "DONE",
+      "output_mode": "separate",
+      "script": "devanagari",
+      "formats": [
+        "pdf"
+      ],
+      "input_ast_sha256": "2b2f3684d961a9f9cd699d242bce44b851cbea59aa4b469ca3a0adc74dcc8288",
+      "ast_sha256": "2b2f3684d961a9f9cd699d242bce44b851cbea59aa4b469ca3a0adc74dcc8288",
+      "template_sha256": "da4900f02c7eadf9cd2de3c67dd5e33a491b075b2c8bf717b5e9e5188f4fc044",
+      "at": "03-12-2026 00:26:36"
+    }
+  }
+}

@@ -223,9 +223,18 @@ def main():
     start_total = time.time()
     success_count = 0
     total_tasks = 0
+    corpus_targets: dict[str, list[str]] = {}
+
+    def _target_corpus(key: str) -> str:
+        if key == "aaranam":
+            return "aaranam"
+        if key == "collections":
+            return "collections"
+        return "samhita"
 
     for t in selected_targets:
         print(f"\n>>> Target: {t['name']}")
+        c_key = _target_corpus(t["key"])
         if "sub_tasks" in t:
             for sub in t["sub_tasks"]:
                 total_tasks += 1
@@ -233,6 +242,8 @@ def main():
                 ok = run_command(sub["cmd"], desc=f"Building {sub['title']}")
                 if ok:
                     success_count += 1
+                    rel = str(sub["output"].relative_to(ROOT_DIR)).replace("\\", "/")
+                    corpus_targets.setdefault(c_key, []).append(rel)
                     print(f"      OK ({time.time() - t0:.1f}s) -> {sub['output'].relative_to(ROOT_DIR)}")
                 else:
                     print(f"      FAILED -> {sub['title']}")
@@ -242,6 +253,8 @@ def main():
             ok = run_command(t["cmd"], desc=f"Building {t['name']}")
             if ok:
                 success_count += 1
+                rel = str(t["output"].relative_to(ROOT_DIR)).replace("\\", "/")
+                corpus_targets.setdefault(c_key, []).append(rel)
                 print(f"      OK ({time.time() - t0:.1f}s) -> {t['output'].relative_to(ROOT_DIR)}")
             else:
                 print(f"      FAILED -> {t['name']}")
@@ -251,6 +264,31 @@ def main():
     if patcher_script.exists():
         print("\n>>> Applying Lunr search highlighting patches across all generated sites...")
         run_command([sys.executable, str(patcher_script)], desc="Running patch_highlight_js.py")
+
+    if corpus_targets:
+        try:
+            if str(SRC_DIR) not in sys.path:
+                sys.path.insert(0, str(SRC_DIR))
+            from core.manifest import compute_paths_sha256, load_manifest, record_stage
+
+            web_tpl_hash = compute_paths_sha256([
+                SRC_DIR / "generate_website.py",
+                SRC_DIR / "website" / "generator.py",
+                SRC_DIR / "website" / "assets.py",
+                SRC_DIR / "patch_highlight_js.py",
+            ])
+            bhashyam_hash = compute_paths_sha256([ROOT_DIR / "data" / "corpora" / "bhashyam" / "sayana_bhashyam.json"])
+            for c_key, built_rels in corpus_targets.items():
+                prev_web = (load_manifest(c_key).get("stages") or {}).get("web", {})
+                merged_rels = sorted(set(prev_web.get("targets", [])) | set(built_rels))
+                record_stage(
+                    c_key,
+                    "web",
+                    hashes={"web_template_sha256": web_tpl_hash},
+                    extra={"targets": merged_rels, "bhashyam_sha256": bhashyam_hash},
+                )
+        except Exception as me:
+            print(f"[WARNING] Web manifest update skipped: {me}")
 
     total_time = time.time() - start_total
     print("\n" + "=" * 75)

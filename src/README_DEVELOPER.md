@@ -393,8 +393,8 @@ The project enforces three strictly decoupled versioning tiers:
    - `purvarchikam`: `"1.00"`
    - `uttararchikam`: `"1.00"`
    - `rik`: `"1.00"`
-3. **Tier 3: Active Run / Manifest Version** (`run_manifest.json` in each corpus folder)  
-   Tracks live execution artifacts with UTC timestamps, git commit hashes, and domain metrics (Pathas, Khandas, Samas).
+3. **Tier 3: Active Run / Manifest Version** (`run_manifest.json` in `data/corpora/{samhita,aaranam,samhita_aranyakam,collections,Rik,bhashyam}/`)  
+   Maintained automatically by `src/core/manifest.py` (`record_stage()` / `is_stage_fresh()`), storing compact content-addressed stage provenance (`ingest`, `build`, `enrich`, `render`, `web`, `validate`), git commit/dirty metadata, and domain metrics (`pathas`, `khandas`, `samas`). Identical no-op re-runs preserve existing stage timestamps cleanly.
 
 > **Text vs. Presentation Principle**: Template/formatting changes (`templates/*_main*template`, CSS, modifier geometry) are captured automatically by **Tier 1 (Git commit / dirty tag)** and **Tier 3 (render checksums)**. They do **NOT** bump the **Tier 2 Corpus Edition**, which is reserved strictly for liturgical text alterations. For the full specification, see [`VERSIONING_AND_WORKFLOW.md`](file:///c:/Users/sekha/OneDrive/Documents/GitHub/jaimineeyasamavedam/VERSIONING_AND_WORKFLOW.md).
 

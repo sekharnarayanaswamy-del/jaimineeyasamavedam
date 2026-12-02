@@ -1414,6 +1414,30 @@ Examples:
         
         print("Success! Generated separate Rik and Samam output files without metadata.")
 
+    try:
+        from core.manifest import compute_paths_sha256, record_stage
+        from core.version import get_file_hash
+
+        in_str = str(input_file).replace("\\", "/").lower()
+        out_str = str(out_dir or "").replace("\\", "/").lower()
+        manifest_corpus = "samhita_aranyakam" if ("samhita_aranyakam" in in_str or "samhita_aranyakam" in out_str) else edition_corpus
+        formats = [fmt for fmt, enabled in (("pdf", gen_pdf), ("html", gen_html), ("txt", gen_txt)) if enabled]
+        tpl_hash = compute_paths_sha256([template_file_src, text_template_file_src, html_template_file_src])
+        ast_hash = get_file_hash(input_file)
+        record_stage(
+            manifest_corpus,
+            "render",
+            hashes={"template_sha256": tpl_hash},
+            extra={
+                "output_mode": output_mode,
+                "script": script,
+                "kpully": bool(kpully_mode),
+                "formats": formats,
+                "input_ast_sha256": ast_hash,
+            },
+        )
+    except Exception as me:
+        print(f"[WARNING] Manifest update skipped: {me}")
 
 
 if __name__ == "__main__":

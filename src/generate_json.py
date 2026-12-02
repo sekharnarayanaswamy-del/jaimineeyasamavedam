@@ -2039,5 +2039,22 @@ Examples:
             with open(output_file_path, 'w', encoding='utf-8') as outfile:
                 json.dump(output_data, outfile, indent=4, ensure_ascii=False)
             print(f"Success! Saved to '{output_file_path}'")
+            try:
+                from core.manifest import extract_ast_metrics, record_stage
+                from core.version import get_file_hash
+
+                in_hash = get_file_hash(input_file)
+                ast_hash = get_file_hash(output_file_path)
+                hash_key = "kpully_input_sha256" if Path(input_file).name == "Samam_Malayalam_Unicode.txt" else "input_sha256"
+                ast_key = "canonical_sha256" if mode_type == "collection" else "ast_sha256"
+                record_stage(
+                    mode_type,
+                    "ingest",
+                    hashes={hash_key: in_hash, ast_key: ast_hash},
+                    metrics=extract_ast_metrics(output_data),
+                    extra={"input": str(input_file).replace("\\", "/"), "ast": str(output_file_path).replace("\\", "/")},
+                )
+            except Exception as me:
+                print(f"[WARNING] Manifest update skipped: {me}")
         except IOError as e:
             print(f"Error writing to file: {e}")

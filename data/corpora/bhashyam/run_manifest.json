@@ -1,0 +1,28 @@
+{
+  "corpus": "bhashyam",
+  "edition": "1.00",
+  "engine_version": "v4.1.0+253ed25a-dirty",
+  "git_commit": "253ed25a",
+  "updated_at": "03-12-2026 00:28:21",
+  "hashes": {
+    "bhashyam_sha256": "ac402d1e87a5288da4ad2c93114e6529938d084a987f27845a9bf630a95ac7e7",
+    "patches_sha256": "7d42e7dd7f0fa0e0e2b3fb440907995b64cc3c59650e676ecd26c3e991d173b9"
+  },
+  "metrics": {
+    "total_entries": 645,
+    "with_sanskrit_bhashya": 639,
+    "with_english_meaning": 621,
+    "with_literal_meaning": 645,
+    "with_literal_meaning_hi": 645,
+    "with_wilson_meaning": 491
+  },
+  "stages": {
+    "build": {
+      "status": "DONE",
+      "output": "data/corpora/bhashyam/sayana_bhashyam.json",
+      "bhashyam_sha256": "ac402d1e87a5288da4ad2c93114e6529938d084a987f27845a9bf630a95ac7e7",
+      "patches_sha256": "7d42e7dd7f0fa0e0e2b3fb440907995b64cc3c59650e676ecd26c3e991d173b9",
+      "at": "03-12-2026 00:28:21"
+    }
+  }
+}
