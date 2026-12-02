@@ -263,7 +263,10 @@ class WebsiteGenerator:
         subset = {}
         for k in sorted(referenced_keys, key=lambda x: (0, int(x)) if x.isdigit() else (1, x)):
             if k in all_entries:
-                subset[k] = all_entries[k]
+                subset[k] = {
+                    ek: ev for ek, ev in all_entries[k].items()
+                    if ek != 'wikisource_url'
+                }
 
         out_file = self.output_dir / 'sayana_bhashyam.js'
         js_payload = f"window.JSV_SAYANA_BHASHYAM = {json.dumps(subset, ensure_ascii=False)};\n"

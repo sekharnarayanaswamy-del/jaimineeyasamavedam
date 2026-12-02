@@ -666,7 +666,7 @@ document.addEventListener('DOMContentLoaded', function() {
             flagBox.appendChild(flagDesc);
 
             pane.appendChild(flagBox);
-        } else if (entry.sanskrit_bhashya || entry.ksv_padapatha || entry.wikisource_url) {
+        } else if (entry.sanskrit_bhashya || entry.ksv_padapatha) {
             const saSec = document.createElement('div');
             saSec.className = 'bhashyam-section bhashyam-section-sa';
 
@@ -723,7 +723,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 const note = document.createElement('div');
                 note.className = 'bhashyam-source-note';
-                note.textContent = 'KSV mantra present, but Sanskrit Sāyaṇa Bhāṣyam text is not yet sourced in this edition; see the Kauthuma Saṃhitā edition below.';
+                note.textContent = 'KSV mantra present, but Sanskrit Sāyaṇa Bhāṣyam text is not yet sourced in this edition.';
                 saSec.appendChild(note);
             }
             pane.appendChild(saSec);
@@ -744,15 +744,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 rvLink.textContent = `Rigveda ${entry.rv_ref} ↗`;
                 footer.appendChild(rvLink);
             }
-        }
-        if (entry.wikisource_url) {
-            const wsLink = document.createElement('a');
-            wsLink.href = entry.wikisource_url;
-            wsLink.target = '_blank';
-            wsLink.rel = 'noopener noreferrer';
-            wsLink.className = 'bhashyam-ext-link';
-            wsLink.textContent = 'Sāmaveda Sāyaṇa Bhāṣya (Wikisource) ↗';
-            footer.appendChild(wsLink);
         }
         if (footer.childNodes.length > 0) {
             pane.appendChild(footer);
