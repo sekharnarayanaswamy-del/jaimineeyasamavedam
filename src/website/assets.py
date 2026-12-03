@@ -537,7 +537,87 @@ const highlightText = (text, query, devanagariQuery) => {
         header.appendChild(closeBtn);
         pane.appendChild(header);
 
-        // 1. Translations & AI-Assisted Gloss Section (Wilson / Literal EN or HI / Griffith)
+        // 1. Sanskrit Original (Sayana Bhashyam) Section
+        if (!entry.sanskrit_bhashya && !entry.ksv_num && !entry.rv_ref) {
+            const flagBox = document.createElement('div');
+            flagBox.className = 'bhashyam-flag-box';
+
+            const flagTitle = document.createElement('div');
+            flagTitle.className = 'bhashyam-flag-title';
+            flagTitle.textContent = '⚠ Flagged: No Corresponding KSV Ṛk';
+            flagBox.appendChild(flagTitle);
+
+            const flagDesc = document.createElement('div');
+            flagDesc.className = 'bhashyam-flag-desc';
+            const noteSuffix = entry.note ? ` (${entry.note})` : '';
+            flagDesc.textContent = `This Jaiminīya Saṃhitā/Āraṇyakam Ṛk has no corresponding mantra in the Kauthuma Saṃhitā (KSV) reconciliation table${noteSuffix}, so Sāyaṇa Bhāṣyam text is not available.`;
+            flagBox.appendChild(flagDesc);
+
+            pane.appendChild(flagBox);
+        } else if (entry.sanskrit_bhashya || entry.ksv_padapatha) {
+            const saSec = document.createElement('div');
+            saSec.className = 'bhashyam-section bhashyam-section-sa';
+
+            const saLbl = document.createElement('div');
+            saLbl.className = 'bhashyam-section-label';
+            saLbl.textContent = entry.sanskrit_bhashya
+                ? 'सायणभाष्यम् (Sanskrit Original)'
+                : 'कौथुम-पदपाठः (KSV Padapāṭha)';
+            if (entry.sanskrit_bhashya && entry.needs_proofreading) {
+                const ocrBadge = document.createElement('span');
+                ocrBadge.className = 'bhashyam-ocr-badge';
+                ocrBadge.textContent = 'OCR Draft · Needs Proofreading';
+                saLbl.appendChild(ocrBadge);
+            }
+            saSec.appendChild(saLbl);
+
+            if (entry.sanskrit_bhashya) {
+                const saWrap = document.createElement('div');
+                saWrap.className = 'bhashyam-sanskrit-wrap';
+                const isLong = entry.sanskrit_bhashya.length > 480;
+                if (isLong) saWrap.classList.add('is-collapsed');
+
+                entry.sanskrit_bhashya.split(/\n\n+/).forEach(para => {
+                    const p = document.createElement('p');
+                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
+                    p.textContent = para;
+                    saWrap.appendChild(p);
+                });
+                saSec.appendChild(saWrap);
+
+                if (isLong) {
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'bhashyam-expand-btn';
+                    moreBtn.textContent = 'Show full Bhāṣyam ▾';
+                    moreBtn.addEventListener('click', () => {
+                        const collapsed = saWrap.classList.toggle('is-collapsed');
+                        moreBtn.textContent = collapsed ? 'Show full Bhāṣyam ▾' : 'Collapse Bhāṣyam ▴';
+                    });
+                    saSec.appendChild(moreBtn);
+                }
+                if (entry.sanskrit_source_note) {
+                    const srcNote = document.createElement('div');
+                    srcNote.className = 'bhashyam-source-note';
+                    srcNote.textContent = entry.sanskrit_source_note;
+                    saSec.appendChild(srcNote);
+                }
+            } else {
+                if (entry.ksv_padapatha) {
+                    const p = document.createElement('p');
+                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
+                    p.textContent = entry.ksv_padapatha;
+                    saSec.appendChild(p);
+                }
+                const note = document.createElement('div');
+                note.className = 'bhashyam-source-note';
+                note.textContent = 'KSV mantra present, but Sanskrit Sāyaṇa Bhāṣyam text is not yet sourced in this edition.';
+                saSec.appendChild(note);
+            }
+            pane.appendChild(saSec);
+        }
+
+        // 2. Translations & AI-Assisted Gloss Section (Wilson / Literal EN or HI / Griffith)
         const enItems = [];
         if (entry.wilson_meaning) {
             enItems.push({
@@ -630,86 +710,6 @@ const highlightText = (text, query, devanagariQuery) => {
                 enSec.appendChild(card);
             });
             pane.appendChild(enSec);
-        }
-
-        // 2. Sanskrit Original (Sayana Bhashyam) Section
-        if (!entry.sanskrit_bhashya && !entry.ksv_num && !entry.rv_ref) {
-            const flagBox = document.createElement('div');
-            flagBox.className = 'bhashyam-flag-box';
-
-            const flagTitle = document.createElement('div');
-            flagTitle.className = 'bhashyam-flag-title';
-            flagTitle.textContent = '⚠ Flagged: No Corresponding KSV Ṛk';
-            flagBox.appendChild(flagTitle);
-
-            const flagDesc = document.createElement('div');
-            flagDesc.className = 'bhashyam-flag-desc';
-            const noteSuffix = entry.note ? ` (${entry.note})` : '';
-            flagDesc.textContent = `This Jaiminīya Saṃhitā/Āraṇyakam Ṛk has no corresponding mantra in the Kauthuma Saṃhitā (KSV) reconciliation table${noteSuffix}, so Sāyaṇa Bhāṣyam text is not available.`;
-            flagBox.appendChild(flagDesc);
-
-            pane.appendChild(flagBox);
-        } else if (entry.sanskrit_bhashya || entry.ksv_padapatha) {
-            const saSec = document.createElement('div');
-            saSec.className = 'bhashyam-section bhashyam-section-sa';
-
-            const saLbl = document.createElement('div');
-            saLbl.className = 'bhashyam-section-label';
-            saLbl.textContent = entry.sanskrit_bhashya
-                ? 'सायणभाष्यम् (Sanskrit Original)'
-                : 'कौथुम-पदपाठः (KSV Padapāṭha)';
-            if (entry.sanskrit_bhashya && entry.needs_proofreading) {
-                const ocrBadge = document.createElement('span');
-                ocrBadge.className = 'bhashyam-ocr-badge';
-                ocrBadge.textContent = 'OCR Draft · Needs Proofreading';
-                saLbl.appendChild(ocrBadge);
-            }
-            saSec.appendChild(saLbl);
-
-            if (entry.sanskrit_bhashya) {
-                const saWrap = document.createElement('div');
-                saWrap.className = 'bhashyam-sanskrit-wrap';
-                const isLong = entry.sanskrit_bhashya.length > 480;
-                if (isLong) saWrap.classList.add('is-collapsed');
-
-                entry.sanskrit_bhashya.split(/\n\n+/).forEach(para => {
-                    const p = document.createElement('p');
-                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
-                    p.textContent = para;
-                    saWrap.appendChild(p);
-                });
-                saSec.appendChild(saWrap);
-
-                if (isLong) {
-                    const moreBtn = document.createElement('button');
-                    moreBtn.type = 'button';
-                    moreBtn.className = 'bhashyam-expand-btn';
-                    moreBtn.textContent = 'Show full Bhāṣyam ▾';
-                    moreBtn.addEventListener('click', () => {
-                        const collapsed = saWrap.classList.toggle('is-collapsed');
-                        moreBtn.textContent = collapsed ? 'Show full Bhāṣyam ▾' : 'Collapse Bhāṣyam ▴';
-                    });
-                    saSec.appendChild(moreBtn);
-                }
-                if (entry.sanskrit_source_note) {
-                    const srcNote = document.createElement('div');
-                    srcNote.className = 'bhashyam-source-note';
-                    srcNote.textContent = entry.sanskrit_source_note;
-                    saSec.appendChild(srcNote);
-                }
-            } else {
-                if (entry.ksv_padapatha) {
-                    const p = document.createElement('p');
-                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
-                    p.textContent = entry.ksv_padapatha;
-                    saSec.appendChild(p);
-                }
-                const note = document.createElement('div');
-                note.className = 'bhashyam-source-note';
-                note.textContent = 'KSV mantra present, but Sanskrit Sāyaṇa Bhāṣyam text is not yet sourced in this edition.';
-                saSec.appendChild(note);
-            }
-            pane.appendChild(saSec);
         }
 
         // Footer with external reference links

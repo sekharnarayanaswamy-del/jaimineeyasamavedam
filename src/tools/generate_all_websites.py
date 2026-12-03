@@ -265,6 +265,25 @@ def main():
         print("\n>>> Applying Lunr search highlighting patches across all generated sites...")
         run_command([sys.executable, str(patcher_script)], desc="Running patch_highlight_js.py")
 
+    # Sync gateway landing page version and generation timestamp
+    gateway_index = ROOT_DIR / "docs" / "index.html"
+    if gateway_index.exists():
+        try:
+            sys.path.insert(0, str(SRC_DIR))
+            from core.version import get_corpus_edition
+            ver = get_corpus_edition("samhita") or "3.40"
+        except Exception:
+            ver = "3.40"
+        import datetime
+        import re
+        now_str = datetime.datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+        content = gateway_index.read_text(encoding="utf-8")
+        pattern = r'<div class="footer-meta">[\s\S]*?</div>'
+        replacement = f'<div class="footer-meta">\n                संस्करणम्: {ver} ,  निर्मितम्: {now_str}\n            </div>'
+        if re.search(pattern, content):
+            gateway_index.write_text(re.sub(pattern, replacement, content), encoding="utf-8")
+            print(f"\n>>> Synced docs/index.html footer: संस्करणम्: {ver} ,  निर्मितम्: {now_str}")
+
     if corpus_targets:
         try:
             if str(SRC_DIR) not in sys.path:

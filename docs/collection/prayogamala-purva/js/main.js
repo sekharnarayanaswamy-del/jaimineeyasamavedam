@@ -506,4 +506,277 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // In-place Sayana Bhashyam Commentary Pane (per-gloss EN / HI toggle, default English)
+    const renderBhashyamPane = (pane, ksvNum, entry, paneLang = null) => {
+        const activeGlossLang = (paneLang === 'en' || paneLang === 'hi')
+            ? paneLang
+            : (pane.getAttribute('data-gloss-lang') || 'en');
+        pane.setAttribute('data-gloss-lang', activeGlossLang);
+        pane.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'bhashyam-pane-header';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'bhashyam-pane-title';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'sanskrit-text bhashyam-title-sa';
+        titleSpan.textContent = 'सायणभाष्यम्';
+        titleWrap.appendChild(titleSpan);
+
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'bhashyam-title-meta';
+        const refParts = [];
+        if (entry.ksv_num) refParts.push(`KSV #${entry.ksv_num}`);
+        else if (String(ksvNum).startsWith('JSV-')) refParts.push('JSV');
+        if (entry.ksv_ref) refParts.push(entry.ksv_ref);
+        if (entry.rv_ref) refParts.push(`RV ${entry.rv_ref}`);
+        metaSpan.textContent = refParts.length ? `• ${refParts.join(' · ')}` : '';
+        titleWrap.appendChild(metaSpan);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'bhashyam-close-btn';
+        closeBtn.setAttribute('aria-label', 'Close commentary pane');
+        closeBtn.textContent = '✕';
+        closeBtn.addEventListener('click', () => {
+            pane.hidden = true;
+            pane.removeAttribute('data-active-ksv');
+            const entryBox = pane.closest('.sama-entry');
+            if (entryBox) {
+                entryBox.querySelectorAll('.bhashyam-toggle-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+            }
+        });
+
+        header.appendChild(titleWrap);
+        header.appendChild(closeBtn);
+        pane.appendChild(header);
+
+        // 1. Translations & AI-Assisted Gloss Section (Wilson / Literal EN or HI / Griffith)
+        const enItems = [];
+        if (entry.wilson_meaning) {
+            enItems.push({
+                label: 'H.H. Wilson (after Sāyaṇa)',
+                text: entry.wilson_meaning,
+                badge: 'Traditional',
+                isDeva: false
+            });
+        }
+        if (entry.literal_meaning || entry.literal_meaning_hi) {
+            const useHindi = activeGlossLang === 'hi' && entry.literal_meaning_hi;
+            enItems.push({
+                label: useHindi ? 'भावार्थः (सायणभाष्य-पदपाठाधारितः)' : 'Literal English (Sāyaṇa & Padapāṭha)',
+                text: useHindi ? entry.literal_meaning_hi : (entry.literal_meaning || entry.literal_meaning_hi),
+                badge: useHindi ? 'AI-Assisted Gloss · हिन्दी' : 'AI-Assisted Gloss · EN',
+                isDeva: Boolean(useHindi),
+                isAiGloss: Boolean(entry.literal_meaning && entry.literal_meaning_hi)
+            });
+        }
+        if (entry.english_meaning) {
+            enItems.push({
+                label: entry.english_source || 'Ralph T. H. Griffith',
+                text: entry.english_meaning,
+                badge: 'Poetic',
+                isDeva: false
+            });
+        }
+
+        if (enItems.length > 0) {
+            const enSec = document.createElement('div');
+            enSec.className = 'bhashyam-section bhashyam-section-en';
+
+            const enLbl = document.createElement('div');
+            enLbl.className = 'bhashyam-section-label';
+            enLbl.textContent = enItems.length > 1 ? 'Translations & Literal Meaning' : 'English Meaning';
+            enSec.appendChild(enLbl);
+
+            enItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bhashyam-translation-item';
+
+                const metaRow = document.createElement('div');
+                metaRow.className = 'bhashyam-translation-meta';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = item.isDeva ? 'bhashyam-translation-name sanskrit-text' : 'bhashyam-translation-name';
+                nameSpan.textContent = item.label;
+                metaRow.appendChild(nameSpan);
+
+                if (item.isAiGloss) {
+                    const pill = document.createElement('div');
+                    pill.className = 'bhashyam-gloss-pill';
+                    pill.setAttribute('role', 'group');
+                    pill.setAttribute('aria-label', 'Switch AI gloss language');
+
+                    const tag = document.createElement('span');
+                    tag.className = 'bhashyam-gloss-tag';
+                    tag.textContent = 'AI-Assisted Gloss';
+                    pill.appendChild(tag);
+
+                    [['en', 'EN'], ['hi', 'हिन्दी']].forEach(([code, lbl]) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        const isActive = (activeGlossLang === 'hi' && code === 'hi') || (activeGlossLang !== 'hi' && code === 'en');
+                        b.className = isActive ? 'bhashyam-gloss-lang-btn active' : 'bhashyam-gloss-lang-btn';
+                        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                        b.textContent = lbl;
+                        b.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            renderBhashyamPane(pane, ksvNum, entry, code);
+                        });
+                        pill.appendChild(b);
+                    });
+
+                    metaRow.appendChild(pill);
+                } else if (enItems.length > 1 && item.badge) {
+                    const badge = document.createElement('span');
+                    badge.className = 'bhashyam-translation-badge';
+                    badge.textContent = item.badge;
+                    metaRow.appendChild(badge);
+                }
+
+                card.appendChild(metaRow);
+
+                const enText = document.createElement('p');
+                enText.className = item.isDeva ? 'bhashyam-hindi-text sanskrit-text' : 'bhashyam-english-text';
+                enText.textContent = item.text;
+                card.appendChild(enText);
+
+                enSec.appendChild(card);
+            });
+            pane.appendChild(enSec);
+        }
+
+        // 2. Sanskrit Original (Sayana Bhashyam) Section
+        if (!entry.sanskrit_bhashya && !entry.ksv_num && !entry.rv_ref) {
+            const flagBox = document.createElement('div');
+            flagBox.className = 'bhashyam-flag-box';
+
+            const flagTitle = document.createElement('div');
+            flagTitle.className = 'bhashyam-flag-title';
+            flagTitle.textContent = '⚠ Flagged: No Corresponding KSV Ṛk';
+            flagBox.appendChild(flagTitle);
+
+            const flagDesc = document.createElement('div');
+            flagDesc.className = 'bhashyam-flag-desc';
+            const noteSuffix = entry.note ? ` (${entry.note})` : '';
+            flagDesc.textContent = `This Jaiminīya Saṃhitā/Āraṇyakam Ṛk has no corresponding mantra in the Kauthuma Saṃhitā (KSV) reconciliation table${noteSuffix}, so Sāyaṇa Bhāṣyam text is not available.`;
+            flagBox.appendChild(flagDesc);
+
+            pane.appendChild(flagBox);
+        } else if (entry.sanskrit_bhashya || entry.ksv_padapatha) {
+            const saSec = document.createElement('div');
+            saSec.className = 'bhashyam-section bhashyam-section-sa';
+
+            const saLbl = document.createElement('div');
+            saLbl.className = 'bhashyam-section-label';
+            saLbl.textContent = entry.sanskrit_bhashya
+                ? 'सायणभाष्यम् (Sanskrit Original)'
+                : 'कौथुम-पदपाठः (KSV Padapāṭha)';
+            if (entry.sanskrit_bhashya && entry.needs_proofreading) {
+                const ocrBadge = document.createElement('span');
+                ocrBadge.className = 'bhashyam-ocr-badge';
+                ocrBadge.textContent = 'OCR Draft · Needs Proofreading';
+                saLbl.appendChild(ocrBadge);
+            }
+            saSec.appendChild(saLbl);
+
+            if (entry.sanskrit_bhashya) {
+                const saWrap = document.createElement('div');
+                saWrap.className = 'bhashyam-sanskrit-wrap';
+                const isLong = entry.sanskrit_bhashya.length > 480;
+                if (isLong) saWrap.classList.add('is-collapsed');
+
+                entry.sanskrit_bhashya.split(/\n\n+/).forEach(para => {
+                    const p = document.createElement('p');
+                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
+                    p.textContent = para;
+                    saWrap.appendChild(p);
+                });
+                saSec.appendChild(saWrap);
+
+                if (isLong) {
+                    const moreBtn = document.createElement('button');
+                    moreBtn.type = 'button';
+                    moreBtn.className = 'bhashyam-expand-btn';
+                    moreBtn.textContent = 'Show full Bhāṣyam ▾';
+                    moreBtn.addEventListener('click', () => {
+                        const collapsed = saWrap.classList.toggle('is-collapsed');
+                        moreBtn.textContent = collapsed ? 'Show full Bhāṣyam ▾' : 'Collapse Bhāṣyam ▴';
+                    });
+                    saSec.appendChild(moreBtn);
+                }
+                if (entry.sanskrit_source_note) {
+                    const srcNote = document.createElement('div');
+                    srcNote.className = 'bhashyam-source-note';
+                    srcNote.textContent = entry.sanskrit_source_note;
+                    saSec.appendChild(srcNote);
+                }
+            } else {
+                if (entry.ksv_padapatha) {
+                    const p = document.createElement('p');
+                    p.className = 'bhashyam-sanskrit-text sanskrit-text';
+                    p.textContent = entry.ksv_padapatha;
+                    saSec.appendChild(p);
+                }
+                const note = document.createElement('div');
+                note.className = 'bhashyam-source-note';
+                note.textContent = 'KSV mantra present, but Sanskrit Sāyaṇa Bhāṣyam text is not yet sourced in this edition.';
+                saSec.appendChild(note);
+            }
+            pane.appendChild(saSec);
+        }
+
+        // Footer with external reference links
+        const footer = document.createElement('div');
+        footer.className = 'bhashyam-pane-footer';
+
+        if (entry.rv_ref) {
+            const parts = entry.rv_ref.split('.');
+            if (parts.length === 3) {
+                const rvLink = document.createElement('a');
+                rvLink.href = `https://hvram1.github.io/rigveda.sanatana.in/rik/${parts[0]}/${parts[1]}/${parts[2]}/`;
+                rvLink.target = '_blank';
+                rvLink.rel = 'noopener noreferrer';
+                rvLink.className = 'bhashyam-ext-link';
+                rvLink.textContent = `Rigveda ${entry.rv_ref} ↗`;
+                footer.appendChild(rvLink);
+            }
+        }
+        if (footer.childNodes.length > 0) {
+            pane.appendChild(footer);
+        }
+    };
+
+    document.querySelectorAll('.bhashyam-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const ksvNum = this.getAttribute('data-ksv-num');
+            const samaEntry = this.closest('.sama-entry');
+            if (!samaEntry || !ksvNum) return;
+            const pane = samaEntry.querySelector('.bhashyam-pane');
+            if (!pane) return;
+
+            const isSameOpen = !pane.hidden && pane.getAttribute('data-active-ksv') === ksvNum;
+            samaEntry.querySelectorAll('.bhashyam-toggle-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+            if (isSameOpen) {
+                pane.hidden = true;
+                pane.removeAttribute('data-active-ksv');
+                return;
+            }
+
+            // Open or switch to this KSV's commentary
+            pane.removeAttribute('data-gloss-lang');
+            const data = window.JSV_SAYANA_BHASHYAM || {};
+            const entry = data[ksvNum];
+            if (!entry) return;
+
+            renderBhashyamPane(pane, ksvNum, entry);
+            pane.setAttribute('data-active-ksv', ksvNum);
+            pane.hidden = false;
+            this.setAttribute('aria-expanded', 'true');
+        });
+    });
 });

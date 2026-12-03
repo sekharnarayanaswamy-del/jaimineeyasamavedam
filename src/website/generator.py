@@ -29,7 +29,7 @@ except ImportError:
     try:
         from src.utils import get_generated_metadata, normalize_to_dd_mm_yyyy
     except ImportError:
-        def get_generated_metadata(): return {"version": "3.0", "generated_at": ""}
+        def get_generated_metadata(*args, **kwargs): return {"version": "3.0", "generated_at": datetime.now().strftime("%d-%m-%Y %H:%M:%S")}
         def normalize_to_dd_mm_yyyy(d): return d
 
 try:
@@ -424,6 +424,21 @@ class WebsiteGenerator:
 </aside>'''
 
 
+    def _get_footer_html(self) -> str:
+        """Render standardized page footer with corpus edition version and generation timestamp."""
+        ver = self.metadata.get("version", "")
+        gen_at = self.generated_at or ""
+        meta_parts = []
+        if ver:
+            meta_parts.append(f"Version {ver}")
+        if gen_at:
+            meta_parts.append(f"Generated on {gen_at}")
+        meta_line = " &bull; ".join(meta_parts)
+        return f'''
+            <footer class="footer">
+                {self.config['footer_sa']}{f"<br>{meta_line}" if meta_line else ""}
+            </footer>'''
+
     def _generate_homepage(self):
         """Generate the homepage"""
         L = self.labels
@@ -523,10 +538,7 @@ class WebsiteGenerator:
             
             {parva_sections}
             
-            <footer class="footer">
-                {self.config['footer_sa']}<br>
-                Generated on {self.generated_at}
-            </footer>
+            {self._get_footer_html()}
         </main>
     </div>
     <div class="search-modal" id="search-modal">
@@ -656,6 +668,7 @@ class WebsiteGenerator:
             <section class="alphabetical-section">
                 {self._get_header_index_html()}
             </section>
+            {self._get_footer_html()}
         </main>
     </div>
     <div class="search-modal" id="search-modal">
@@ -810,6 +823,7 @@ class WebsiteGenerator:
                     {list_html}
                 </div>
             </section>
+            {self._get_footer_html()}
         </main>
     </div>
     <div class="search-modal" id="search-modal">
@@ -1320,9 +1334,7 @@ class WebsiteGenerator:
             
             {closing_mantras_html}
             
-            <footer class="footer">
-                {self.config['footer_sa']}
-            </footer>
+            {self._get_footer_html()}
         </main>
         
     </div>
@@ -1421,6 +1433,7 @@ class WebsiteGenerator:
                 </style>
                 {html_content}
             </div>
+            {self._get_footer_html()}
         </main>
     </div>
 </body>
