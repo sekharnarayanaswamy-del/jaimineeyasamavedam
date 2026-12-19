@@ -2289,7 +2289,7 @@ def format_rik_only(subsection, supersection_title, section_title, subsection_ti
     
 
     # Page Break / Indexing
-    is_flow = CURRENT_FLOW_VARIANT or (layout_mode == 'flow')
+    is_flow = CURRENT_FLOW_VARIANT
     if is_flow:
         formatted_output.append(r"\par\penalty 0\vspace{0.75em plus 0.05em minus 0.05em}")
     else:
@@ -2389,7 +2389,7 @@ def format_samam_only(subsection, supersection_title, section_title, subsection_
     index_title = re.sub(r'[|॥]', '', subsection_title).strip() if subsection_title else ""
 
     # Page Break / Indexing
-    is_flow = CURRENT_FLOW_VARIANT or (layout_mode == 'flow')
+    is_flow = CURRENT_FLOW_VARIANT
     if is_flow:
         formatted_output.append(r"\par\penalty 0\vspace{0.75em plus 0.05em minus 0.05em}")
     else:
@@ -2531,7 +2531,7 @@ def format_rik_nometa(subsection, supersection_title, section_title, subsection_
     
 
     # Page Break / Indexing
-    is_flow = CURRENT_FLOW_VARIANT or (layout_mode == 'flow')
+    is_flow = CURRENT_FLOW_VARIANT
     if is_flow:
         formatted_output.append(r"\par\penalty 0\vspace{0.75em plus 0.05em minus 0.05em}")
     else:
@@ -2618,7 +2618,7 @@ def format_samam_nometa(subsection, supersection_title, section_title, subsectio
     index_title = re.sub(r'[|॥]', '', subsection_title).strip() if subsection_title else ""
 
     # Page Break / Indexing
-    is_flow = CURRENT_FLOW_VARIANT or (layout_mode == 'flow')
+    is_flow = CURRENT_FLOW_VARIANT
     if is_flow:
         formatted_output.append(r"\par\penalty 0\vspace{0.75em plus 0.05em minus 0.05em}")
     else:

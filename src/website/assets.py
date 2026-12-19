@@ -711,26 +711,6 @@ const highlightText = (text, query, devanagariQuery) => {
             });
             pane.appendChild(enSec);
         }
-
-        // Footer with external reference links
-        const footer = document.createElement('div');
-        footer.className = 'bhashyam-pane-footer';
-
-        if (entry.rv_ref) {
-            const parts = entry.rv_ref.split('.');
-            if (parts.length === 3) {
-                const rvLink = document.createElement('a');
-                rvLink.href = `https://hvram1.github.io/rigveda.sanatana.in/rik/${parts[0]}/${parts[1]}/${parts[2]}/`;
-                rvLink.target = '_blank';
-                rvLink.rel = 'noopener noreferrer';
-                rvLink.className = 'bhashyam-ext-link';
-                rvLink.textContent = `Rigveda ${entry.rv_ref} ↗`;
-                footer.appendChild(rvLink);
-            }
-        }
-        if (footer.childNodes.length > 0) {
-            pane.appendChild(footer);
-        }
     };
 
     document.querySelectorAll('.bhashyam-toggle-btn').forEach(btn => {
@@ -1850,27 +1830,6 @@ background: var(--bg-sidebar);
     margin-top: 0.25rem;
 }
 
-.bhashyam-pane-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.65rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(46, 107, 94, 0.15);
-}
-
-.bhashyam-ext-link {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: #2E6B5E;
-    text-decoration: none;
-}
-
-.bhashyam-ext-link:hover {
-    text-decoration: underline;
-}
-
 /* Mantra Text Box */
 .mantra-box {
     background: var(--bg-verse);
@@ -2660,6 +2619,25 @@ sup.footnote-ref a:hover {
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 0.5rem;
+}
+
+.index-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.index-row-label {
+    font-family: var(--font-sanskrit);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-secondary);
+    min-width: 120px;
+    text-align: right;
+    margin-right: 0.25rem;
 }
 
 .index-link-item {

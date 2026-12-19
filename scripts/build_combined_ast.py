@@ -27,7 +27,7 @@ def build_combined_ast():
         'meta': {
             'version': f"{v_sam}+{v_aar}",
             'generated_at': sam_ast.get('meta', {}).get('generated_at', ''),
-            'title': 'जैमिनीयसामवेद-संहितारण्यकम्',
+            'title': 'जैमिनीयसामवेदः — संहिता आरण्यकम् च',
             'description': 'Jaimineeya Sama Samhita and Aranyakam combined Samam edition with associated metadata'
         },
         'supersection': {},

@@ -728,26 +728,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             pane.appendChild(enSec);
         }
-
-        // Footer with external reference links
-        const footer = document.createElement('div');
-        footer.className = 'bhashyam-pane-footer';
-
-        if (entry.rv_ref) {
-            const parts = entry.rv_ref.split('.');
-            if (parts.length === 3) {
-                const rvLink = document.createElement('a');
-                rvLink.href = `https://hvram1.github.io/rigveda.sanatana.in/rik/${parts[0]}/${parts[1]}/${parts[2]}/`;
-                rvLink.target = '_blank';
-                rvLink.rel = 'noopener noreferrer';
-                rvLink.className = 'bhashyam-ext-link';
-                rvLink.textContent = `Rigveda ${entry.rv_ref} ↗`;
-                footer.appendChild(rvLink);
-            }
-        }
-        if (footer.childNodes.length > 0) {
-            pane.appendChild(footer);
-        }
     };
 
     document.querySelectorAll('.bhashyam-toggle-btn').forEach(btn => {

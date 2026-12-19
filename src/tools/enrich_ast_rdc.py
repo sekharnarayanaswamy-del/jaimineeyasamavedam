@@ -156,6 +156,8 @@ def parse_raw_rik_metadata(meta_str):
 
 def clean_scope(text):
     """Detach scope prefixes (द्वयोः, त्रयाणां, etc.) and resolve sandhi at boundary"""
+    # Strip any leading Sāmam-name/note prefix before an explicit scope marker
+    text = re.sub(r'^.*?(?:द्वयोः|त्रयाणां|चतुर्णां)\s+', '', text)
     text = re.sub(r'^द्वयोरि', 'इ', text)
     text = re.sub(r'^द्वयोरा', 'आ', text)
     text = re.sub(r'^द्वयोरु', 'उ', text)

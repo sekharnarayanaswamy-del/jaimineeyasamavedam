@@ -1,0 +1,1668 @@
+/* Jaimineeya Samaveda — Wide-Screen Aesthetic Layout Prototype Stylesheet
+   Preserves the authentic palette & swara typography while eliminating the 900px/1200px caps. */
+
+:root {
+    /* Authentic Core Palette */
+    --color-bg-main: #F9F4E8;
+    --color-bg-card: #EFE6D5;
+    --color-bg-elevated: #FFFDF8;
+    --color-text: #2C2C2C;
+    --color-accent: #FF6B35;
+    --color-primary: var(--color-accent);
+    --color-secondary: var(--color-text);
+
+    --primary-maroon: #D35400;
+    --primary-gold: #8B5A2B;
+    --accent-orange: #D2691E;
+    --bhashyam-teal: #2E6B5E;
+    --bhashyam-teal-dark: #1F4E45;
+    --bhashyam-bg: #F4F7F4;
+
+    --bg-main: var(--color-bg-main);
+    --bg-sidebar: #FCF9F0;
+    --bg-hover: #E8DCC0;
+    --bg-card: var(--color-bg-card);
+    --bg-verse: var(--color-bg-card);
+
+    --text-primary: var(--color-text);
+    --text-secondary: #4A4A4A;
+    --text-muted: #6B6B6B;
+    --text-link: #D35400;
+
+    --border-color: #D8CCB8;
+    --border-light: #E8DCC0;
+
+    --font-heading: 'AdishilaVedic', 'Noto Serif Devanagari', serif;
+    --font-body: 'AdishilaVedic', 'Noto Serif Devanagari', 'Inter', sans-serif;
+    --font-sanskrit: 'AdishilaVedic', 'Noto Serif Devanagari', serif;
+    --font-ui: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    --font-num: 'AdishilaSanVedic', 'Inter', 'Noto Sans Devanagari', sans-serif;
+
+    --sidebar-width: 248px;
+    --sidebar-collapsed-width: 60px;
+    --topbar-height: 56px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.65;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--text-link);
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+.sanskrit-text {
+    font-family: var(--font-sanskrit);
+    letter-spacing: 0.015em;
+}
+
+.number, .stat-value, .rishi-rank {
+    font-family: var(--font-num);
+}
+
+/* =========================================================================
+   PROTOTYPE SWITCHER BANNER (Topmost bar for comparing screens)
+   ========================================================================= */
+.proto-bar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: #2C241D;
+    color: #F5ECD8;
+    padding: 0.45rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+.proto-bar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: #FFFDF8;
+}
+
+.proto-badge {
+    background: rgba(255, 107, 53, 0.22);
+    border: 1px solid rgba(255, 107, 53, 0.65);
+    color: #FFB396;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+}
+
+.proto-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.proto-tab {
+    color: #E2D5BE;
+    padding: 0.28rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.proto-tab:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-tab.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.proto-metrics {
+    color: #CBBBA0;
+    font-size: 0.76rem;
+}
+
+/* =========================================================================
+   APP SHELL: Collapsible Left Rail + Fluid Full-Width Workspace
+   ========================================================================= */
+.app-shell {
+    display: flex;
+    min-height: calc(100vh - 40px);
+    width: 100%;
+}
+
+.sidebar-rail {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    padding: 1.1rem 1rem;
+    position: sticky;
+    top: 40px;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    transition: width 0.22s ease, padding 0.22s ease;
+}
+
+.sidebar-rail::-webkit-scrollbar {
+    width: 5px;
+}
+.sidebar-rail::-webkit-scrollbar-thumb {
+    background: rgba(139, 90, 43, 0.35);
+    border-radius: 3px;
+}
+
+body.rail-collapsed .sidebar-rail {
+    width: var(--sidebar-collapsed-width);
+    padding: 0.9rem 0.45rem;
+    align-items: center;
+}
+
+body.rail-collapsed .rail-full-only {
+    display: none !important;
+}
+
+.rail-compact-only {
+    display: none;
+}
+body.rail-collapsed .rail-compact-only {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.rail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-block {
+    text-align: left;
+}
+
+.logo-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    line-height: 1.3;
+}
+
+.logo-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.rail-toggle-btn {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.rail-toggle-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.nav-section h3 {
+    font-family: var(--font-sanskrit);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-section h3 .count-pill {
+    font-family: var(--font-num);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 3px 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-family: var(--font-num);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+.jump-input {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    font-family: var(--font-num);
+    font-size: 0.85rem;
+    background: #fff;
+}
+
+.jump-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.14);
+}
+
+.search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: var(--color-bg-elevated);
+    border: 1px solid #C08535;
+    border-radius: 8px;
+    color: #7A3E10;
+    font-family: var(--font-sanskrit);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(192, 133, 53, 0.16);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+}
+
+.footer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.42rem 0.5rem;
+    background: #F4F1EA;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: var(--font-sanskrit);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.footer-btn:hover,
+.footer-btn.active {
+    background: #E8DCC0;
+    border-color: #C8B48A;
+    color: var(--primary-maroon);
+}
+
+.compact-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.compact-icon-btn:hover,
+.compact-icon-btn.active {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+/* =========================================================================
+   FLUID MAIN WORKSPACE (Uses full remaining screen width cleanly!)
+   ========================================================================= */
+.workspace {
+    flex: 1;
+    min-width: 0;
+    padding: 1.25rem clamp(1.25rem, 2.5vw, 2.5rem) 3rem;
+}
+
+/* Unified Top Utility Header */
+.workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.5rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.breadcrumb-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sanskrit);
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.breadcrumb a {
+    color: var(--text-link);
+}
+
+.title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.title-row h1 {
+    font-family: var(--font-sanskrit);
+    font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.header-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.22rem 0.7rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.segmented-control {
+    display: inline-flex;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.seg-btn {
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.seg-btn:hover {
+    color: var(--text-primary);
+}
+
+.seg-btn.active {
+    background: var(--color-bg-elevated);
+    color: var(--primary-maroon);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* =========================================================================
+   SCREEN 1: KANDAH STUDY VIEW
+   ========================================================================= */
+.samam-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+}
+
+.samam-strip-label {
+    font-family: var(--font-sanskrit);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary-gold);
+    white-space: nowrap;
+    padding-right: 0.4rem;
+    border-right: 1px solid var(--border-color);
+}
+
+.samam-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex-wrap: wrap;
+}
+
+.samam-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.62rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: var(--font-num);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.samam-pill:hover,
+.samam-pill.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+}
+
+/* Split Study Grid: Primary Vedic Text (left) + Sticky Bhāṣyam Inspector (right) */
+.study-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.95fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.study-layout.bhashyam-closed {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.study-primary-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    min-width: 0;
+}
+
+/* Sama Card */
+.sama-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.15rem 1.35rem;
+    box-shadow: 0 2px 10px rgba(44, 36, 29, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    scroll-margin-top: 80px;
+}
+
+.sama-card.is-inspected {
+    border-color: var(--bhashyam-teal);
+    box-shadow: 0 4px 18px rgba(46, 107, 94, 0.11);
+}
+
+/* Compact Inline Metadata Ribbon (replaces tall brown 2-row table) */
+.sama-meta-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.sama-id-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sama-id-badge {
+    font-family: var(--font-num);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary-gold);
+    padding: 0.18rem 0.65rem;
+    border-radius: 6px;
+}
+
+.sama-global-badge {
+    font-family: var(--font-num);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+}
+
+.meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+
+.meta-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    background: #FBF7EE;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.meta-chip-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--primary-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.meta-chip-val {
+    font-family: var(--font-sanskrit);
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Optional Side-by-Side Rk | Sama mode when Bhashyam drawer is closed */
+.verse-content-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+body.mode-rk-sama-side .study-layout.bhashyam-closed .verse-content-grid.has-rik {
+    display: grid;
+    grid-template-columns: minmax(340px, 0.94fr) minmax(0, 1.3fr);
+    gap: 1.15rem;
+    align-items: stretch;
+}
+
+body.mode-rk-sama-side .study-layout.bhashyam-closed .verse-content-grid.has-rik .rik-text {
+    font-size: 1.32rem;
+    line-height: 1.95;
+}
+
+.rik-pada {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+body.mode-rk-sama-side .study-layout.bhashyam-closed .verse-content-grid.has-rik .rik-box,
+body.mode-rk-sama-side .study-layout.bhashyam-closed .verse-content-grid.has-rik .mantra-box {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Rik Box */
+.rik-box {
+    background: #FFF8DC;
+    border-left: 4px solid var(--primary-gold);
+    padding: 0.9rem 1.15rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.box-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+}
+
+.box-eyebrow-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary-gold);
+}
+
+.rik-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.48rem;
+    line-height: 2;
+    color: #1565c0;
+    text-align: center;
+}
+
+.rik-bhashyam-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed rgba(139, 90, 43, 0.25);
+}
+
+.bhashyam-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid #C8B48A;
+    border-radius: 999px;
+    background: #FFFDF7;
+    color: #5D4037;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.bhashyam-toggle-btn:hover {
+    background: #F5ECD8;
+    border-color: var(--primary-gold);
+}
+
+.bhashyam-toggle-btn[aria-expanded="true"] {
+    background: var(--bhashyam-teal);
+    border-color: var(--bhashyam-teal);
+    color: #fff;
+}
+
+.bhashyam-btn-meta {
+    font-size: 0.76rem;
+    opacity: 0.88;
+}
+
+/* Vedic Accent Marks inside Rik */
+.accent-swarita,
+.accent-anudatta,
+.accent-kampa,
+.accent-trikampa {
+    display: inline-block;
+    width: 0;
+    overflow: visible;
+    color: #1565c0;
+    font-weight: bold;
+    font-size: 1.2em;
+    position: relative;
+    left: -0.1em;
+    bottom: 0.12em;
+}
+
+.accent-visarga {
+    left: -0.42em !important;
+}
+
+.danda {
+    margin: 0 0.18em;
+}
+
+.mantra-number {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--primary-maroon);
+    font-weight: 600;
+}
+
+/* Sāma Gānam Box & Stacked Swara Typography */
+.mantra-box {
+    background: var(--bg-verse);
+    border-left: 4px solid var(--color-accent);
+    padding: 0.95rem 1.2rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.sama-header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed rgba(139, 90, 43, 0.22);
+}
+
+.sama-header-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.32rem;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.sama-metadata-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.22rem;
+    color: #8B4513;
+}
+
+.mantra-container {
+    font-family: var(--font-sanskrit);
+    line-height: 2.1;
+    color: var(--text-primary);
+    text-align: left;
+}
+
+.mantra-word {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    vertical-align: top;
+}
+
+.mantra-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.48rem;
+    line-height: 1.22;
+    color: #000;
+}
+
+.swara-text {
+    font-family: var(--font-sanskrit);
+    color: #c62828;
+    font-size: 1.18rem;
+    line-height: 1;
+    text-align: center;
+    margin-top: -0.18em;
+    min-height: 1em;
+    padding-right: 2px;
+}
+
+.word-space {
+    width: 0.32em;
+}
+
+.mantra-break {
+    flex-basis: 100%;
+    height: 0.65rem;
+    width: 100%;
+}
+
+sup.footnote-ref {
+    font-size: 0.66em;
+    position: relative;
+    top: -0.35em;
+}
+
+sup.footnote-ref a {
+    color: #1565c0;
+    font-weight: 700;
+}
+
+.sama-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.audio-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.68rem;
+    background: var(--bg-sidebar);
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Sticky Right Commentary Inspector */
+.study-inspector-col {
+    position: sticky;
+    top: 52px;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+}
+
+.study-layout.bhashyam-closed .study-inspector-col {
+    display: none;
+}
+
+.bhashyam-pane {
+    background: var(--bhashyam-bg);
+    border: 1px solid rgba(46, 107, 94, 0.25);
+    border-left: 4px solid var(--bhashyam-teal);
+    border-radius: 0 12px 12px 0;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 6px 22px rgba(31, 78, 69, 0.08);
+}
+
+.bhashyam-pane-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(46, 107, 94, 0.2);
+}
+
+.bhashyam-pane-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.bhashyam-title-top {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.bhashyam-title-sa {
+    font-family: var(--font-sanskrit);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--bhashyam-teal-dark);
+}
+
+.bhashyam-title-meta {
+    font-size: 0.82rem;
+    color: #4B635E;
+    font-weight: 600;
+}
+
+.bhashyam-context-hint {
+    font-size: 0.74rem;
+    color: #5C746F;
+}
+
+.bhashyam-close-btn {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(46, 107, 94, 0.28);
+    border-radius: 6px;
+    color: var(--bhashyam-teal);
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.bhashyam-close-btn:hover {
+    background: rgba(46, 107, 94, 0.12);
+}
+
+.bhashyam-tabs {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(46, 107, 94, 0.16);
+    padding-bottom: 0.5rem;
+}
+
+.bhashyam-tab-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #4B635E;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.bhashyam-tab-btn:hover {
+    background: rgba(46, 107, 94, 0.08);
+}
+
+.bhashyam-tab-btn.active {
+    background: var(--bhashyam-teal);
+    color: #fff;
+}
+
+.bhashyam-section {
+    margin-bottom: 0.95rem;
+}
+
+.bhashyam-section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--bhashyam-teal);
+    margin-bottom: 0.4rem;
+}
+
+.bhashyam-translation-item {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(46, 107, 94, 0.15);
+    border-radius: 8px;
+    padding: 0.68rem 0.85rem;
+    margin-bottom: 0.55rem;
+}
+
+.bhashyam-translation-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.bhashyam-translation-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--bhashyam-teal-dark);
+}
+
+.bhashyam-translation-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #4B635E;
+    background: rgba(46, 107, 94, 0.1);
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+}
+
+.bhashyam-gloss-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    background: rgba(46, 107, 94, 0.08);
+    border: 1px solid rgba(46, 107, 94, 0.18);
+    border-radius: 999px;
+    padding: 0.1rem 0.16rem 0.1rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #4B635E;
+}
+
+.bhashyam-gloss-lang-btn {
+    border: none;
+    background: transparent;
+    color: #4B635E;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.bhashyam-gloss-lang-btn.active {
+    background: var(--bhashyam-teal);
+    color: #fff;
+}
+
+.bhashyam-english-text {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--text-primary);
+}
+
+.bhashyam-hindi-text,
+.bhashyam-sanskrit-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.06rem;
+    line-height: 1.82;
+    color: #1F2937;
+}
+
+.bhashyam-sanskrit-box {
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(46, 107, 94, 0.15);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+}
+
+.bhashyam-pane-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(46, 107, 94, 0.15);
+    font-size: 0.8rem;
+}
+
+/* =========================================================================
+   SCREEN 2: SAMHITA HOME DASHBOARD
+   ========================================================================= */
+.home-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+}
+
+.hero-main-card {
+    background: linear-gradient(135deg, #FFFDF8 0%, #F5ECDA 100%);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--color-accent);
+    border-radius: 14px;
+    padding: 1.65rem 1.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.hero-title-wrap h1 {
+    font-family: var(--font-sanskrit);
+    font-size: clamp(2rem, 3vw, 2.85rem);
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.hero-quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.hero-search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid #C8B48A;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 0.92rem;
+}
+
+.hero-search-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.15);
+}
+
+.hero-cta-btn {
+    padding: 0.6rem 1.05rem;
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.hero-cta-btn:hover {
+    background: #E25624;
+    color: #fff;
+}
+
+.stats-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.stat-tile {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+}
+
+.stat-tile .stat-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--primary-maroon);
+    line-height: 1.15;
+}
+
+.stat-tile .stat-label {
+    font-family: var(--font-sanskrit);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+}
+
+.indices-panel {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid #C08535;
+    border-radius: 14px;
+    padding: 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.indices-panel h2 {
+    font-family: var(--font-sanskrit);
+    font-size: 1.38rem;
+    color: var(--text-primary);
+    margin-bottom: 0.85rem;
+}
+
+.indices-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.index-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    background: #FAF5E8;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: all 0.18s ease;
+}
+
+.index-tile:hover {
+    background: #fff;
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(139, 90, 43, 0.1);
+}
+
+.index-tile .title {
+    font-family: var(--font-sanskrit);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-maroon);
+}
+
+.index-tile .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.parva-jump-bar {
+    position: sticky;
+    top: 40px;
+    z-index: 40;
+    background: rgba(249, 244, 232, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.parva-jump-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.parva-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.75rem;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-family: var(--font-sanskrit);
+    font-size: 0.98rem;
+    color: var(--text-primary);
+}
+
+.parva-jump-pill:hover,
+.parva-jump-pill.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+}
+
+.parva-section {
+    margin-bottom: 2rem;
+    scroll-margin-top: 105px;
+}
+
+.parva-section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.parva-section-header h2 {
+    font-family: var(--font-sanskrit);
+    font-size: 1.55rem;
+    color: var(--text-primary);
+}
+
+.parva-summary-badge {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    padding: 0.18rem 0.65rem;
+    border-radius: 999px;
+}
+
+.kandah-grid-wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+    gap: 0.85rem;
+}
+
+.kandah-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.95rem 1rem;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: all 0.18s ease;
+}
+
+.kandah-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 90, 43, 0.12);
+}
+
+.kandah-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.kandah-card .number {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-maroon);
+}
+
+.kandah-card .count {
+    font-family: var(--font-sanskrit);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    padding: 0.1rem 0.48rem;
+    border-radius: 999px;
+}
+
+.kandah-card .title {
+    font-family: var(--font-sanskrit);
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-top: 0.45rem;
+}
+
+/* =========================================================================
+   SCREEN 3: RISHI CLASSIFICATION EXPLORER
+   ========================================================================= */
+.top-20-grid-wide {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.75rem;
+}
+
+.rishi-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.78rem 0.95rem;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+}
+
+.rishi-card:hover,
+.rishi-card.active {
+    border-color: var(--color-accent);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.12);
+    transform: translateY(-1px);
+}
+
+.rishi-card.active {
+    background: #FFF6EB;
+}
+
+.rishi-rank {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--primary-maroon);
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rishi-card.active .rishi-rank {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+.rishi-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rishi-name {
+    font-family: var(--font-sanskrit);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rishi-count {
+    font-family: var(--font-sanskrit);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.rishi-explorer-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.alphabet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.alpha-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.28rem 0.65rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: var(--font-sanskrit);
+    font-size: 1rem;
+    color: var(--primary-maroon);
+    cursor: pointer;
+}
+
+.alpha-btn:hover,
+.alpha-btn.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+}
+
+.alpha-btn .alpha-count {
+    font-family: var(--font-num);
+    font-size: 0.72rem;
+    opacity: 0.82;
+}
+
+.rishi-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 0.7rem;
+}
+
+.directory-item {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 0.75rem 0.95rem;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.directory-item:hover,
+.directory-item.active {
+    border-color: var(--primary-gold);
+    background: #FFF9EE;
+}
+
+.directory-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.directory-item-name {
+    font-family: var(--font-sanskrit);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.directory-item-count {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.directory-item-refs {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.ref-pill {
+    font-family: var(--font-num);
+    font-size: 0.72rem;
+    padding: 0.1rem 0.42rem;
+    background: var(--bg-card);
+    border-radius: 4px;
+    color: var(--text-link);
+}
+
+.rishi-inspector {
+    position: sticky;
+    top: 52px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-gold);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem;
+}
+
+.rishi-inspector h3 {
+    font-family: var(--font-sanskrit);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.rishi-inspector-sub {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.inspector-rik-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.inspector-rik-item {
+    background: #FFF8DC;
+    border: 1px solid #E5D6AC;
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+}
+
+.inspector-rik-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--primary-gold);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.inspector-rik-text {
+    font-family: var(--font-sanskrit);
+    font-size: 1.08rem;
+    color: #1565c0;
+    line-height: 1.7;
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (max-width: 1180px) {
+    .study-layout {
+        grid-template-columns: 1fr;
+    }
+    .study-inspector-col {
+        position: static;
+        max-height: none;
+    }
+    .home-hero-grid,
+    .rishi-explorer-split {
+        grid-template-columns: 1fr;
+    }
+    .rishi-inspector {
+        position: static;
+    }
+}
+
+@media (max-width: 820px) {
+    .app-shell {
+        flex-direction: column;
+    }
+    .sidebar-rail {
+        position: static;
+        width: 100% !important;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

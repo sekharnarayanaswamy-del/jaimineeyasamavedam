@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-def compile_variant(book=False, color_mode="color"):
+def compile_variant(book=False, color_mode="color", include_preface=True, preface_lang="en"):
     python_exe = sys.executable
     render_script = str(ROOT_DIR / "src" / "render.py")
     ast_builder = str(ROOT_DIR / "scripts" / "build_combined_ast.py")
@@ -55,7 +55,7 @@ def compile_variant(book=False, color_mode="color"):
         "--output-mode", "separate",
         "--samam-only",
         "--flow",
-        "--title", "जैमिनीयसामवेद-संहितारण्यकम्",
+        "--title", "जैमिनीयसामवेदः — संहिता आरण्यकम् च",
         "--pdf-color-mode", color_mode,
         "--pdf-only",
         "--output-dir", out_dir,
@@ -64,6 +64,8 @@ def compile_variant(book=False, color_mode="color"):
 
     if book:
         cmd.append("--book-print")
+    if include_preface:
+        cmd.extend(["--include-preface", "--preface-lang", preface_lang])
 
     print(f"\n[>>>] Compiling Combined Samam Edition ({base_name}, mode={color_mode})...")
     res = subprocess.run(cmd, cwd=str(ROOT_DIR))
@@ -114,6 +116,8 @@ def main():
     parser.add_argument("--book", action="store_true", help="Compile 180x228mm Book format instead of A4")
     parser.add_argument("--bw", action="store_true", help="Compile Black & White edition")
     parser.add_argument("--all-colors", action="store_true", help="Compile both Color and BW editions")
+    parser.add_argument("--no-preface", action="store_true", help="Omit frontmatter Preface and backmatter Bibliography")
+    parser.add_argument("--preface-lang", choices=["en", "hi"], default="en", help="Language for Preface & Bibliography (default: en)")
     args = parser.parse_args()
 
     modes = []
@@ -125,7 +129,7 @@ def main():
         modes = ["color"]
 
     for m in modes:
-        rc = compile_variant(book=args.book, color_mode=m)
+        rc = compile_variant(book=args.book, color_mode=m, include_preface=not args.no_preface, preface_lang=args.preface_lang)
         if rc != 0:
             return rc
 

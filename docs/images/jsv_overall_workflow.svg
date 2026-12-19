@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1280" height="760" fill="#fdfaf3"/>
+  <rect x="12" y="12" width="1256" height="736" rx="14" fill="none" stroke="#e5dcc8" stroke-width="2"/>
+
+  <!-- Header Banner -->
+  <rect x="28" y="24" width="1224" height="68" rx="10" fill="#5d1d0c" filter="url(#shadow)"/>
+  <text x="640" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#fffbeb">Jaiminīya Sāmavedam — End-to-End Pipeline Architecture</text>
+  <text x="640" y="77" text-anchor="middle" font-size="13.5" fill="#fde68a">From Legacy Grantha PDF through Human Correction Workflow to Twin-Volume Print &amp; Digital Publishing</text>
+
+  <!-- ========================================================= -->
+  <!-- PHASE 0: LEGACY BOOTSTRAP (LEFT COLUMN)                   -->
+  <!-- ========================================================= -->
+  <rect x="28" y="110" width="286" height="618" rx="12" fill="#fff8eb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="28" y="110" width="286" height="38" rx="10" fill="#b45309"/>
+  <text x="171" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">PHASE 0 · LEGACY BOOTSTRAP</text>
+
+  <!-- Thogur Grantha Samhita PDF -->
+  <rect x="48" y="166" width="246" height="74" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="171" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">Thogur Grantha Samhita PDF </text>
+  <text x="171" y="207" text-anchor="middle" font-size="11.5" fill="#57534e">Custom non-Unicode "Krishna Vedic" font</text>
+  <text x="171" y="224" text-anchor="middle" font-size="11" fill="#92400e">Stacked Mantra + Swara rows</text>
+
+  <line x1="171" y1="240" x2="171" y2="266" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Extraction & 2D Alignment -->
+  <rect x="48" y="270" width="246" height="114" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="171" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">1. Font &amp; 2D Alignment</text>
+  <text x="171" y="311" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">extract_pdf_text.py (pypdf)</text>
+  <text x="171" y="326" text-anchor="middle" font-size="10.5" fill="#475569">Reads embedded font glyph codes directly</text>
+  <text x="171" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">extract_textFromImage.py (OpenCV)</text>
+  <text x="171" y="362" text-anchor="middle" font-size="10.5" fill="#475569">cv2 bounding boxes align swara ↔ syllable</text>
+  
+
+  <line x1="171" y1="384" x2="171" y2="410" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- char_map.py -->
+  <rect x="48" y="414" width="246" height="82" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="171" y="436" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">2. Deterministic Mapping</text>
+  <text x="171" y="455" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">char_map.py (Lookup Table)</text>
+  <text x="171" y="472" text-anchor="middle" font-size="11" fill="#475569">Krishna Vedic → Unicode Grantha</text>
+  <text x="171" y="487" text-anchor="middle" font-size="10.5" fill="#64748b">(U+11300 – U+1137F)</text>
+
+  <line x1="171" y1="496" x2="171" y2="522" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Devanagari Transliteration -->
+  <rect x="48" y="526" width="246" height="80" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="171" y="548" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">3. Script Conversion</text>
+  <text x="171" y="567" text-anchor="middle" font-size="11" fill="#1e293b">Unicode Grantha → Devanāgarī</text>
+  <text x="171" y="584" text-anchor="middle" font-size="10.5" fill="#475569">(Aksharamukha + structural tags)</text>
+  <text x="171" y="598" text-anchor="middle" font-size="10.5" fill="#475569">Produces initial Devanāgarī baselines</text>
+
+  <!-- Bottom note -->
+  <rect x="48" y="622" width="246" height="86" rx="8" fill="#ffffff" stroke="none"/>
+  <path d="M 52 622 h 2 M 59 622 h 2 M 66 622 h 2 M 73 622 h 2 M 80 622 h 2 M 87 622 h 2 M 94 622 h 2 M 101 622 h 2 M 108 622 h 2 M 115 622 h 2 M 122 622 h 2 M 129 622 h 2 M 136 622 h 2 M 143 622 h 2 M 150 622 h 2 M 157 622 h 2 M 164 622 h 2 M 171 622 h 2 M 178 622 h 2 M 185 622 h 2 M 192 622 h 2 M 199 622 h 2 M 206 622 h 2 M 213 622 h 2 M 220 622 h 2 M 227 622 h 2 M 234 622 h 2 M 241 622 h 2 M 248 622 h 2 M 255 622 h 2 M 262 622 h 2 M 269 622 h 2 M 276 622 h 2 M 283 622 h 2 M 52 708 h 2 M 59 708 h 2 M 66 708 h 2 M 73 708 h 2 M 80 708 h 2 M 87 708 h 2 M 94 708 h 2 M 101 708 h 2 M 108 708 h 2 M 115 708 h 2 M 122 708 h 2 M 129 708 h 2 M 136 708 h 2 M 143 708 h 2 M 150 708 h 2 M 157 708 h 2 M 164 708 h 2 M 171 708 h 2 M 178 708 h 2 M 185 708 h 2 M 192 708 h 2 M 199 708 h 2 M 206 708 h 2 M 213 708 h 2 M 220 708 h 2 M 227 708 h 2 M 234 708 h 2 M 241 708 h 2 M 248 708 h 2 M 255 708 h 2 M 262 708 h 2 M 269 708 h 2 M 276 708 h 2 M 283 708 h 2 M 48 626 v 2 M 48 633 v 2 M 48 640 v 2 M 48 647 v 2 M 48 654 v 2 M 48 661 v 2 M 48 668 v 2 M 48 675 v 2 M 48 682 v 2 M 48 689 v 2 M 48 696 v 2 M 48 703 v 1 M 294 626 v 2 M 294 633 v 2 M 294 640 v 2 M 294 647 v 2 M 294 654 v 2 M 294 661 v 2 M 294 668 v 2 M 294 675 v 2 M 294 682 v 2 M 294 689 v 2 M 294 696 v 2 M 294 703 v 1" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+  <text x="171" y="643" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Other Parallel Inputs (Manual):</text>
+  <text x="171" y="661" text-anchor="middle" font-size="10.5" fill="#78350f">• Thogur Devanāgarī &amp; Āraṇyakam texts</text>
+  <text x="171" y="677" text-anchor="middle" font-size="10.5" fill="#78350f">• Kodunthirapully Malayalam-Grantha MSS</text>
+  <text x="171" y="693" text-anchor="middle" font-size="10.5" fill="#78350f">• Ṛk / Sāman Ārṣeyam metadata lists</text>
+
+  <!-- Arrow from Phase 0 to Phase 1 -->
+  <line x1="314" y1="420" x2="346" y2="420" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ========================================================= -->
+  <!-- PHASE 1: INGESTION & CORRECTION WORKFLOW (CENTER-LEFT)    -->
+  <!-- ========================================================= -->
+  <rect x="348" y="110" width="302" height="618" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="348" y="110" width="302" height="38" rx="10" fill="#3730a3"/>
+  <text x="499" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">PHASE 1 · INGESTION &amp; CORRECTION</text>
+
+  <!-- Initial Ingestion -->
+  <rect x="368" y="166" width="262" height="90" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="499" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Initial Ingestion </text>
+  <text x="499" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">src/generate_json.py (--input-mode initial)</text>
+  <text x="499" y="224" text-anchor="middle" font-size="10.5" fill="#475569">Aligns Vedic text &amp; Ṛṣi–Devatā–Chandas</text>
+  <text x="499" y="239" text-anchor="middle" font-size="10.5" fill="#475569">(RDC) metadata into one master file</text>
+
+  <line x1="499" y1="256" x2="499" y2="288" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Master Source of Truth -->
+  <rect x="368" y="292" width="262" height="114" rx="8" fill="#ffffff" stroke="#3730a3" stroke-width="1.5"/>
+  <text x="499" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1b4b">Master Editable Text (Human Source)</text>
+  <text x="499" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">Samhita_Devanagari_Unicode.txt</text>
+  <text x="499" y="351" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">Aaranam_latest.txt · Rik Baselines</text>
+  <text x="499" y="370" text-anchor="middle" font-size="10.5" fill="#475569">Hierarchical markup: SuperSection,</text>
+  <text x="499" y="385" text-anchor="middle" font-size="10.5" fill="#475569">Section, SubSection, || N ||, footnotes</text>
+
+  <!-- Correction Loop Box (Dashed = Manual Step) -->
+  <rect x="368" y="432" width="262" height="156" rx="8" fill="#ffffff" stroke="none"/>
+  <path d="M 372 432 h 2 M 379 432 h 2 M 386 432 h 2 M 393 432 h 2 M 400 432 h 2 M 407 432 h 2 M 414 432 h 2 M 421 432 h 2 M 428 432 h 2 M 435 432 h 2 M 442 432 h 2 M 449 432 h 2 M 456 432 h 2 M 463 432 h 2 M 470 432 h 2 M 477 432 h 2 M 484 432 h 2 M 491 432 h 2 M 498 432 h 2 M 505 432 h 2 M 512 432 h 2 M 519 432 h 2 M 526 432 h 2 M 533 432 h 2 M 540 432 h 2 M 547 432 h 2 M 554 432 h 2 M 561 432 h 2 M 568 432 h 2 M 575 432 h 2 M 582 432 h 2 M 589 432 h 2 M 596 432 h 2 M 603 432 h 2 M 610 432 h 2 M 617 432 h 2 M 624 432 h 2 M 372 588 h 2 M 379 588 h 2 M 386 588 h 2 M 393 588 h 2 M 400 588 h 2 M 407 588 h 2 M 414 588 h 2 M 421 588 h 2 M 428 588 h 2 M 435 588 h 2 M 442 588 h 2 M 449 588 h 2 M 456 588 h 2 M 463 588 h 2 M 470 588 h 2 M 477 588 h 2 M 484 588 h 2 M 491 588 h 2 M 498 588 h 2 M 505 588 h 2 M 512 588 h 2 M 519 588 h 2 M 526 588 h 2 M 533 588 h 2 M 540 588 h 2 M 547 588 h 2 M 554 588 h 2 M 561 588 h 2 M 568 588 h 2 M 575 588 h 2 M 582 588 h 2 M 589 588 h 2 M 596 588 h 2 M 603 588 h 2 M 610 588 h 2 M 617 588 h 2 M 624 588 h 2 M 368 436 v 2 M 368 443 v 2 M 368 450 v 2 M 368 457 v 2 M 368 464 v 2 M 368 471 v 2 M 368 478 v 2 M 368 485 v 2 M 368 492 v 2 M 368 499 v 2 M 368 506 v 2 M 368 513 v 2 M 368 520 v 2 M 368 527 v 2 M 368 534 v 2 M 368 541 v 2 M 368 548 v 2 M 368 555 v 2 M 368 562 v 2 M 368 569 v 2 M 368 576 v 2 M 368 583 v 1 M 630 436 v 2 M 630 443 v 2 M 630 450 v 2 M 630 457 v 2 M 630 464 v 2 M 630 471 v 2 M 630 478 v 2 M 630 485 v 2 M 630 492 v 2 M 630 499 v 2 M 630 506 v 2 M 630 513 v 2 M 630 520 v 2 M 630 527 v 2 M 630 534 v 2 M 630 541 v 2 M 630 548 v 2 M 630 555 v 2 M 630 562 v 2 M 630 569 v 2 M 630 576 v 2 M 630 583 v 1" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="499" y="454" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Human Correction Workflow (Manual)</text>
+  <text x="499" y="473" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Led by Brahmaśrī Śaileśa Deśpāṇḍe</text>
+  <text x="499" y="492" text-anchor="middle" font-size="10.5" fill="#334155">• Collation against Thogur &amp; Kodunthirapully</text>
+  <text x="499" y="508" text-anchor="middle" font-size="10.5" fill="#334155">• Pāṭhabheda footnotes </text>
+  <text x="499" y="524" text-anchor="middle" font-size="10.5" fill="#334155">• Swara, sandhi &amp; stobha verification</text>
+  <text x="499" y="540" text-anchor="middle" font-size="10.5" fill="#334155">• JSV–KSV RDC Excel reconciliation</text>
+  <text x="499" y="562" text-anchor="middle" font-size="9.3" font-weight="600" fill="#4338ca">(src/generate_json.py --input-mode correction · DEFAULT)</text>
+
+  <!-- Loop arrows between Master and Correction -->
+  <path d="M 445 406 L 445 432" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 555 432 L 555 406" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Golden Baselines -->
+  <rect x="368" y="610" width="262" height="98" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="499" y="632" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Frozen Golden Baselines</text>
+  <text x="499" y="651" text-anchor="middle" font-size="10.5" fill="#475569">data/baselines/golden/</text>
+  <text x="499" y="668" text-anchor="middle" font-size="10.5" fill="#475569">Node-by-node regression verification</text>
+ 
+
+  <!-- Arrow from Phase 1 to Phase 2 -->
+  <line x1="650" y1="420" x2="682" y2="420" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ========================================================= -->
+  <!-- PHASE 2: COMPILATION & VERIFICATION (CENTER-RIGHT)        -->
+  <!-- ========================================================= -->
+  <rect x="684" y="110" width="276" height="618" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="684" y="110" width="276" height="38" rx="10" fill="#047857"/>
+  <text x="822" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">PHASE 2 · AST &amp; VERIFICATION</text>
+
+  <!-- Pre-flight -->
+  <rect x="704" y="166" width="236" height="82" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <text x="822" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">1. Tag Integrity Pre-Flight</text>
+  <text x="822" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">renumber_sooktam.py</text>
+  <text x="822" y="224" text-anchor="middle" font-size="10.5" fill="#475569">Validates tag hierarchy &amp; verse numbering</text>
+  <text x="822" y="238" text-anchor="middle" font-size="10.5" fill="#475569">before compilation (--no-renumber)</text>
+
+  <line x1="822" y1="248" x2="822" y2="278" stroke="#047857" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- AST Generation & RDC -->
+  <rect x="704" y="282" width="236" height="128" rx="8" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+  <text x="822" y="304" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">2. Canonical AST JSON</text>
+  <text x="822" y="323" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">generate_json.py · build_rik_archikam_book.py</text>
+  <text x="822" y="342" text-anchor="middle" font-size="10.5" fill="#475569">• Builds *_ast.json (02_ast/)</text>
+  <text x="822" y="358" text-anchor="middle" font-size="10.5" fill="#475569">• Ārṣeyam RDC compound splitting</text>
+  <text x="822" y="374" text-anchor="middle" font-size="10.5" fill="#475569">• Ṛk trigram matching</text>
+
+  <line x1="822" y1="414" x2="822" y2="440" stroke="#047857" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Audits -->
+  <rect x="704" y="444" width="236" height="114" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <text x="822" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">3. Liturgical &amp; Continuity Audits</text>
+  <text x="822" y="485" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">generate_json_summary.py</text>
+  <text x="822" y="503" text-anchor="middle" font-size="10.5" fill="#475569">Asserts exact structural invariants:</text>
+  <text x="822" y="519" text-anchor="middle" font-size="10.5" fill="#475569">• Saṃhitā: 6 Pāṭhas, 59 Khaṇḍas, 1,226 Sāmams</text>
+  <text x="822" y="535" text-anchor="middle" font-size="10.5" fill="#475569">• Āraṇyakam: 6 Parvas, 25 Khaṇḍas, 295 Sāmams</text>
+  <text x="822" y="550" text-anchor="middle" font-size="10.5" fill="#475569">• Ārcikam: 1,667 Ṛks (Pūrva + Uttara)</text>
+
+  <line x1="822" y1="558" x2="822" y2="588" stroke="#047857" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Swara & Sandhi -->
+  <rect x="704" y="592" width="236" height="116" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <text x="822" y="614" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">4. Swara &amp; Sandhi Quality Gates</text>
+  <text x="822" y="633" text-anchor="middle" font-size="9.8" fill="#064e3b">• Combining-mark order normalization in Ṛk</text>
+  <text x="822" y="652" text-anchor="middle" font-size="10.5" fill="#064e3b">• Pāṇinian sandhi audit reports</text>
+  <text x="822" y="671" text-anchor="middle" font-size="10.5" fill="#064e3b">• 3-tier version manifest tracking</text>
+
+  <!-- Arrow from Phase 2 to Phase 3 -->
+  <line x1="960" y1="420" x2="974" y2="420" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- ========================================================= -->
+  <!-- PHASE 3: PUBLISHING OUTPUTS (RIGHT COLUMN)                -->
+  <!-- ========================================================= -->
+  <rect x="976" y="110" width="276" height="618" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="976" y="110" width="276" height="38" rx="10" fill="#991b1b"/>
+  <text x="1114" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">PHASE 3 · PUBLISHING TARGETS</text>
+
+  <!-- Print PDFs -->
+  <rect x="994" y="166" width="240" height="156" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1114" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">Print &amp; Book PDFs (LuaLaTeX)</text>
+  <text x="1114" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">src/render.py</text>
+  <text x="1114" y="226" text-anchor="middle" font-size="10.5" fill="#475569">• Vol I: Saṃhitā + Āraṇyakam (1,521 Sāmams)</text>
+  <text x="1114" y="242" text-anchor="middle" font-size="10.5" fill="#475569">• Vol II: Pūrvārcikam + Uttarārcikam (1,667 Ṛks)</text>
+  <text x="1114" y="258" text-anchor="middle" font-size="10.5" fill="#475569">• B5 Crown &amp; A4 layouts</text>
+  <text x="1114" y="274" text-anchor="middle" font-size="10.5" fill="#475569">• Foreword, Preface, TOC, Bibliography, Index</text>
+ 
+  <!-- Static Website -->
+  <rect x="994" y="344" width="240" height="142" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1114" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">Micro-Website (Navigation &amp; Search)</text>
+  <text x="1114" y="385" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">src/generate_website.py</text>
+  <text x="1114" y="404" text-anchor="middle" font-size="10.5" fill="#475569">• Static site: jaimineeyasamavedam.org</text>
+  <text x="1114" y="420" text-anchor="middle" font-size="10.5" fill="#475569">• Fast Lunr.js full-text search &amp; browse</text>
+  <text x="1114" y="436" text-anchor="middle" font-size="10.5" fill="#475569">• Saṃhitā &amp; Āraṇyakam easy navigation</text>
+  <text x="1114" y="452" text-anchor="middle" font-size="10.5" fill="#475569">• Devanāgarī, Malayalam &amp; Grantha views</text>
+  <text x="1114" y="466" text-anchor="middle" font-size="10.5" fill="#475569">• Audio Pairings</text>
+  <text x="1114" y="480" text-anchor="middle" font-size="10.0" fill="#475569">• Sāyaṇa Bhaśyam in multiple languages</text>
+
+  <!-- Data & Reconciliation Exports -->
+  <rect x="994" y="508" width="240" height="122" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1114" y="530" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">Data &amp; Reconciliation Exports</text>
+  <text x="1114" y="549" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">generate_rik_table.py · render.py</text>
+  <text x="1114" y="568" text-anchor="middle" font-size="10.5" fill="#475569">• RDC reconciliation report </text>
+  <text x="1114" y="584" text-anchor="middle" font-size="10.5" fill="#475569">• Standalone HTML &amp; Unicode TXT</text>
+  <text x="1114" y="600" text-anchor="middle" font-size="10.5" fill="#475569">• Rik RDC Mismatch Audit Reports</text>
+  <text x="1114" y="616" text-anchor="middle" font-size="10.5" fill="#475569">• 05_renders/{pdf,html,txt}/</text>
+
+  <!-- Orchestrator badge -->
+  <rect x="994" y="648" width="240" height="60" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="1114" y="670" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Master Orchestrator</text>
+  <text x="1114" y="689" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">python src/run_pipeline.py -p &lt;profile&gt;</text>
+</svg>

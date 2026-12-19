@@ -8,7 +8,9 @@
 
 ## 1. Architectural Overview & Workflow Comparison
 
-The Jaimineeya Samavedam (JSV) toolchain operates under two fundamentally different operational models:
+![Jaimineeya Samaveda End-to-End Pipeline Architecture](./images/jsv_overall_workflow.png)
+
+The Jaimineeya Samavedam (JSV) toolchain operates under two fundamentally different operational models (bootstrapped from the legacy `S1.pdf` Grantha source):
 
 1. **The Initial Ingestion Workflow (`--input-mode initial`)**:
    - Used **only when onboarding or bootstrapping** a brand-new corpus from disparate, unaligned raw source files.
@@ -58,6 +60,12 @@ graph TD
 ---
 
 ## 2. Workflow 1: Initial Ingestion Workflow (`--input-mode initial`)
+
+### Pre-Ingestion Origin (`S1.pdf` Grantha → Unicode Grantha → Devanāgarī)
+Before the unified Unicode master files existed, the *Saṃhitā* text was bootstrapped from the Thogur Grantha PDF (`S1.pdf`, typeset in the legacy non-Unicode **`Krishna Vedic`** font) using deterministic legacy scripts in `deprecated/main/` (**no OCR or AI pattern matching was used**):
+1. **PDF Text & Font Extraction (`deprecated/main/extract_pdf_text.py`):** `pypdf.PdfReader` extracted the embedded text layer directly (`page.extract_text(extraction_mode="layout", ...)`), reading the `/BaseFont` metadata and raw custom-encoded glyph codes from the `"Krishna Vedic"` font.
+2. **Deterministic Font-to-Unicode Mapping (`deprecated/main/char_map.py`):** Using a hand-verified lookup dictionary (`char_map`, `equivalent_letters`, `ascii_combination_letters`) and rule-based reordering, the legacy code points were mapped deterministically to **Unicode Grantha** (`U+11300`–`U+1137F`) and subsequently transliterated to **Devanāgarī** for the correction workflow.
+3. **2D Mantra–Swara Alignment (`deprecated/main/extract_textFromImage.py`):** Because *Sāmam* lines stack *swara* markers above/below the *mantra* syllables and plain-text extraction (`output-layout.txt`) can lose exact horizontal spacing, OpenCV (`cv2.findContours`) was used on rendered page PNGs solely to obtain `(x, y, w, h)` bounding boxes and align each *swara* cluster horizontally to its exact mantra syllable—never for pixel-based character recognition.
 
 ### Purpose
 Historically, the Jaimineeya Samavedam materials existed in fragmented, unaligned files: raw text OCR dumps, independent lists of Riks with Rishi/Devata/Chandas, and separate Saman indices. The **Initial Ingestion Workflow** automates the alignment and unification of these independent source assets.

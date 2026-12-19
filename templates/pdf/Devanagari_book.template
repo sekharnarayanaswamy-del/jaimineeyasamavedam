@@ -100,6 +100,53 @@
 \usepackage{needspace}
 \usepackage{longtable}
 \usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\BLOCK{ if preface_tex or bibliography_tex }
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\newfontfamily\latinfont[Scale=0.88, Ligatures=TeX]{Noto Serif}
+\newfontfamily\prefacedevafont[Scale=1.04, Script=Devanagari, Renderer=Harfbuzz, Path=\VAR{font_path}, BoldFont=AdishilaVedicBold.ttf]{AdishilaVedic.ttf}
+\newfontfamily\prefacemono[Scale=0.80]{Noto Sans Mono}
+\newfontfamily\devanagarifonttt[Scale=1.04, Script=Devanagari, Renderer=Harfbuzz, Path=\VAR{font_path}]{AdishilaVedic.ttf}
+\renewcommand{\cftchappagefont}{\normalfont\latinfont}
+\renewcommand{\cftsecpagefont}{\normalfont\latinfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont\latinfont}
+\definecolor{CalloutBg}{HTML}{FDF6E7}
+\definecolor{CalloutBorder}{HTML}{B45309}
+\definecolor{PrefaceBrown}{HTML}{6B2D0C}
+\newmdenv[
+  backgroundcolor=CalloutBg,
+  linecolor=CalloutBorder,
+  linewidth=2.5pt,
+  topline=false,
+  rightline=false,
+  bottomline=false,
+  innertopmargin=7pt,
+  innerbottommargin=7pt,
+  innerleftmargin=11pt,
+  innerrightmargin=9pt,
+  skipabove=7pt,
+  skipbelow=7pt
+]{jsvcallout}
+\newenvironment{jsvquote}[1][]{%
+  \begin{jsvcallout}%
+  \ifstrequal{#1}{center}{\centering}{}%
+}{%
+  \end{jsvcallout}%
+}
+\newcommand{\jsvprefaceheading}[1]{%
+  \par\vspace{11pt}\noindent{\Large\bfseries\color{PrefaceBrown}#1}\par\vspace{4pt}%
+}
+\newcommand{\jsvprefacesubheading}[1]{%
+  \par\vspace{8pt}\noindent{\large\bfseries\color{PrefaceBrown}#1}\par\nopagebreak\vspace{3pt}%
+}
+\newcommand{\jsvprefacesubsubheading}[1]{%
+  \par\vspace{6pt}\noindent{\normalsize\bfseries\color{SwaraRed}#1}\par\vspace{2pt}%
+}
+\BLOCK{ endif }
 \titleformat{\chapter}[block]{\normalfont\huge\bfseries\centering}{}{0pt}{\headerfont}
 \titlespacing*{\chapter}{0pt}{-27.5pt}{-4.7pt}
 \titleformat{\section}[block]{\normalfont\Large\bfseries\centering}{}{0pt}{\headerfont}
@@ -373,13 +420,17 @@
         
         % Title & Subtitle from Cover page.docx
         \BLOCK{ if doc_title_sa and ('संहितारण्य' in doc_title_sa or ('संहिता' in doc_title_sa and 'रण्य' in doc_title_sa)) }
-        {\fontsize{28pt}{34pt}\selectfont \textbf{जैमिनीयसामवेद-संहितारण्यकम्}\par}
+        {\fontsize{28pt}{34pt}\selectfont \textbf{जैमिनीयसामवेदः}\\[0.25em]\textbf{संहिता आरण्यकम् च}\par}
         \vskip 0.5em
-        {\fontsize{17pt}{22pt}\selectfont \textbf{तलवकारशाखा}\par}
+        {\fontsize{17pt}{22pt}\selectfont \textbf{तलवकारशाखा-प्रकृति भाग:}\par}
         \BLOCK{ elif doc_title_sa and ('आरण्यक' in doc_title_sa or 'आरण्य' in doc_title_sa) }
         {\fontsize{28pt}{34pt}\selectfont \textbf{जैमिनीयसामवेद-आरण्यकम्}\par}
         \vskip 0.5em
         {\fontsize{17pt}{22pt}\selectfont \textbf{तलवकारशाखा-आरण्यक भाग:}\par}
+        \BLOCK{ elif doc_title_sa and ('पूर्वार्चिक' in doc_title_sa and 'उत्तरार्चिक' in doc_title_sa) }
+        {\fontsize{28pt}{34pt}\selectfont \textbf{जैमिनीयसामवेदः}\\[0.25em]\textbf{ऋक् – पूर्वार्चिकम् उत्तरार्चिकम् च}\par}
+        \vskip 0.5em
+        {\fontsize{17pt}{22pt}\selectfont \textbf{तलवकारशाखा}\par}
         \BLOCK{ elif doc_title_sa and ('पूर्वार्चिक' in doc_title_sa or 'उत्तरार्चिक' in doc_title_sa) }
         {\fontsize{28pt}{34pt}\selectfont \textbf{\VAR{doc_title_sa}}\par}
         \vskip 0.5em
@@ -410,10 +461,83 @@
 \end{titlepage}
 
 % --- TOC ---
+\BLOCK{ if preface_tex or bibliography_tex or foreword_tex }
+\frontmatter
+\BLOCK{ endif }
 {
   \RaggedRight 
   \tableofcontents
 }
+\BLOCK{ if preface_tex or foreword_tex }
+\clearpage
+\phantomsection
+\fancyhead[C]{}
+\fancyhead[LO,RE]{\small\latinfont\leftmark}
+\fancyhead[LE,RO]{\small\latinfont\thepage}
+\chapter*{\centering ॥ Benediction I (आशीर्वचनम् १) ॥}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Message of Benediction I} (आशीर्वचनम् १)}{Message of Benediction I}}
+\markboth{Benediction I}{Benediction I}
+{\latinfont\setstretch{1.32}\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{jsvquote}[center]
+\vspace{2.8cm}
+\textit{[Placeholder for Message of Benediction I — Page 1 of 2]}
+\vspace{2.8cm}
+\end{jsvquote}
+\clearpage
+\begin{jsvquote}[center]
+\vspace{2.8cm}
+\textit{[Placeholder for Message of Benediction I — Page 2 of 2]}
+\vspace{2.8cm}
+\end{jsvquote}
+}
+\clearpage
+\phantomsection
+\chapter*{\centering ॥ Benediction II (आशीर्वचनम् २) ॥}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Message of Benediction II} (आशीर्वचनम् २)}{Message of Benediction II}}
+\markboth{Benediction II}{Benediction II}
+{\latinfont\setstretch{1.32}\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{jsvquote}[center]
+\vspace{2.8cm}
+\textit{[Placeholder for Message of Benediction II — Page 1 of 2]}
+\vspace{2.8cm}
+\end{jsvquote}
+\clearpage
+\begin{jsvquote}[center]
+\vspace{2.8cm}
+\textit{[Placeholder for Message of Benediction II — Page 2 of 2]}
+\vspace{2.8cm}
+\end{jsvquote}
+}
+\BLOCK{ endif }
+\BLOCK{ if foreword_tex }
+\clearpage
+\phantomsection
+\chapter*{\centering ॥ Foreword (पुरोवाक्) ॥}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Foreword} (पुरोवाक्)}{Foreword}}
+\markboth{Foreword}{Foreword}
+{\latinfont\let\devafont\prefacedevafont\let\ttfamily\prefacemono\setstretch{1.32}\setlength{\parskip}{0.45em}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=1200\emergencystretch=3em
+\VAR{foreword_tex}
+}
+\BLOCK{ endif }
+\BLOCK{ if preface_tex }
+\clearpage
+\phantomsection
+\chapter*{\centering ॥ Preface (प्राक्कथनम्) ॥}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Preface} (प्राक्कथनम्)}{Preface}}
+\markboth{Preface}{Preface}
+{\latinfont\let\devafont\prefacedevafont\let\ttfamily\prefacemono\setstretch{1.32}\setlength{\parskip}{0.45em}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=1200\emergencystretch=3em
+\VAR{preface_tex}
+}
+\mainmatter
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO,RE]{\leftmark}
+\fancyhead[C]{\rightmark}
+\BLOCK{ elif bibliography_tex or foreword_tex }
+\mainmatter
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO,RE]{\leftmark}
+\fancyhead[C]{\rightmark}
+\BLOCK{ endif }
 \newpage
 
 % ==========================================
@@ -506,7 +630,7 @@
             \BLOCK{ set ns = namespace(prev_rik_id=none, prev_rik_text=none, first_sub=true) }
             \BLOCK{ for subsection_key, subsection in section.subsections.items() }
                 % --- SUBSECTIONS (Mantras) ---
-                \BLOCK{ if not ns.first_sub and subsection.rik_id != ns.prev_rik_id and (not ns.prev_rik_text or subsection.rik_text != ns.prev_rik_text) and output_mode != 'samam' and output_mode != 'samam_nometa' }
+                \BLOCK{ if not ns.first_sub and subsection.rik_id != ns.prev_rik_id and (not ns.prev_rik_text or subsection.rik_text != ns.prev_rik_text) and output_mode not in ('samam', 'samam_nometa', 'rik', 'rik_nometa') }
                 \par\nopagebreak[4]\vskip 0.40em plus 0.05em minus 0.05em\relax\nopagebreak[4]\centerline{\textcolor{black!35}{\rule{3.0cm}{0.35pt}}}\vskip 0.35em plus 0.05em minus 0.05em
                 \BLOCK{ endif }
                 \BLOCK{ set ns.first_sub = false }
@@ -629,6 +753,20 @@
 }
 \vspace{2em}
 \BLOCK{ endfor }
+\BLOCK{ endif }
+\BLOCK{ if bibliography_tex }
+\backmatter
+\clearpage
+\phantomsection
+\fancyhead[C]{}
+\fancyhead[LO,RE]{\small\latinfont\leftmark}
+\fancyhead[LE,RO]{\small\latinfont\thepage}
+\chapter*{\centering ॥ Bibliography (संदर्भ-ग्रन्थसूची) ॥}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Bibliography} (संदर्भ-ग्रन्थसूची)}{Bibliography}}
+\markboth{Bibliography}{Bibliography}
+{\latinfont\let\devafont\prefacedevafont\let\ttfamily\prefacemono\setstretch{1.32}\setlength{\parskip}{0.45em}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=1200\emergencystretch=3em
+\VAR{bibliography_tex}
+}
 \BLOCK{ endif }
 \clearpage
 

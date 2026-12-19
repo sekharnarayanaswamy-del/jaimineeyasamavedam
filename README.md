@@ -10,6 +10,8 @@ A production-grade Vedic text processing, transliteration, and typesetting syste
 > (Mahanyasam, Sringeri Paddhati), Siddhanta PDF → HTML (Kauthuma Sāmaveda
 > Saṃhitā), and Ganapathy Grantha Word → Sanskrit 2020 Word (Taittiriya
 > Saṃhitā with Sapta Lakshana).
+>
+> For this repository's initial *Saṃhitā* bootstrap from `S1.pdf` (Thogur `Krishna Vedic` Grantha PDF → Unicode Grantha → Devanāgarī, using direct `pypdf` font-layer extraction, deterministic `char_map.py` lookup, and OpenCV bounding-box mantra–swara alignment—without OCR or AI), see [docs/PIPELINE_WORKFLOWS.md](docs/PIPELINE_WORKFLOWS.md#pre-ingestion-origin-s1pdf-grantha--unicode-grantha--devan%C4%81gar%C4%AB).
 
 ---
 

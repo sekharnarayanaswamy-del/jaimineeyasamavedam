@@ -298,8 +298,8 @@ samhita_aranyakam_unified:
   input_aaranam: "data/corpora/aaranam/02_ast/Aaranam_ast.json"
   combined_ast: "data/corpora/samhita_aranyakam/02_ast/Samhita_Aranyakam_ast.json"
   output_dir: "data/corpora/samhita_aranyakam/05_renders/pdf"
-  title: "जैमिनीयसामवेद-संहितारण्यकम्"
-  subtitle: "तलवकारशाखा"
+  title: "जैमिनीयसामवेदः — संहिता आरण्यकम् च"
+  subtitle: "तलवकारशाखा-प्रकृति भाग:"
   total_samams: 1521
   total_arsheyams: 876
   part_1: "प्रथमः भागः — संहिता (Supersections 1–6, Samams 1–1226)"
@@ -309,3 +309,21 @@ samhita_aranyakam_unified:
     a4_flow_bw: "Samhita_Aranyakam_flow_bw_Samam_Devanagari.pdf"
     book_flow_color: "Samhita_Aranyakam_book_flow_Samam_Devanagari.pdf"
     book_flow_bw: "Samhita_Aranyakam_book_flow_bw_Samam_Devanagari.pdf"
+
+# --- UNIFIED PURVARCHIKAM + UTTARARCHIKAM RIK EDITION (scripts/build_rik_archikam_book.py) ---
+rik_archikam_unified:
+  builder: "scripts/build_rik_archikam_book.py"
+  input_purvarchikam: "data/corpora/Rik/02_ast/Purvarchikam_out.json"
+  input_uttararchikam: "data/corpora/Rik/02_ast/Uttararchikam_out.json"
+  combined_ast: "data/corpora/Rik/02_ast/Purvarchikam_Uttararchikam_ast.json"
+  output_dir: "data/corpora/Rik/05_renders/pdf"
+  report_md: "data/corpora/Rik/06_reports/Rik_RDC_Mismatch_Report.md"
+  report_csv: "data/corpora/Rik/06_reports/Rik_RDC_Mismatch_Report.csv"
+  title: "जैमिनीयसामवेदः — ऋक् – पूर्वार्चिकम् उत्तरार्चिकम् च"
+  subtitle: "तलवकारशाखा"
+  total_riks: 1667
+  editions:
+    book_color: "Purvarchikam_Uttararchikam_book_Rik_Devanagari.pdf"
+    book_bw: "Purvarchikam_Uttararchikam_book_bw_Rik_Devanagari.pdf"
+    a4_flow_color: "Purvarchikam_Uttararchikam_flow_Rik_Devanagari.pdf"
+    a4_flow_bw: "Purvarchikam_Uttararchikam_flow_bw_Rik_Devanagari.pdf"

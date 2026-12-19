@@ -1,15 +1,15 @@
 {
   "corpus": "collections",
   "edition": "2.05",
-  "engine_version": "v4.1.0+253ed25a-dirty",
-  "git_commit": "253ed25a",
-  "updated_at": "03-12-2026 00:26:37",
+  "engine_version": "v4.1.0+7fc83d7a-dirty",
+  "git_commit": "7fc83d7a",
+  "updated_at": "03-12-2026 00:29:31",
   "hashes": {
     "input_sha256": "07c408d9103ebb21d1e5498e521f530e4b55f93c5db43bf571a872f6407eec29",
     "ast_sha256": "cd371af08e09d20f58e1b329b0be58112422ac7eb1d78cd7e6bb8795dd9ee6e9",
     "canonical_sha256": "f0f73bc6dd7f02731f3a220ffe7ec49ee86e040712304c5ca8d871170eeaf238",
     "kpully_input_sha256": null,
-    "web_template_sha256": "9ee12f47ebeb8d7f9fa7d1ee692338e14a4d71d0c20222fb2a8f1bd8806ff247"
+    "web_template_sha256": "c811caa18df0c777802475bbaff30e64b66a50e01054d6f0aae7ecc1b60c2c3b"
   },
   "metrics": {
     "pathas": 1,
@@ -32,12 +32,13 @@
     "web": {
       "status": "DONE",
       "targets": [
-        "docs/collection/sooktamala",
         "docs/collection/prayogamala-purva",
-        "docs/collection/prayogamala-uttara"
+        "docs/collection/prayogamala-uttara",
+        "docs/collection/sooktamala"
       ],
-      "web_template_sha256": "9ee12f47ebeb8d7f9fa7d1ee692338e14a4d71d0c20222fb2a8f1bd8806ff247",
-      "at": "03-12-2026 00:26:37"
+      "bhashyam_sha256": "ac402d1e87a5288da4ad2c93114e6529938d084a987f27845a9bf630a95ac7e7",
+      "web_template_sha256": "c811caa18df0c777802475bbaff30e64b66a50e01054d6f0aae7ecc1b60c2c3b",
+      "at": "03-12-2026 00:29:31"
     }
   }
 }

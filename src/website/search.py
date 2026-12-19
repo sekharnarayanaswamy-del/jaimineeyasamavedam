@@ -81,7 +81,15 @@ def generate_search_index_file(parvas: List[Parva], output_dir: Path, has_riks: 
                 rik_clean = clean_text_for_search(sama.rik_text) if has_riks else ""
                 mantra_clean = clean_text_for_search(sama.mantra_text) if has_samams else ""
                 title_clean = clean_text_for_search(sama.title) if has_metadata else ""
-                metadata_clean = clean_text_for_search(sama.saman_metadata) if has_metadata else ""
+                saman_rdc_parts = []
+                if has_metadata:
+                    for fv in (sama.saman_rishi, sama.saman_devata, sama.saman_chandas):
+                        if isinstance(fv, list):
+                            saman_rdc_parts.extend(str(x) for x in fv if x)
+                        elif fv:
+                            saman_rdc_parts.append(str(fv))
+                saman_rdc_str = " ".join(saman_rdc_parts)
+                metadata_clean = clean_text_for_search(f"{sama.saman_metadata} {saman_rdc_str}") if has_metadata else ""
                 
                 rik_permissive = strip_diacritics(rik_clean) if has_riks else ""
                 mantra_permissive = strip_diacritics(mantra_clean) if has_samams else ""

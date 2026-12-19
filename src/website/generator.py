@@ -406,6 +406,9 @@ class WebsiteGenerator:
         {f"""<a href="{prefix}classification/rishi.html" class="footer-btn">{L['rishi']}</a>
         <a href="{prefix}classification/devata.html" class="footer-btn">{L['devata']}</a>
         <a href="{prefix}classification/chandas.html" class="footer-btn">{L['chandas']}</a>""" if self.mode != 'collection' and getattr(self, 'has_metadata', True) else ""}
+        {f"""<a href="{prefix}classification/saman-rishi.html" class="footer-btn">साम-{L['rishi']}</a>
+        <a href="{prefix}classification/saman-devata.html" class="footer-btn">साम-{L['devata']}</a>
+        <a href="{prefix}classification/saman-chandas.html" class="footer-btn">साम-{L['chandas']}</a>""" if self.mode != 'collection' and getattr(self, 'has_metadata', True) and getattr(self, 'saman_rishi_index', None) else ""}
     </div>
 </aside>'''
 
@@ -515,7 +518,8 @@ class WebsiteGenerator:
                 {f"""
                 <div class="anya-vargeekaran-card">
                     <h2>{L['indices']}</h2>
-                    <div class="index-grid-homepage">
+                    <div class="index-row">
+                        <span class="index-row-label">ऋक् (Ṛk):</span>
                         <a href="classification/rishi.html" class="index-link-item">
                             <span class="title">{L['rishi']}</span>
                             <span class="stats">({len(self.rishi_index)})</span>
@@ -528,11 +532,31 @@ class WebsiteGenerator:
                             <span class="title">{L['chandas']}</span>
                             <span class="stats">({len(self.chandas_index)})</span>
                         </a>
+                    </div>
+                    {f"""<div class="index-row">
+                        <span class="index-row-label">साम (Sāmam):</span>
+                        <a href="classification/saman-rishi.html" class="index-link-item">
+                            <span class="title">{L['rishi']}</span>
+                            <span class="stats">({len(self.saman_rishi_index)})</span>
+                        </a>
+                        <a href="classification/saman-devata.html" class="index-link-item">
+                            <span class="title">{L['devata']}</span>
+                            <span class="stats">({len(self.saman_devata_index)})</span>
+                        </a>
+                        <a href="classification/saman-chandas.html" class="index-link-item">
+                            <span class="title">{L['chandas']}</span>
+                            <span class="stats">({len(self.saman_chandas_index)})</span>
+                        </a>
                         <a href="classification/anukramanika.html" class="index-link-item">
                             <span class="title">{L['anukramanika']}</span>
                             <span class="stats">({len(self.header_index)})</span>
                         </a>
-                    </div>
+                    </div>""" if getattr(self, 'saman_rishi_index', None) else f"""<div class="index-row">
+                        <a href="classification/anukramanika.html" class="index-link-item">
+                            <span class="title">{L['anukramanika']}</span>
+                            <span class="stats">({len(self.header_index)})</span>
+                        </a>
+                    </div>"""}
                 </div>""" if (self.mode != 'collection' and getattr(self, 'has_metadata', True)) else ""}
             </div>
             
@@ -586,6 +610,9 @@ class WebsiteGenerator:
         self.rishi_index = defaultdict(list)
         self.devata_index = defaultdict(list)
         self.chandas_index = defaultdict(list)
+        self.saman_rishi_index = defaultdict(list)
+        self.saman_devata_index = defaultdict(list)
+        self.saman_chandas_index = defaultdict(list)
         self.header_index = [] 
         
         self.total_riks_classified = 0
@@ -631,6 +658,19 @@ class WebsiteGenerator:
                             if c.get('Chandas'):
                                 key = self._normalize_index_key(c['Chandas'])
                                 if key: self.chandas_index[key].append(ref)
+
+                    # Samam RDC Indices (from Pada-cheda enriched fields)
+                    s_ref = {'link': link_rel, 'location': location}
+                    for field_val, target_idx in (
+                        (sama.saman_rishi, self.saman_rishi_index),
+                        (sama.saman_devata, self.saman_devata_index),
+                        (sama.saman_chandas, self.saman_chandas_index),
+                    ):
+                        items = field_val if isinstance(field_val, list) else ([field_val] if field_val else [])
+                        for item in items:
+                            key = self._normalize_index_key(str(item))
+                            if key:
+                                target_idx[key].append(s_ref)
                 per_khanda_rik_total += len(seen_khanda_riks)
 
         self.total_riks_classified = per_khanda_rik_total or len(all_rik_nums)
@@ -646,6 +686,12 @@ class WebsiteGenerator:
         self._generate_index_page_generic("ऋषयः (Rishis)", self.rishi_index, "rishi.html", item_label="Rishis", show_top_20=True)
         self._generate_index_page_generic("देवताः (Devatas)", self.devata_index, "devata.html", item_label="Devatas", show_top_20=True)
         self._generate_index_page_generic("छन्दांसि (Chandas)", self.chandas_index, "chandas.html", item_label="Chandas", show_top_20=True)
+        if self.saman_rishi_index:
+            self._generate_index_page_generic("साम-ऋषयः (Sāmam Rishis)", self.saman_rishi_index, "saman-rishi.html", item_label="Sāmam Rishis", show_top_20=True)
+        if self.saman_devata_index:
+            self._generate_index_page_generic("साम-देवताः (Sāmam Devatas)", self.saman_devata_index, "saman-devata.html", item_label="Sāmam Devatas", show_top_20=True)
+        if self.saman_chandas_index:
+            self._generate_index_page_generic("साम-छन्दांसि (Sāmam Chandas)", self.saman_chandas_index, "saman-chandas.html", item_label="Sāmam Chandas", show_top_20=True)
 
     def _generate_anukramanika_page(self):
         """Generate a dedicated page for the Alphabetical Headers Index"""

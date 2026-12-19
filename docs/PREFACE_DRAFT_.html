@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preface (Draft) — Jaiminīya Sāmaveda (Talavakāra Śākhā)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #fbf7ee;
+    --bg-card: #fffdf9;
+    --bg-callout: #fdf6e7;
+    --bg-table-head: #f4ebd8;
+    --bg-table-alt: #fcf9f2;
+    --text-primary: #241b12;
+    --text-secondary: #4a3a28;
+    --text-muted: #7a644c;
+    --brand-brown: #6b2d0c;
+    --brand-accent: #b45309;
+    --swara-red: #c62828;
+    --border-subtle: #e7dfd0;
+    --border-card: #dfd4be;
+    --shadow-elevation: 0 10px 28px -6px rgba(69, 26, 3, 0.08), 0 4px 12px -4px rgba(69, 26, 3, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Noto Serif', 'Noto Serif Devanagari', Georgia, serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #3b1403 0%, #692c0c 52%, #8c3b10 100%);
+    color: #fffaf0;
+    padding: 52px 24px 64px;
+    text-align: center;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  .hero-sub {
+    color: #fde68a;
+    font-size: 16px;
+    margin: 0 0 18px;
+  }
+
+  .volumes-box {
+    background: rgba(25, 10, 2, 0.35);
+    border: 1px solid rgba(253, 230, 138, 0.4);
+    border-radius: 10px;
+    padding: 16px 22px;
+    text-align: left;
+    margin: 0 auto 18px;
+    max-width: 840px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #fffaf0;
+  }
+
+  .volumes-box ul {
+    margin: 6px 0 0;
+    padding-left: 22px;
+    color: #fffaf0;
+  }
+
+  .volumes-box li {
+    margin-bottom: 6px;
+    color: #fffaf0;
+  }
+
+  .volumes-box strong {
+    color: #fde68a;
+  }
+
+  .hero code {
+    background: rgba(255, 250, 240, 0.16);
+    color: #fef3c7;
+    border: 1px solid rgba(253, 230, 138, 0.3);
+  }
+
+  .pub-meta {
+    font-size: 14.5px;
+    color: #fed7aa;
+  }
+
+  .container {
+    max-width: 940px;
+    margin: -28px auto 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: var(--shadow-elevation);
+    padding: 42px 52px;
+  }
+
+  .mangala {
+    background: var(--bg-callout);
+    border-left: 4px solid var(--swara-red);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 22px;
+    margin: 0 0 28px;
+    text-align: center;
+    font-family: 'Noto Serif Devanagari', serif;
+    font-weight: 600;
+    color: var(--brand-brown);
+    line-height: 1.9;
+  }
+
+  h2 {
+    color: var(--brand-brown);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-card);
+  }
+
+  h3 {
+    color: #451a03;
+    font-size: 18.5px;
+    font-weight: 700;
+    margin: 28px 0 12px;
+  }
+
+  h4 {
+    color: var(--brand-brown);
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 24px 0 10px;
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+  }
+
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 26px;
+    color: var(--text-secondary);
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  blockquote {
+    margin: 18px 0 22px;
+    padding: 16px 22px;
+    background: var(--bg-callout);
+    border-left: 4px solid var(--brand-accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--text-primary);
+  }
+
+  blockquote.shloka {
+    text-align: center;
+    font-size: 17px;
+  }
+
+  blockquote.shloka .deva {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 18.5px;
+  }
+
+  blockquote.editor-note {
+    background: #fef3c7;
+    border-left-color: #d97706;
+    font-size: 15px;
+  }
+
+  code {
+    font-family: 'Fira Code', 'Noto Serif Devanagari', monospace;
+    font-size: 0.88em;
+    background: #f5eee0;
+    color: #7c2d12;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .swara {
+    color: var(--swara-red);
+    font-weight: 600;
+    font-family: 'Noto Serif Devanagari', serif;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 24px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  th, td {
+    border: 1px solid var(--border-card);
+    padding: 9px 12px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    background: var(--bg-table-head);
+    color: var(--brand-brown);
+    font-weight: 700;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--bg-table-alt);
+  }
+
+  .num, th.num, td.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .center, th.center, td.center {
+    text-align: center;
+  }
+
+  .note-para {
+    font-size: 15px;
+    color: var(--text-secondary);
+    background: #faf5ea;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0 22px;
+  }
+
+  .editable-placeholder {
+    color: #92400e;
+    font-style: italic;
+  }
+
+  .colophon {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 2px solid var(--border-card);
+    text-align: center;
+    font-family: 'Noto Serif Devanagari', serif;
+    font-weight: 700;
+    color: var(--brand-brown);
+    font-size: 18px;
+  }
+
+  a {
+    color: #9a3412;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .container {
+      margin: -18px 12px 32px;
+      padding: 24px 18px;
+    }
+    table {
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 7px 8px;
+    }
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      font-size: 11.5pt;
+      line-height: 1.55;
+    }
+    .hero {
+      background: #ffffff;
+      color: #000000;
+      padding: 12px 0 16px;
+      border-bottom: 2px solid #6b2d0c;
+    }
+    .hero h1, .hero-sub, .pub-meta {
+      color: #000000;
+    }
+    .volumes-box, .volumes-box ul, .volumes-box li, .volumes-box strong {
+      background: #ffffff;
+      border-color: #999999;
+      color: #000000;
+    }
+    .hero code {
+      background: #f5f5f5;
+      color: #000000;
+      border-color: #cccccc;
+    }
+    .container {
+      margin: 0;
+      padding: 16px 0;
+      border: none;
+      box-shadow: none;
+      max-width: 100%;
+    }
+    h2, h3, h4, table {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Preface (Draft)</h1>
+    <p class="hero-sub"><em>For the Print &amp; Digital Editions of:</em></p>
+    <div class="volumes-box">
+      <ul>
+        <li><strong>Volume I:</strong> <em>जैमिनीयसामवेदः — संहिता आरण्यकम् च (तलवकारशाखा-प्रकृति भागः)</em> — Unified Saṃhitā &amp; Āraṇyakam <em>Sāmam</em> Corpus (<code>1,521</code> Sāmams)</li>
+        <li><strong>Volume II:</strong> <em>जैमिनीयसामवेदः — ऋक् – पूर्वार्चिकम् उत्तरार्चिकम् च (तलवकारशाखा)</em> — Unified <em>Pūrvārcikam</em> &amp; <em>Uttarārcikam</em> <em>Ṛk</em> Corpus (<code>1,667</code> Ṛks)</li>
+      </ul>
+    </div>
+    <div class="pub-meta">
+      Published by Ārṣa Vidyā Vedapāṭhaśālā, Kodunthirapully, Palakkad, Kerala · Digital Repository: <code>jaimineeyasamavedam.org</code> (2026)
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="mangala">
+    ॥ श्रीः ॥<br>
+    ॥ श्रीमते जैमिन्याचार्याय नमः ॥<br>
+    ॥ श्रीतलवकार गुरवे नमः ॥<br>
+    ॥ श्रीगुरुभ्यो नमः ॥
+  </div>
+
+  <section id="sec-1">
+    <h2>1. Purpose and Scope of <em>Jaiminīya Sāmaveda Sangrahaḥ</em></h2>
+    <p>Among the three surviving recensions (<em>śākhās</em>) of the Sāmaveda—Kauthuma, Rāṇāyanīya, and Jaiminīya—the <strong>Jaiminīya (Talavakāra) Śākhā</strong> preserves an ancient, musically intricate, and deeply endangered stream of Vedic chanting. Transmitted across generations primarily in Tamil Nadu and Kerala through strict <em>guru-śiṣya</em> oral instruction and palm-leaf manuscripts, the Jaiminīya tradition relies upon a specialized system of tonal symbols (<em>svaras</em>), hand-gestures (<em>hasta-dhāraṇā</em>), and liturgical classifications (<em>Ārṣeyam</em>) that differ markedly from the better-known Kauthuma branch. The Samaveda prevalent among the Kerala Namboodiris is also Jaiminīya Sāmavedam; however, its chanting style is markedly different from the Jaiminīya (Talavakāra) Śākhā presented in this work.</p>
+
+    <p>For the first time, this two-volume compilation presents a unified, searchable, and print-ready Devanāgarī edition derived from a single structured digital repository.</p>
+
+    <ol>
+      <li><strong>The Chanting Corpus (<em>Saṃhitā</em> and <em>Āraṇyakam</em> — <em>Prakṛtibhāgaḥ</em>):</strong> Bringing together the six <em>Pāṭhas</em> of the <em>Grāmageyagāna</em> (<code>Āgneyam</code>, <code>Tadvam</code>, <code>Bṛhatī</code>, <code>Asāvi</code>, <code>Aindram</code>, and <code>Pavamānam</code>—1,226 <em>Sāmams</em> across 59 <em>khaṇḍas</em>) and the six <em>Parvas</em> of the <em>Araṇyageyagāna</em> (<code>Vrata</code>, <code>Arkāṇi</code>, <code>Dvandva</code>, <code>Śukriya</code>, <code>Śākvarya</code>, and <code>Aupaniṣada</code>—295 <em>Sāmams</em> across 25 <em>khaṇḍas</em> in the unified edition), complete with <em>Ārṣeyam</em> titles and <em>Sāmam</em> <em>Ṛṣi–Devatā–Chandas</em>.</li>
+      <li><strong>The Underlying Mantra Corpus (<em>Pūrvārcikam</em> and <em>Uttarārcikam</em> — <em>Ṛk</em>):</strong> Bringing together 1,667 <em>Ṛk</em> mantras (644 in <em>Pūrvārcikam</em> and 1,023 in <em>Uttarārcikam</em>) with <em>svara</em> markers and systematically reconciled <em>Ṛṣi–Devatā–Chandas</em> metadata.</li>
+    </ol>
+
+    <p>This publication stands upon an unbroken living tradition, sustained by revered preceptors: the revival of the tradition at the <strong>Thogur Jaiminīya Sāmaveda Pāṭhaśālā</strong> in Tamil Nadu initiated at the instance of Kāñcī Mahāperiyavā by <strong>Brahmaśrī Rajagopāla Guru and Brahmaśrī Makarabhūṣaṇam Iyengar (Guruji)</strong>; the meticulous Malayalam-Grantha <em>Samhitā</em> and <em>Āraṇyakam</em> manuscripts written by <strong>Brahmaśrī Sahasranāma Iyer</strong> in <strong>Kodunthirapully Agraharam (Palakkad, Kerala)</strong>; and the handwritten Devanāgarī manuscripts first prepared by <strong>Brahmaśrī Śaileśa Deśpāṇḍe</strong> for a new generation of students. It also honors the earlier Kāverī–Śrīraṅgam Kauśika-lineage Jaiminīya preceptors commemorated at the opening of Sabhāpati's treatise—Veṅkaṭanātha Dīkṣita, Bālāgnihotrī, Taruṇāgnihotrī and Rāmakṛṣṇa (son of Raṅganāthārya).</p>
+
+    <blockquote>
+      <strong>A Note on Living Oral Transmission:</strong> The principal mode of transmitting the Vedas is orally, directly from <em>Guru</em> to <em>Śiṣya</em> (<em>guru-śiṣya-paramparā</em>). Our effort applies modern technology solely as an aid to preservation and study; neither these printed texts nor the accompanying digital repository is a substitute for learning directly from a qualified <em>Guru</em>.
+    </blockquote>
+  </section>
+
+  <section id="sec-2">
+    <h2>2. Why "Talavakāra"? — The Hand as the Seat of the Veda</h2>
+    <p>In the opening <em>guru-paramparā</em> stanzas of the <strong><em>Jaiminīya Sāma Dhāraṇalakṣaṇam</em></strong> Part I (v. 8), the tradition preserves a striking etymological tribute to the Jaiminīya branch:</p>
+
+    <blockquote class="shloka">
+      <span class="deva">वेदः करतले यस्य गानरूपेण वर्तते ।</span><br>
+      <span class="deva">तेन ब्रह्मविदः प्राहुः तलवकारेति नामतः ॥</span><br>
+      <em>"Because the Veda abides in the palm of his hand (<code>kara-tale</code>) in the form of melodic chant, the knowers of Brahman call him <strong>Talavakāra</strong> by name."</em>
+    </blockquote>
+
+    <p>In Jaiminīya Sāmavedam chanting, the entire melodic contour of pitch, movement, phrasing, tremolo (<em>cakita</em>), and duration (<em>mātrā</em>) is held and enacted (<em>dhāraṇā</em>) upon the right hand. As Sabhāpati declares in Part II (vv. 66–67, echoing <em>Pāṇinīya Śikṣā</em> 54–55), reciting the Veda without the prescribed hand-gestures (<em>hastahīnam</em>) leaves the chant incomplete, whereas chanting <em>hastena</em>—with gesture, pitch, phonetic precision, and awareness of meaning—fulfills the sacred discipline.</p>
+  </section>
+
+  <section id="sec-3">
+    <h2>3. Sabhāpati's <em>Dhāraṇalakṣaṇam</em>: Key Principles</h2>
+    <p>To enable students and scholars to read the <em>svara</em> markers <code class="swara">(त)</code>, <code class="swara">(च)</code>, <code class="swara">(क)</code>, <code class="swara">(ट)</code>, etc., printed beneath the <em>mantrākṣaras</em> in the <em>Sāmam</em> volume, the essential rules of <strong>Śrī Sabhāpati's <em>Dhāraṇalakṣaṇam</em></strong> (75 <em>ślokas</em> plus the 33-entry <em>Svara</em> Table) are summarized below.</p>
+
+    <h3>A. Posture and the Seven <em>Svaras</em> on the Right Hand (vv. 1–4, 12–13, 34–35, 54, 64–65)</h3>
+    <ol>
+      <li><strong>Hand Posture (<em>Gokarṇa-mudrā</em>):</strong> Hold the right hand steady and unshaking (<em>acalam</em>) directly in front of the tip of the nose (<em>nāsikāgra-puraḥsthite</em>), palm hollowed slightly like a cow's ear (<em>gokarṇa-sadṛśe</em>), with the gaze resting calmly upon the fingertips (<em>niveśya dṛṣṭiṃ hastāgre</em>) while contemplating the meaning of the Veda (vv. 4, 35, 54).</li>
+      <li><strong>Thumb Moves, Fingers Stay Steady:</strong> Sabhāpati states a foundational rule via grammatical gender (v. 34): just as <em>puruṣa</em> approaches <em>nārī</em> and not vice versa, the <strong>thumb</strong> (<em>aṅguṣṭhaḥ</em>, masc.) actively travels across the <strong>fingers</strong> (<em>aṅgulīḥ</em>, fem.), which remain steady in the <em>gokarṇa</em> curve.</li>
+      <li><strong>Mapping the Seven <em>Svaras</em> (Descending Order, vv. 1–3, 12–13, 65):</strong></li>
+    </ol>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th><em>Svara</em></th>
+          <th>Anatomical Position on the Right Hand</th>
+          <th>Presiding Deity (vv. 12–13)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td><strong><em>Kuṣṭha</em> (<em>Kuṣṭa</em> / <em>Kruṣṭa</em>, <code class="swara">कृ</code>)</strong></td>
+          <td>Joining the tips of the thumb and index finger (<em>aṅguṣṭha-tarjanyor agrasaṃśleṣaḥ</em>)</td>
+          <td><em>(Highest peak)</em></td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td><strong><em>Prathama</em></strong></td>
+          <td>Stationary / upright position of the thumb (<em>aṅguṣṭhasya sthirasthānam</em>)</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td><strong><em>Dvitīya</em></strong></td>
+          <td>Touching the base of the index finger (<em>tarjanī-mūla</em>)</td>
+          <td><em>Gandharvas</em></td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td><strong><em>Tṛtīya</em></strong></td>
+          <td>Touching the base of the middle finger (<em>madhyamā-mūla</em>)</td>
+          <td><em>Vasus</em></td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td><strong><em>Caturtha</em></strong></td>
+          <td>Touching the base of the ring finger (<em>anāmikā-mūla</em>)</td>
+          <td><em>Pitṛs</em> (Ancestors)</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td><strong><em>Mandra</em></strong></td>
+          <td>Touching the base of the little finger (<em>kaniṣṭhikā-mūla</em>)</td>
+          <td><em>Devas</em> (Gods)</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td><strong><em>Svāra</em> (<em>Atisvārya</em>)</strong></td>
+          <td>Stroking from (or twofold stroke from) the tip of the little finger</td>
+          <td><em>Vanaspatis</em> (Trees/Plants)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>Śākhā Distinction (v. 65):</strong> While some Kauthumas and Rāṇāyanīyas reckon an eighth <em>Atisvāra</em>, Sage Jaimini defines the <em>Sāmam</em> within a sixfold tonal course (<em>ṣaḍvartini gīte</em>), with <em>kuṣṭha</em> appearing as a rare peak.</li>
+      <li><strong>Natural Progression &amp; Cadence (vv. 5–8, 13–16):</strong> Because the seven notes descend in pitch, natural progression (<em>anuloma</em>) proceeds downward (<em>nīcaiḥ</em>), whereas reverse progression (<em>pratikrama</em>) ascends (<em>uccaiḥ</em>, v. 9). Across <em>Sāmam</em> phrase-divisions (<em>parvans</em>), low-pitched phrases commonly begin and attain tonal equilibrium on <em>tṛtīya</em> (3rd), while raised (<em>udātta</em>) phrases begin and conclude on <em>prathama</em> (1st) (vv. 5, 13–14). Protracted tones (<em>pariplutāḥ</em>) on <em>caturtha</em> and <em>mandra</em> may span one, two, or three syllables (vv. 6, 15).</li>
+    </ul>
+
+    <h3>B. The <em>Mudrā</em> and <em>Svara</em> Marking Alphabet (33 Entries)</h3>
+    <p>In <em>Dhāraṇalakṣaṇam</em> (verses 20–33 and 39–41), the Jaiminīya notational alphabet comprises <strong>16 simplex (<em>ayugma</em>)</strong> gestures possessing independent properties (enumerated in v. 29: <code>क, च, ट, त, प, य</code>, <code>भ, ख, थ, फ, प्ल, ङ, ण</code>, and <code>कृ, स, त्र</code>—including <em>kuṣṭha</em> <code>कृ</code>) and <strong>17 compound (<em>yugma</em>)</strong> gestures (<em>anyathā-siddhāḥ</em>, v. 40). In this volume, we use the <strong>16 <em>ayugma</em> <em>svaras</em></strong> exclusively; they are tabulated below:</p>
+
+    <h4>Simplex (<em>Ayugma</em>) <em>Svara</em> Markers (16 Entries)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th class="center">Symbol</th>
+          <th>Sanskrit Name</th>
+          <th>Hand Gesture (<em>Hasta-ceṣṭā</em>) &amp; Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="center"><strong class="swara">क</strong> (<code>ka</code>)</td><td><em>Avarohaḥ</em></td><td>Move the hand/thumb <strong>downward</strong> (descend; starts by pressing the base of the ring finger, v. 20).</td></tr>
+        <tr><td class="num">2</td><td class="center"><strong class="swara">च</strong> (<code>ca</code>)</td><td><em>Udgamaḥ</em></td><td>Move the hand <strong>upward</strong> (ascend; releases ring-finger contact, v. 21).</td></tr>
+        <tr><td class="num">3</td><td class="center"><strong class="swara">ट</strong> (<code>ṭa</code>)</td><td><em>Yānam</em></td><td><strong>Cast / slap</strong> the hand laterally across, palm turning toward the face (v. 21).</td></tr>
+        <tr><td class="num">4</td><td class="center"><strong class="swara">त</strong> (<code>ta</code>)</td><td><em>Āvartaḥ</em></td><td><strong>Twist / unwind</strong> the hand and fingers in a rotational turn (v. 22).</td></tr>
+        <tr><td class="num">5</td><td class="center"><strong class="swara">प</strong> (<code>pa</code>)</td><td><em>Kṣepaṇam</em></td><td>Press ring-finger base and <strong>fling</strong> the hand/fingers swiftly outward (vv. 22–23).</td></tr>
+        <tr><td class="num">6</td><td class="center"><strong class="swara">य</strong> (<code>ya</code>)</td><td><em>Marśanam</em></td><td><strong>Stroke / glide</strong> lightly along the fingers (v. 23).</td></tr>
+        <tr><td class="num">7</td><td class="center"><strong class="swara">भ</strong> (<code>bha</code>)</td><td><em>Mardanam</em></td><td><strong>Press / knead firmly</strong> with the thumb (as if churning; may span multiple syllables, v. 51).</td></tr>
+        <tr><td class="num">8</td><td class="center"><strong class="swara">ख</strong> (<code>kha</code>)</td><td><em>Anvaṅguli mardanam</em></td><td><strong>Touch the three fingers sequentially</strong> with the thumb (v. 46).</td></tr>
+        <tr><td class="num">9</td><td class="center"><strong class="swara">थ</strong> (<code>tha</code>)</td><td><em>Kevalottānam</em></td><td>Simply <strong>open/turn the palm face-up</strong> (without prior ascent or descent).</td></tr>
+        <tr><td class="num">10</td><td class="center"><strong class="swara">फ</strong> (<code>pha</code>)</td><td><em>Madhyamāvarohaḥ</em></td><td>Starting/pausing on the <strong>middle finger</strong> (<em>madhyamā</em>), <strong>descend</strong> (may span 2 syllables, v. 50).</td></tr>
+        <tr><td class="num">11</td><td class="center"><strong class="swara">प्ल</strong> (<code>pla</code>)</td><td><em>Anāmikāvarohaḥ</em></td><td>Starting/pausing on the <strong>ring finger</strong> (<em>anāmikā</em>), <strong>descend</strong> (may span 2 syllables, v. 50).</td></tr>
+        <tr><td class="num">12</td><td class="center"><strong class="swara">ङ</strong> (<code>ṅa</code>)</td><td><em>Kaniṣṭhikodgamaḥ</em></td><td>Starting on/from the <strong>little finger</strong> (<em>kaniṣṭhikā</em>), <strong>ascend</strong>.</td></tr>
+        <tr><td class="num">13</td><td class="center"><strong class="swara">ण</strong> (<code>ṇa</code>)</td><td><em>Anāmikodgamaḥ</em></td><td>Starting/pausing on the <strong>ring finger</strong> (<em>anāmikā</em>), <strong>ascend</strong>.</td></tr>
+        <tr><td class="num">14</td><td class="center"><strong class="swara">कृ</strong> (<code>kṛ</code>)</td><td><em>Kuṣṭhaḥ</em> (<em>Kuṣṭaḥ</em> / <em>Kruṣṭaḥ</em>)</td><td><strong>Join/pinch the tips of the thumb and index finger</strong> (highest <em>tāra</em> peak, 6 <em>mātrās</em>, vv. 1, 29, 47).</td></tr>
+        <tr><td class="num">15</td><td class="center"><strong class="swara">स</strong> (<code>sa</code>)</td><td><em>Pradeśinī marśanam</em></td><td><strong>Stroke the index finger</strong> (<em>pradeśinī</em> / <em>tarjanī</em>).</td></tr>
+        <tr><td class="num">16</td><td class="center"><strong class="swara">त्र</strong> (<code>tra</code>)</td><td><em>Kaniṣṭhikā marśanam</em></td><td><strong>Stroke the little finger</strong> (<em>kaniṣṭhikā</em>).</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Compound (<em>Yugma</em>) <em>Svaras</em> (17 Entries):</strong> In addition to the 16 <em>ayugma</em> markers above, <em>Dhāraṇalakṣaṇam</em> defines <strong>17 compound (<em>yugma</em>)</strong> symbols (<em>anyathā-siddhāḥ</em>, vv. 40–41)—namely <code>ग, ज, ड, द, ब</code>, <code>घ, झ, ढ, ध</code>, <code>छ, ठ</code>, and <code>ञ, न, ल, व, ह, ळ</code>—each of which condenses a pair of <em>ayugma</em> gestures into a single letter for notational brevity.</p>
+
+    <p class="note-para"><em>(Note: Compound notation in the Jaiminīya manuscripts also stacks or pairs markers such as <code>ट्य</code> or <code>थाच्</code> and uses terminal <code>ष</code> after the <code>avaroha/udgama</code> class and <code>श</code> after the <code>kuṣṭha/uttāna</code> class to mark syllabic boundaries, vv. 36, 53.)</em></p>
+
+    <h4><em>Ṛk</em> Accent Marks (Volume II — <em>Ārcikam</em>)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th class="center">Accent Mark (on <code>अ</code>)</th>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="center"><strong class="swara">अ&#x0951;</strong> (<code>U+0951</code>)</td><td><em>Svarita</em></td><td class="editable-placeholder">[Add description]</td></tr>
+        <tr><td class="num">2</td><td class="center"><strong class="swara">अ&#x0952;</strong> / <strong class="swara">अ&#x1CD2;</strong> (<code>U+1CD2</code> / <code>U+0952</code>)</td><td><em>Anudātta</em></td><td class="editable-placeholder">[Add description]</td></tr>
+        <tr><td class="num">3</td><td class="center"><strong class="swara">अ&#x1CF8;</strong> (<code>U+1CF8</code>)</td><td><em>Kampa</em></td><td class="editable-placeholder">[Add description]</td></tr>
+        <tr><td class="num">4</td><td class="center"><strong class="swara">अ&#x1CF9;</strong> (<code>U+1CF9</code>)</td><td><em>Trikampa</em></td><td class="editable-placeholder">[Add description]</td></tr>
+        <tr><td class="num">5</td><td class="center"><strong class="swara">३</strong> (<code>U+0969</code>)</td><td><em>Pluta / <code>३</code></em></td><td class="editable-placeholder">[Add description]</td></tr>
+      </tbody>
+    </table>
+
+    <h3>C. Duration (<em>Mātrā</em>), Tremolo (<em>Cakita</em>), and Nature of <em>Sāmam</em> Chant (vv. 42–67)</h3>
+    <ol>
+      <li><strong><em>Cakita</em> (Tremulous Pulses, vv. 42–43):</strong> Rapid, closely spaced pulses (<em>sannikṛṣṭā bhṛśaṃ hrasvāḥ</em>) executed at the close of a gesture:
+        <ul>
+          <li><strong>4 <em>cakitas</em>:</strong> <em>āvarta</em> (<code>त</code>), <em>anvaṅguli</em> (<code>ख</code>), and <em>kṣepa</em> (<code>प</code>, descending to low pitch on the final <em>cakita</em>, v. 45).</li>
+          <li><strong>3 <em>cakitas</em>:</strong> <em>yāna</em> (<code>ट</code>), <em>uttāna</em> (<code>थ</code>), and (according to some authorities) <em>anāmikodgama</em> (<code>ण</code>).</li>
+          <li><strong>0 <em>cakitas</em> (<em>vicakita</em>):</strong> All remaining <em>svaras</em>.</li>
+        </ul>
+      </li>
+      <li><strong><em>Mātrā</em> Durations of the 16 <em>Ayugma</em> <em>Svaras</em> (vv. 44–51):</strong>
+        <ul>
+          <li><strong>6 <em>mātrās</em>:</strong> <code>त, ख, प, भ</code> (and <code>कृ</code> in <em>tāra</em> register; <code>ख</code> comprises 3 high + 3 low <em>mātrās</em> touching three finger positions).</li>
+          <li><strong>3 <em>mātrās</em>:</strong> <code>क</code> (low), <code>च</code> (high), and the four finger-specific <em>svaras</em> <code>फ, प्ल, ङ, ण</code>.</li>
+          <li><strong>7 <em>mātrās</em>:</strong> <code>थ</code> (3 low + 1 middle + 3 high).</li>
+          <li><strong>1 <em>mātrā</em>:</strong> <code>ट</code>.</li>
+          <li><strong>2, 4, 5, or 6 <em>mātrās</em>:</strong> The <em>marśana</em> strokes <code>त्र, स, य</code> in lower pitch.</li>
+          <li><strong>Non-Elision in Compounds:</strong> When <em>svaras</em> combine into <em>yugma</em> markers, their constituent <em>mātrās</em> are <strong>never curtailed</strong> (<em>svaramātrān na lopayet</em>, v. 50).</li>
+        </ul>
+      </li>
+      <li><strong>Nature of <em>Sāmam</em> Chant (vv. 9–11, 55–60):</strong>
+        <ul>
+          <li>A <em>Ṛk</em> becomes a <em>Sāmam</em> when transformed through melodic prolongation (<em>gīta</em>), phonetic vowel/consonant change (<em>varṇa-vikāra</em>), chant-interjections (<em>stobha</em>), and <em>svara</em> pitches (vv. 57–58).</li>
+          <li>Sabhāpati distinguishes three <em>gāna</em> types—<em>channa-gāna</em> (pure <em>stobha</em>, without overt <em>Ṛk</em>), <em>leśa-gāna</em> (<em>stobha</em> + <em>Ṛk</em>), and <em>āvir-gāna</em> (manifest <em>Ṛk</em> without <em>stobha</em>, v. 59).</li>
+          <li>In <em>Yajñas</em>, the five liturgical divisions of a <em>Sāmam</em> (<em>vibhaktis</em> / <em>bhaktis</em>) follow a fixed sequence and are each assigned to a specific <em>Sāmam</em> singer (v. 60):
+            <ul>
+              <li><strong><em>Prastāva</em>:</strong> Introductory chant sung by the <em>Prastotṛ</em></li>
+              <li><strong><em>Udgītha</em>:</strong> Principal chant sung by the <em>Udgātṛ</em></li>
+              <li><strong><em>Pratihāra</em>:</strong> Response sung by the <em>Pratihartṛ</em></li>
+              <li><strong><em>Upadrava</em>:</strong> Penultimate section sung by the <em>Udgātṛ</em></li>
+              <li><strong><em>Nidhanam</em>:</strong> Final cadence sung by all three <em>Sāmam</em> singers together</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="sec-4">
+    <h2>4. Sabhāpati's Census of the Jaiminīya Śākhā and Relationship to This Edition</h2>
+    <p>In his closing verses (vv. 68–75), Sabhāpati records a remarkably exact numerical census of <strong>3,681 <em>Sāmams</em></strong> across the entire Jaiminīya <em>śākhā</em>:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Division (<em>Gāna</em> / Section)</th>
+          <th>Verse</th>
+          <th class="num">Traditional Count</th>
+          <th>Coverage in Present Two-Volume Edition</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Prakṛti — Āgneya</strong></td><td>68ab</td><td class="num">182</td><td><strong>Vol. I (<em>Saṃhitā</em>, Pāṭha 1):</strong> 182 Sāmams <em>(exact match)</em></td></tr>
+        <tr><td><strong>Prakṛti — Aindra</strong></td><td>68cd</td><td class="num">641</td><td><strong>Vol. I (<em>Saṃhitā</em>, Pāṭhas 2–5):</strong> 644 Sāmams <em>(Tadva 200 + Bṛhatī 152 + Asāvi 106 + Aindra 186)</em></td></tr>
+        <tr><td><strong>Prakṛti — Pavamāna</strong></td><td>69ab</td><td class="num">409</td><td><strong>Vol. I (<em>Saṃhitā</em>, Pāṭha 6):</strong> 400 Sāmams <em>(Grāmageya subtotal: 1,226 in this edition vs. 1,232 in Sabhāpati's count)</em></td></tr>
+        <tr><td><strong>Prakṛti — Āraṇya (<em>Araṇyageya</em>)</strong></td><td>69cd</td><td class="num">291</td><td><strong>Vol. I (<em>Āraṇyakam</em>, Parvas 7–12):</strong> 295 Sāmams <em>(292 contiguous + 3 closing mantras)</em></td></tr>
+        <tr><td><strong>Prakṛti Subtotal</strong></td><td><strong>70</strong></td><td class="num"><strong>1,523</strong></td><td><strong>1,521 Sāmams</strong> published in Volume I (<em>Saṃhitā + Āraṇyakam</em>)</td></tr>
+        <tr><td><strong>Ūhagāna</strong> <em>(Dvādaśāha 641 + Abhyūha 131 + Ekāha 590 + Ahīna 440)</em></td><td>71–74a</td><td class="num"><strong>1,802</strong></td><td>Planned for future digitization</td></tr>
+        <tr><td><strong>Rahasyagāna</strong></td><td>74cd</td><td class="num"><strong>356</strong></td><td>Planned for future digitization</td></tr>
+        <tr><td><strong>Grand Total (Jaiminīya Śākhā)</strong></td><td><strong>75</strong></td><td class="num"><strong>3,681</strong></td><td><strong>Prakṛti (Vol. I) + Ārcikam 1,667 Ṛks (Vol. II) completed</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec-5">
+    <h2>5. Methodology and Technical Challenges</h2>
+    <p>Bringing an endangered oral and palm-leaf tradition into a unified, print-ready and digitally searchable two-volume edition required designing an end-to-end philological and typographic pipeline anchored in a single canonical source of truth.</p>
+
+    <h3>A. Editorial &amp; Computational Methodology</h3>
+    <ol>
+      <li><strong>Consolidation into a Canonical Unicode Source of Truth:</strong> Historically, Jaiminīya materials existed across fragmented Grantha manuscripts, <em>Ṛk</em> and <em>Sāmam</em> printed compilations in Grantha and Devanāgarī from Thogur Pāṭhaśālā, Malayalam transcriptions, etc. Through an initial ingestion and alignment stage, these assets were consolidated into structured Unicode master files for <em>Saṃhitā</em>, <em>Āraṇyakam</em> <em>Sāmams</em>, and <em>Pūrvārcikam</em> / <em>Uttarārcikam</em> <em>Ṛks</em> as baselines, demarcated by hierarchical structural tags (<code>SuperSection</code> / <em>Pāṭha</em>–<em>Parva</em>, <code>Section</code> / <em>Khaṇḍa</em>, <code>SubSection</code>, and verse delimiters <code>॥ N ॥</code>). The starting point was the Grantha <em>Saṃhitā</em> edition (<code>Krishna Vedic</code> font in PDF) from Thogur. After mapping the non-Unicode <code>Krishna Vedic</code> Grantha font to Unicode Grantha, we converted this to Devanāgarī. The Devanāgarī Unicode files were used in the correction workflow, which was primarily driven by Brahmaśrī Śaileśa Deśpāṇḍe.</li>
+      <li><strong>Deterministic AST &amp; Golden-Baseline Verification:</strong> The master markup is compiled (<code>generate_json.py</code>) into canonical JSON Abstract Syntax Trees (ASTs) that enforce exact liturgical invariants—<code>6</code> <em>Pāṭhas</em>, <code>59</code> <em>Khaṇḍas</em>, <code>722</code> <em>SubSections</em>, and <code>1,226</code> <em>Sāmams</em> in <em>Saṃhitā</em>, and <code>6</code> <em>Parvas</em>, <code>25</code> <em>Khaṇḍas</em>, and <code>295</code> <em>Sāmams</em> in <em>Āraṇyakam</em>. An automated regression suite verifies node-by-node equivalence against frozen Golden Baselines so editorial corrections never silently drop or duplicate a mantra.</li>
+      <li><strong>Automated <em>Ṛṣi–Devatā–Chandas</em> (RDC) Reconciliation &amp; <em>Pada-cheda</em>:</strong>
+        <ul>
+          <li><strong>Ṛk Attribution Matching (Vol. II):</strong> Using normalized Devanāgarī vowel/consonant reduction and trigram similarity matching (<code>build_rik_archikam_book.py</code>), all <code>1,667</code> <em>Ṛk</em> verses were cross-matched against Jaiminīya AST baselines and human-curated JSV–KSV reconciliation workbooks, achieving attributed coverage for <code>1,511</code> <em>Ṛks</em> (<code>615</code> in <em>Pūrvārcikam</em>, <code>896</code> in <em>Uttarārcikam</em>) while isolating cross-source variants (<code>164</code> in <em>Pūrvārcikam</em>) and unresolved entries (<code>156</code>) in explicit audit reports rather than guessing silently.</li>
+          <li><strong>Sāmam <em>Pada-cheda</em> (Vol. I):</strong> Where <em>Ārṣeyam</em> subsections record one to three distinct <em>Sāmams</em> in continuous <em>Saṃhitā sandhi</em>, the enrichment engine decomposes scope prefixes (<code>द्वयोः</code>, <code>त्रयाणाम्</code>) and <em>samāsa</em> compounds into structured <code>List[str]</code> arrays of <em>Ṛṣi</em>, <em>Devatā</em>, and <em>Chandas</em> with restored nominative <em>visarga</em> endings and parent-<em>Ṛk</em> fallback.</li>
+        </ul>
+      </li>
+      <li><strong>Multi-Target Devanāgarī Publishing:</strong> From the same AST, automated renderers (<code>render.py</code>, <code>generate_website.py</code>) produce A4 and Crown Quarto (<code>180 × 228 mm</code>) LuaLaTeX/XeLaTeX PDFs (in both standard and <em>Kodunthirapully</em> above-line <em>svara</em> layouts, color and black-and-white), Unicode plaintext exports, and the static web edition with Lunr.js full-text search. <em>(A companion Malayalam–Grantha digital edition preserving the Kodunthirapully script tradition is also maintained in parallel in the digital repository.)</em></li>
+    </ol>
+
+    <h3>B. Philological &amp; Technical Challenges Overcome</h3>
+    <ol>
+      <li><strong>Vedic Accent &amp; Stacked <em>Swara</em> Typography:</strong> Standard Unicode shapers and TeX layouts frequently misplace Devanāgarī combining marks (<em>svarita</em> <code>U+0951</code>, <em>anudātta</em> <code>U+0952</code>, <em>kampa</em> <code>U+1CF8</code>) or cause vertical collisions between parenthesized <em>svara</em> markers <code>(त)</code>, <code>(कृ)</code>, <code>(ट्य)</code> and adjacent lines. Resolving this required normalizing combining-character ordering (<code>halant</code>/<code>visarga</code> before accent), pairing <code>AdishilaVedic</code> with custom OpenType modifier glyphs (<code>JaimineeyaSwara.ttf</code>) and TeX elevation/stacking macros (<code>\swarastack</code>, <code>\stackunder</code>), setting <code>\setstretch{2.50}</code> in flow editions, and tuning melodic arcs and micro-modifiers (<code>\dandaWithArc</code>, <code>\caretWithSwara</code>, <code>\modGUnder</code>) with synchronized CSS and glyph coordinates.</li>
+      <li><strong>Chant <em>Sandhi</em> &amp; <em>Varṇa-vikāra</em> Alignment:</strong> <em>Sāmam</em> melodies transform base <em>Ṛk</em> words through vowel prolongation, <em>stobha</em> interpolation, and phonetic modification (<em>varṇa-vikāra</em>), complicating automated alignment with <em>Ṛgveda</em>/<em>Kauthuma</em> indices. Likewise, automated Pāṇinian <em>sandhi</em> audits across the 722 <em>Saṃhitā</em> subsections flagged <code>249</code> suspect <em>pūrvarūpa</em> and <em>anusvāra</em> sequences (<code>SANDHI_AUDIT_REPORT.md</code>), requiring careful human review so genuine oral <em>gāna</em> cadences are never overwritten by mechanical rules.</li>
+      <li><strong>Recensional Variants (<em>Pāṭhabheda</em>) &amp; Historical Print Corruptions:</strong> Reconciling oral and manuscript variants between the Kodunthirapully (<code>को.प</code>) and Thogur (<code>तो.प</code>) traditions—alongside minor recensional boundary differences such as the <code>1,521</code> <em>Prakṛti</em> <em>Sāmams</em> in our unified baseline versus <code>1,523</code> in Sabhāpati's verse—required a flowing paragraph apparatus (<code>footmisc</code> with swara-safe <code>\skip\footins</code> clearance). Similarly, the early printed booklet of Sabhāpati's <em>Dhāraṇalakṣaṇam</em> exhibited Grantha-influenced Devanāgarī typesetting slips (<code>क्त</code> for <code>त्त</code>, <code>न्ध</code> for <code>न्थ</code>, <code>गृ</code> for <code>ग्र</code>, <code>ख</code> for <code>स्व</code>, haplography, and misnumbered verses) that had to be verified glyph-by-glyph against scans.</li>
+    </ol>
+  </section>
+
+  <section id="sec-6">
+    <h2>6. Editorial &amp; Typographical Notes for Readers</h2>
+    <ul>
+      <li><strong>Swara &amp; Text Hierarchy (Volume I):</strong> Base <em>mantrākṣaras</em> are set in crisp 18–20 pt Devanāgarī (<code>AdishilaVedic</code>), with parenthesized <em>svara</em> markers set below (or above in Kodunthirapully style) in sacred red (<code>#c62828</code>) and generous line spacing (<code>\setstretch{2.50}</code> in flow editions) so descending <em>svaras</em> never collide with the next line.</li>
+      <li><strong>Critical Apparatus (<em>Pāṭhabheda</em>):</strong> Flowing paragraph footnotes at the foot of the page record regional variant readings—using <strong><code>को.प</code></strong> (<em>Kodunthirapully Pāṭha</em>) and <strong><code>तो.प</code></strong> (<em>Thogur / Togur Pāṭha</em>)—with swara-safe clearance above the footnote rule.</li>
+      <li><strong>Ārcikam Structure &amp; RDC Reconciliation (Volume II):</strong> Across the 1,667 <em>Ṛk</em> verses in <em>Pūrvārcikam</em> (644) and <em>Uttarārcikam</em> (1,023), attributed verses (<code>1,511</code> matched thus far across Jaiminīya and Kauthuma <em>Ārṣeyam</em> indices) carry their <em>Ṛṣi</em>, <em>Devatā</em>, and <em>Chandas</em> metadata, while cross-source variants (<code>164</code>) and the remaining unattributed verses (<code>156</code>) are tracked in the open RDC mismatch report for ongoing scholarly verification.</li>
+      <li><strong>Open Living Repository:</strong> Corrections, Grantha and Devanāgarī manuscript collations, and audio pairings continue to be maintained openly at <strong><code>jaimineeyasamavedam.org</code></strong>. Scholars and practitioners who notice variant readings (<em>pāṭhabheda</em>) or missing <em>Ārṣeyam</em> details are warmly invited to contribute toward preserving this living <em>Avicchinna-paramparā</em> for future generations.</li>
+    </ul>
+  </section>
+
+  <section id="sec-7">
+    <h2>7. Acknowledgements</h2>
+    <blockquote class="editor-note">
+      <em>Note to Editor: Please customize, expand, or reorder the entries below before finalizing the print edition.</em>
+    </blockquote>
+    <p>This two-volume edition is the fruit of generations of unbroken oral transmission (<em>avicchinna-paramparā</em>) and the generous collaboration of traditional Vedic preceptors, manuscript custodians, scholars, and technical contributors:</p>
+
+    <ul>
+      <li><strong>Preceptors &amp; Traditional Lineages (<em>Guru-Paramparā</em>):</strong>
+        <ul>
+          <li><strong>His Holiness Śrī Kāñcī Mahāperiyavā (Śrī Candraśekharendra Sarasvatī Swāmigaḷ)</strong>, whose compassionate initiative inspired the revival of the endangered Jaiminīya Śākhā.</li>
+          <li><strong>Brahmaśrī Makarabhūṣaṇam Iyengar (Guruji)</strong> and the <strong>Thogur Jaiminīya Sāmaveda Pāṭhaśālā</strong> (Tamil Nadu), whose decades of dedicated teaching preserved authentic <em>sāmagāna</em> across generations of students.</li>
+          <li><strong>Brahmaśrī Sahasranāma Iyer</strong> and the elders and chanters of <strong>Kodunthirapully Agraharam</strong> (Palakkad, Kerala), whose meticulous handwritten manuscripts and living <em>paddhati</em> anchor this work.</li>
+          <li><strong>Brahmaśrī Śaileśa Deśpāṇḍe</strong>, whose early handwritten Devanāgarī manuscripts opened the corpus to a wider circle of students.</li>
+          <li class="editable-placeholder">[Add names of additional Ācāryas, Adhyāpakas, and Vaidikas who guided recitation, svara verification, or prayoga details.]</li>
+        </ul>
+      </li>
+      <li><strong>Manuscript Custodians, Proofreaders &amp; Scholarly Reviewers:</strong>
+        <ul>
+          <li class="editable-placeholder">[Add names of individuals and institutions who provided access to palm-leaf/paper manuscripts, printed booklets, audio recordings, or Kauthuma/Jaiminīya Ārṣeyam reconciliation tables.]</li>
+          <li class="editable-placeholder">[Add names of scholars and students who proofread the Devanāgarī texts, checked svara markings, and reviewed pāṭhabheda footnotes.]</li>
+        </ul>
+      </li>
+      <li><strong>Institutional, Community &amp; Technical Support:</strong>
+        <ul>
+          <li><strong>Ārṣa Vidyā Vedapāṭhaśālā</strong>, Kodunthirapully, Palakkad, Kerala, for institutional stewardship and publication support.</li>
+          <li class="editable-placeholder">[Add names of donors, patrons, family members, and collaborators who supported typesetting, font engineering, web hosting, and print production.]</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sec-8">
+    <h2>8. Bibliography</h2>
+    <blockquote class="editor-note">
+      <em>Note to Editor: Please fill in exact book titles, script editions, editors, publication years, and any additional references before finalizing the print edition.</em>
+    </blockquote>
+
+    <h3>A. Primary Jaiminīya Treatises &amp; Editions (VRNT Gurukula Pāṭhaśālā, Thogur)</h3>
+    <ol>
+      <li><strong>Sabhāpati</strong>, <em>Śrī Sabhāpatikṛta Dhāraṇalakṣaṇam</em> (<em>Śrī Jaiminīya Lakṣaṇāni</em>, including the trilingual <em>Svara</em> Table). Published by <strong>VRNT Gurukula Pāṭhaśālā, Thogur</strong> — <span class="editable-placeholder">[Add exact edition title, editor/compiler, script, and year of publication]</span>.</li>
+      <li><strong>VRNT Gurukula Pāṭhaśālā, Thogur — <em>Jaiminīya Sāmaveda Saṃhitā</em> (Grantha / Devanāgarī Edition):</strong> <span class="editable-placeholder">[Placeholder: Fill in exact book title(s), script (Grantha / Devanāgarī), editor/compiler, and year of publication]</span>.</li>
+      <li><strong>VRNT Gurukula Pāṭhaśālā, Thogur — <em>Jaiminīya Sāmaveda Āraṇyakam</em> (Grantha / Devanāgarī Edition):</strong> <span class="editable-placeholder">[Placeholder: Fill in exact book title(s), script (Grantha / Devanāgarī), editor/compiler, and year of publication]</span>.</li>
+      <li class="editable-placeholder">[Placeholder: Add any additional VRNT Gurukula Pāṭhaśālā publications (e.g., Ārcikam, Ūhagāna, Rahasyagāna, or Prayoga manuals) as applicable.]</li>
+    </ol>
+
+    <h3>B. Manuscripts, Comparative Editions &amp; Classical Reference Works</h3>
+    <ol>
+      <li class="editable-placeholder">[Placeholder: Kodunthirapully Malayalam–Grantha manuscripts of Brahmaśrī Sahasranāma Iyer and Devanāgarī manuscripts of Brahmaśrī Śaileśa Deśpāṇḍe — add archival/collection details.]</li>
+      <li class="editable-placeholder">[Placeholder: Classical Śikṣā, Ārṣeya, and Bhāṣya reference works consulted (e.g., Nāradīya Śikṣā, Pāṇinīya Śikṣā, Jaiminīya Ārṣeya-Brāhmaṇam, Kauthuma Sāmaveda / Sāyaṇa Bhāṣya editions) — add publication details.]</li>
+    </ol>
+  </section>
+
+  <div class="colophon">
+    आर्ष विद्या वेदपाठशाला, कोडुन्तिरपुळ्ळि, पालक्काड्, केरळम् — २०२६
+  </div>
+</main>
+
+</body>
+</html>

@@ -85,7 +85,7 @@ def normalize_output_basename(name, doc_family):
     return name
 
 # --- Core Document Generators ---
-def CreatePdf(templateFileName, name, DocfamilyName, data, prayogas=None, current_os="Windows", output_mode="combined", font_family="AdishilaVedic", doc_title_sa="जैमिनीय साम संहिता", pdf_color_mode="bw", closing_mantras=None, summary_table=None, total_riks=None, total_samams=None, summary_title="संहिता सङ्ख्या", toc_level='both', has_riks=True, has_samams=True, output_dir_override=None, name_override=None, jsv_version=None, generated_at=None, kpully=False, flow_variant=False, skip_compile=False, summary_title_deva=None):
+def CreatePdf(templateFileName, name, DocfamilyName, data, prayogas=None, current_os="Windows", output_mode="combined", font_family="AdishilaVedic", doc_title_sa="जैमिनीय साम संहिता", pdf_color_mode="bw", closing_mantras=None, summary_table=None, total_riks=None, total_samams=None, summary_title="संहिता सङ्ख्या", toc_level='both', has_riks=True, has_samams=True, output_dir_override=None, name_override=None, jsv_version=None, generated_at=None, kpully=False, flow_variant=False, skip_compile=False, summary_title_deva=None, preface_tex=None, bibliography_tex=None, foreword_tex=None):
     reset_latex_doc_markers()
     set_flow_variant(flow_variant)
     data=escape_for_latex(data)
@@ -145,7 +145,10 @@ def CreatePdf(templateFileName, name, DocfamilyName, data, prayogas=None, curren
         has_samams=has_samams,
         prayogas=prayogas or [],
         kpully=kpully,
-        flow_variant=flow_variant
+        flow_variant=flow_variant,
+        preface_tex=preface_tex or "",
+        bibliography_tex=bibliography_tex or "",
+        foreword_tex=foreword_tex or ""
     )
     
     if skip_compile:
@@ -739,6 +742,10 @@ Examples:
                         help='Base output directory for generated renders (e.g. data/corpora/samhita/05_renders)')
     parser.add_argument('--jsv-version', dest='jsv_version', default=None,
                         help='Override JSV corpus edition version')
+    parser.add_argument('--include-preface', dest='include_preface', action='store_true', default=False,
+                        help='Include frontmatter Preface + Acknowledgements and backmatter Bibliography in Devanagari PDF')
+    parser.add_argument('--preface-lang', dest='preface_lang', choices=['en', 'hi'], default='en',
+                        help='Language for included Preface & Bibliography (en or hi, default: en)')
     
     args = parser.parse_args()
     mode_type = args.type
@@ -1321,6 +1328,37 @@ Examples:
     deva_text_template_file = latex_jinja_env.get_template(text_templateFile_Devanagari) if script == 'malayalam' else None
     from malayalam.ml_transliterate import convert_malayalam_data_to_devanagari
 
+    # Optional frontmatter Foreword + Preface + backmatter Bibliography for Devanagari PDFs
+    preface_tex_str = ""
+    bibliography_tex_str = ""
+    foreword_tex_str = ""
+    if getattr(args, 'include_preface', False) and script == 'devanagari' and gen_pdf:
+        try:
+            scripts_dir = Path(__file__).resolve().parent.parent / "scripts"
+            if str(scripts_dir) not in sys.path:
+                sys.path.insert(0, str(scripts_dir))
+            from build_preface_pdfs import parse_markdown_to_latex, parse_foreword_to_latex
+            pref_lang = getattr(args, 'preface_lang', 'en')
+            pref_md_name = "PREFACE_DRAFT_HI.md" if pref_lang == "hi" else "PREFACE_DRAFT_.md"
+            docs_dir = Path(__file__).resolve().parent.parent / "docs"
+            pref_md_path = docs_dir / pref_md_name
+            fwd_md_path = docs_dir / "FOREWORD.md"
+            if fwd_md_path.exists():
+                foreword_tex_str = parse_foreword_to_latex(fwd_md_path.read_text(encoding="utf-8"), lang="en")
+                print(f"[INFO] Loaded Foreword from {fwd_md_path.name}")
+            if pref_md_path.exists():
+                preface_tex_str, bibliography_tex_str = parse_markdown_to_latex(
+                    pref_md_path.read_text(encoding="utf-8"),
+                    lang=pref_lang,
+                    is_book=getattr(args, 'book_print', False),
+                    add_toc=False,
+                )
+                print(f"[INFO] Loaded Preface & Bibliography ({pref_lang}) from {pref_md_path.name}")
+            else:
+                print(f"[WARNING] Preface markdown not found: {pref_md_path}")
+        except Exception as pe:
+            print(f"[WARNING] Failed to load Preface/Foreword/Bibliography: {pe}")
+
     if output_mode == 'combined':
         # Default: Combined output (Rik + Samam together)
         template_file = latex_jinja_env.get_template(template_file_src)
@@ -1328,7 +1366,7 @@ Examples:
         html_template_file = html_jinja_env.get_template(html_template_file_src) if html_template_file_src else None
         
         if gen_pdf:
-            CreatePdf(template_file, f"{file_prefix}", doc_family, supersections, prayogas=prayogas_list, current_os=current_os, output_mode='combined', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa)
+            CreatePdf(template_file, f"{file_prefix}", doc_family, supersections, prayogas=prayogas_list, current_os=current_os, output_mode='combined', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa, preface_tex=preface_tex_str, bibliography_tex=bibliography_tex_str, foreword_tex=foreword_tex_str)
         if gen_txt:
             CreateTextFile(text_template_file, f"{file_prefix}", doc_family, supersections, output_mode='combined', doc_title_sa=doc_title_sa, closing_mantras=closing_mantras, toc_level=toc_level, output_dir_override=out_dir, name_override=out_name, jsv_version=jsv_version, generated_at=generated_at)
             if script == 'malayalam':
@@ -1350,7 +1388,7 @@ Examples:
             base_pfx = out_name if out_name else file_prefix
             final_out_name = f"{base_pfx}_Rik" if not base_pfx.endswith("_Rik") else base_pfx
             if gen_pdf:
-                CreatePdf(template_file, final_out_name, doc_family, supersections, prayogas=prayogas_list, current_os=current_os, output_mode='rik', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa)
+                CreatePdf(template_file, final_out_name, doc_family, supersections, prayogas=prayogas_list, current_os=current_os, output_mode='rik', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa, preface_tex=preface_tex_str, bibliography_tex=bibliography_tex_str, foreword_tex=foreword_tex_str)
             if gen_txt:
                 CreateTextFile(text_template_file, final_out_name, doc_family, supersections, output_mode='rik', doc_title_sa=doc_title_sa, closing_mantras=closing_mantras, toc_level=toc_level, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at)
                 if script == 'malayalam':
@@ -1365,7 +1403,7 @@ Examples:
             base_pfx = out_name if out_name else file_prefix
             final_out_name = f"{base_pfx}_Samam" if not base_pfx.endswith("_Samam") else base_pfx
             if gen_pdf:
-                CreatePdf(template_file, final_out_name, doc_family, supersections, prayogas=prayogas_list, current_os=current_os, output_mode='samam', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa)
+                CreatePdf(template_file, final_out_name, doc_family, supersections, prayogas=prayogas_list, current_os=current_os, output_mode='samam', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa, preface_tex=preface_tex_str, bibliography_tex=bibliography_tex_str, foreword_tex=foreword_tex_str)
             if gen_txt:
                 CreateTextFile(text_template_file, final_out_name, doc_family, supersections, output_mode='samam', doc_title_sa=doc_title_sa, closing_mantras=closing_mantras, toc_level=toc_level, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at)
                 if script == 'malayalam':
@@ -1388,7 +1426,7 @@ Examples:
             base_pfx = out_name if out_name else file_prefix
             final_out_name = f"{base_pfx}_Rik_NoMeta" if not base_pfx.endswith("_Rik_NoMeta") else base_pfx
             if gen_pdf:
-                CreatePdf(template_file, final_out_name, doc_family, supersections, current_os=current_os, output_mode='rik_nometa', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa)
+                CreatePdf(template_file, final_out_name, doc_family, supersections, current_os=current_os, output_mode='rik_nometa', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa, preface_tex=preface_tex_str, bibliography_tex=bibliography_tex_str, foreword_tex=foreword_tex_str)
             if gen_txt:
                 CreateTextFile(text_template_file, final_out_name, doc_family, supersections, output_mode='rik_nometa', doc_title_sa=doc_title_sa, closing_mantras=closing_mantras, toc_level=toc_level, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at)
                 if script == 'malayalam':
@@ -1403,7 +1441,7 @@ Examples:
             base_pfx = out_name if out_name else file_prefix
             final_out_name = f"{base_pfx}_Samam_NoMeta" if not base_pfx.endswith("_Samam_NoMeta") else base_pfx
             if gen_pdf:
-                CreatePdf(template_file, final_out_name, doc_family, supersections, current_os=current_os, output_mode='samam_nometa', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa)
+                CreatePdf(template_file, final_out_name, doc_family, supersections, current_os=current_os, output_mode='samam_nometa', font_family=pdf_font, doc_title_sa=doc_title_sa, pdf_color_mode=pdf_color_mode, closing_mantras=closing_mantras, summary_table=summary_table, total_riks=total_riks_dev, total_samams=total_samams_dev, summary_title=summary_title_sa, toc_level=toc_level, has_riks=total_riks > 0, has_samams=total_samams > 0, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at, kpully=kpully_mode, flow_variant=getattr(args, 'flow_variant', False), skip_compile=skip_pdf_compile, summary_title_deva=deva_summary_title_sa, preface_tex=preface_tex_str, bibliography_tex=bibliography_tex_str, foreword_tex=foreword_tex_str)
             if gen_txt:
                 CreateTextFile(text_template_file, final_out_name, doc_family, supersections, output_mode='samam_nometa', doc_title_sa=doc_title_sa, closing_mantras=closing_mantras, toc_level=toc_level, output_dir_override=out_dir, name_override=final_out_name, jsv_version=jsv_version, generated_at=generated_at)
                 if script == 'malayalam':

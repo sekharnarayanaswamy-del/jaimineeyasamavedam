@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaimineeya Samavedam — Volunteer Manuscriptology Briefing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Grantha&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #fdfaf3;
+      --ivory-warm: #f7f1e3;
+      --card: #ffffff;
+      --maroon: #7d2020;
+      --maroon-deep: #591414;
+      --saffron: #e65c24;
+      --saffron-soft: #fff3ec;
+      --indigo: #3730a3;
+      --indigo-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --ink: #1e293b;
+      --muted: #526071;
+      --border: #e6dfd0;
+      --shadow: 0 12px 32px rgba(89, 20, 20, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #1c1917;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deva {
+      font-family: 'Noto Serif Devanagari', serif;
+    }
+
+    .grantha {
+      font-family: 'Noto Serif Grantha', serif;
+      line-height: 1.75;
+    }
+
+    .mal {
+      font-family: 'Noto Serif Malayalam', serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    a.ext-link {
+      color: var(--maroon);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a.ext-link:hover {
+      color: var(--saffron);
+    }
+
+    /* Stage & Slide Scaling */
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 64px;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      background: var(--ivory);
+      padding: 44px 56px 52px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0.4;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Decorative Top Accent Bar */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--maroon), var(--saffron), #d97706);
+    }
+
+    /* Title Slide */
+    .slide-title {
+      background: radial-gradient(circle at 85% 20%, #fff6ec 0%, var(--ivory) 55%, #f4ebd8 100%);
+      justify-content: space-between;
+      padding: 46px 60px 44px;
+    }
+
+    .title-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 32px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .cover-art-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .cover-art {
+      width: 100%;
+      max-width: 390px;
+      max-height: 515px;
+      object-fit: contain;
+      border-radius: 16px;
+      mix-blend-mode: multiply;
+    }
+
+    .spot-art-card {
+      background: #fdfaf3;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .spot-art {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .spot-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--saffron-soft);
+      border: 1px solid #f7c7af;
+      color: var(--maroon);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+
+    .title-sa {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .title-main {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      max-width: 740px;
+    }
+
+    .title-sub {
+      font-size: 17.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+
+    .title-meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .title-meta-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--saffron);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .title-meta-card .k {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .title-meta-card .v {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--maroon-deep);
+    }
+
+    /* Slide Header & Footer */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--saffron);
+      margin-bottom: 4px;
+    }
+
+    .slide-h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .header-badge {
+      flex-shrink: 0;
+      background: var(--ivory-warm);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-top: 4px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    /* Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-2-wide-left {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-compact {
+      padding: 14px 16px;
+      gap: 6px;
+    }
+
+    .card-accent-maroon {
+      border-top: 4px solid var(--maroon);
+    }
+
+    .card-accent-saffron {
+      border-top: 4px solid var(--saffron);
+    }
+
+    .card-accent-indigo {
+      border-top: 4px solid var(--indigo);
+    }
+
+    .card-accent-teal {
+      border-top: 4px solid var(--teal);
+    }
+
+    .card-accent-amber {
+      border-top: 4px solid var(--amber);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-compact h3 {
+      font-size: 14.5px;
+    }
+
+    .card p,
+    .card li {
+      font-size: 13.8px;
+      line-height: 1.46;
+      color: #334155;
+    }
+
+    .card-compact p {
+      font-size: 12.8px;
+      line-height: 1.42;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    ul.clean li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--saffron);
+      font-weight: 700;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 13.8px;
+      line-height: 1.46;
+      border: 1px solid;
+    }
+
+    .callout-saffron {
+      background: var(--saffron-soft);
+      border-color: #fed7aa;
+      color: #7c2d12;
+    }
+
+    .callout-urgent {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-left: 5px solid #dc2626;
+      color: #7f1d1d;
+    }
+
+    .callout-indigo {
+      background: var(--indigo-soft);
+      border-color: #c7d2fe;
+      color: #1e1b4b;
+    }
+
+    .callout-teal {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: #134e4a;
+    }
+
+    .callout-amber {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+
+    /* Stat Boxes */
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--maroon);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Pipeline Flow */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 11px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .flow-step .num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: white;
+      background: var(--maroon);
+      border-radius: 6px;
+      padding: 2px 7px;
+      width: fit-content;
+    }
+
+    .flow-step .fname {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .flow-step .fdesc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .flow-step.highlight {
+      border: 2px solid var(--saffron);
+      background: #fffaf5;
+    }
+
+    .flow-step.highlight .num {
+      background: var(--saffron);
+    }
+
+    /* Tables */
+    table.compact {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+
+    table.compact th {
+      background: var(--maroon);
+      color: #fff;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    table.compact td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #efe9dc;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    table.compact tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.compact tr:nth-child(even) td {
+      background: #fcfaf5;
+    }
+
+    /* Script Showcase */
+    .script-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .script-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .tag-deva {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .tag-grantha {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .tag-mal {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .mantra-sample {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: #0f172a;
+      background: #fdfbf7;
+      border: 1px dashed #d6cfc0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .swara-red {
+      color: #c62828;
+      font-weight: 600;
+    }
+
+    .mod-blue {
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--ivory-warm);
+      color: var(--maroon);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .priority-high {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .priority-mal {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    /* Sticky Post-It Note */
+    .postit-note {
+      position: relative;
+      background: linear-gradient(155deg, #fef9c3 0%, #fef08a 68%, #fde047 100%);
+      border: 1px solid #eab308;
+      border-top: 10px solid rgba(202, 138, 4, 0.28);
+      border-radius: 3px 3px 14px 3px;
+      padding: 8px 14px 10px;
+      width: 196px;
+      box-shadow: 0 8px 18px rgba(120, 53, 15, 0.16), 0 2px 5px rgba(0, 0, 0, 0.08);
+      transform: rotate(-2.4deg);
+      flex-shrink: 0;
+      z-index: 4;
+    }
+
+    .postit-note::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f87171, #b91c1c);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .postit-note::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(135deg, #facc15 48%, rgba(255, 255, 255, 0.55) 52%);
+      border-top-left-radius: 3px;
+    }
+
+    .postit-note .pn-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #854d0e;
+      margin-bottom: 2px;
+    }
+
+    .postit-note .pn-main {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #991b1b;
+      line-height: 1.2;
+    }
+
+    .postit-note .pn-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #713f12;
+      margin-top: 2px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(28, 25, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #f5f5f4;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      font-size: 13px;
+    }
+
+    .controls button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .controls button:hover {
+      background: var(--saffron);
+    }
+
+    .controls .counter {
+      font-variant-numeric: tabular-nums;
+      min-width: 56px;
+      text-align: center;
+      font-weight: 600;
+      color: #e7e5e4;
+    }
+
+    /* Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 64px;
+      width: 420px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: rgba(28, 25, 23, 0.96);
+      color: #f5f5f4;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 16px;
+      z-index: 99;
+      display: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-drawer h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #fb923c;
+      margin-bottom: 6px;
+    }
+
+    .notes-drawer p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e7e5e4;
+    }
+
+    /* Overview Grid Overlay */
+    .overview-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.94);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      padding: 28px 36px;
+      overflow-y: auto;
+    }
+
+    .overview-overlay.open {
+      display: flex;
+    }
+
+    .overview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .overview-item {
+      background: var(--ivory);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .overview-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--saffron);
+    }
+
+    .overview-item.current {
+      border-color: var(--saffron);
+      background: #fff8f1;
+    }
+
+    .overview-item .ov-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--saffron);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .overview-item .ov-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      line-height: 1.35;
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      html,
+      body {
+        background: var(--ivory);
+        overflow: visible;
+        height: auto;
+      }
+
+      .stage {
+        display: block;
+        padding: 0;
+        height: auto;
+        width: auto;
+      }
+
+      .deck-viewport {
+        width: auto;
+        height: auto;
+        transform: none !important;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .controls,
+      .notes-drawer,
+      .overview-overlay {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stage">
+    <div class="deck-viewport" id="deck">
+
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide slide-title active"
+        data-notes="Welcome our manuscriptology volunteers. Emphasize that this briefing covers two things: (1) what the JSV Digital Repository has built so far, and (2) the exact manuscript and textual gaps where Grantha and Devanagari specialists are indispensable—starting with the urgent Aranyakam Grantha validation by Dec 27, 2026.">
+        <div class="title-layout">
+          <div>
+            <div class="title-pill">Volunteer Onboarding &amp; Manuscriptology Briefing</div>
+            <div class="title-sa">जैमिनीय सामवेदः · Digital Repository</div>
+            <h1 class="title-main">Preserving the Jaiminīya Sāmavedam:<br />Where Grantha &amp; Devanagari
+              Manuscriptologists Can Help</h1>
+            <p class="title-sub">
+              An open-source computational &amp; scholarly initiative unifying Vedic texts, <em>Ārṣeya</em> metadata,
+              and multi-script rendering across Devanagari, Grantha, and Malayalam (<span
+                class="mono">jaimineeyasamavedam.org</span>).
+            </p>
+
+            <div class="title-meta-row">
+              <div class="title-meta-card">
+                <div class="k">Target Tradition</div>
+                <div class="v">Jaiminīya (Talavakāra) Śākhā</div>
+              </div>
+              <div class="title-meta-card">
+                <div class="k">Volunteer Focus</div>
+                <div class="v">Grantha &amp; Devanagari Source Inspection</div>
+              </div>
+              <div class="title-meta-card">
+                <div class="k">Contribution Mode</div>
+                <div class="v">Textual &amp; Manuscript Collation · No Coding</div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-art-wrap">
+            <img class="cover-art" src="assets/cover_manuscript.jpg"
+              alt="Palm-leaf manuscript and illuminated folio flowing into digital swara waves" />
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Jaimineeya Samaveda Digitization Project</span>
+          <span>Slide 1 / 12 · Use ← / → or Space to navigate · Press Print PDF for 16:9 export</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WHY JAIMINEEYA & LIVING HERITAGE -->
+      <section class="slide"
+        data-notes="Explain why Jaimineeya Samavedam needs urgent manuscriptological care: it is rarer than Kauthuma/Ranayaniya, relies on yugma/ayugma swaras written below the mantrakshara (Dharanalakshana), plus Brahmasri Sahasranama Iyer's swara modifiers in Kodunthirapully, and Brahmasri Shailesh Deshpande's handwritten Devanagari manuscripts used by new-generation students from North India.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">01 · Sacred Heritage &amp; Context</div>
+            <h2 class="slide-h2">Why Jaiminīya Sāmavedam Needs Urgent Preservation</h2>
+          </div>
+          <div class="header-badge">Endangered Oral &amp; Script Lineage</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card card-accent-maroon">
+              <h3>1. Rarest Sāmaveda Śākhā</h3>
+              <ul class="clean">
+                <li>Far smaller practitioner base than the Kauthuma and Rāṇāyanīya branches.</li>
+                <li>Historically transmitted orally and in <strong>Grantha palm-leaf manuscripts</strong> across Tamil
+                  Nadu and Kerala.</li>
+                <li>Revived in Tamil Nadu ~50 years ago at the <strong>Thogur Jaiminīya Sāmaveda Pāṭhaśālā</strong> by
+                  <strong>Brahmasri Makarabhushanam Iyengar (Guruji)</strong>, who published Grantha &amp; Devanagari
+                  works from Grantha
+                  MSS.
+                </li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-saffron">
+              <h3>2. Kodunthirapully Tradition</h3>
+              <ul class="clean">
+                <li>Preserved by Kaveri-delta migrant communities in <strong>Kodunthirapully Agraharam
+                    (Palakkad)</strong>.</li>
+                <li>Brahmasri Sahasranama Iyer hand-wrote the Saṃhitā &amp; Āraṇyakam using <strong>Malayalam
+                    <em>mantrākṣara</em> with Grantha <em>swara</em> markers</strong>, still chanted today.</li>
+                <li>Requires meticulous cross-reading across Devanagari, Grantha, and Malayalam witnesses.</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-indigo">
+              <h3>3. Three Structural Hurdles</h3>
+              <ul class="clean">
+                <li><strong>Typographical Crisis:</strong> Standard Unicode fonts break on <em>Yugma/Ayugma</em> swaras
+                  written <strong>below</strong> the <em>mantrākṣara</em> (<em>Dhāraṇalakṣaṇa</em> of Sabhāpati) and
+                  swara modifiers (dot, dash, arcs…) introduced by Brahmasri Sahasranama Iyer.</li>
+                <li><strong>Metadata Fragmentation:</strong> <em>Ṛṣi–Devatā–Chandas</em> lived in separate
+                  <em>Anukramaṇī</em> indices and were never systematically integrated into the main text, unlike
+                  Kauthuma.
+                </li>
+                <li><strong>Script Silos:</strong> Tamil Nadu uses Grantha (published by Guruji), Kerala uses Malayalam,
+                  and North Indian
+                  students use handwritten Devanagari MSS with no synchronized single source of truth.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout callout-saffron">
+            <strong>Key Insight:</strong> Past scholarship (Thogur Patḥaśāla publications in Grantha and Devanagari
+            scripts, W. Caland, Asko Parpola) laid vital foundations, yet no unified, machine-readable, multi-script
+            critical edition existed—until now.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Jaimineeya Samavedam · Heritage &amp; Motivation</span>
+          <span>Slide 2 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PROJECT ARCHITECTURE -->
+      <section class="slide"
+        data-notes="Walk through the 'JSV Digital Repository' Single Source of Truth pipeline. Emphasize that volunteers never edit HTML or LaTeX: corrections enter master Unicode text or reconciliation spreadsheets and flow automatically to all outputs.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">02 · Methodology: "JSV Digital Repository"</div>
+            <h2 class="slide-h2">Single Source of Truth: Edit Once, Render Everywhere</h2>
+          </div>
+          <div class="header-badge">6-Stage Staged Pipeline</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="flow-row">
+            <div class="flow-step highlight">
+              <span class="num">01 · INPUT</span>
+              <div class="fname">Canonical Unicode</div>
+              <div class="fdesc">Structured master <span class="mono">.txt</span> files with tags, swaras &amp;
+                footnotes (<span class="mono">s1, s2…</span>).</div>
+            </div>
+            <div class="flow-step">
+              <span class="num">02 · AST</span>
+              <div class="fname">JSON Tree</div>
+              <div class="fdesc">Hierarchical SuperSection → Section → SubSection → Ṛk / Sāmam schema.</div>
+            </div>
+            <div class="flow-step highlight">
+              <span class="num">03 · RECON</span>
+              <div class="fname">RDC &amp; KSV Tables</div>
+              <div class="fdesc">Excel/CSV concordance linking Ṛṣi, Devatā, Chandas &amp; Kauthuma parallels.</div>
+            </div>
+            <div class="flow-step">
+              <span class="num">04 · CANON</span>
+              <div class="fname">Enriched AST</div>
+              <div class="fdesc">Validated canonical JSON merging text, RDC, footnotes &amp; Sāyaṇa Bhāṣyam.</div>
+            </div>
+            <div class="flow-step">
+              <span class="num">05 · RENDER</span>
+              <div class="fname">Multi-Script Output</div>
+              <div class="fdesc">LuaLaTeX <strong>PDFs</strong> (A4 &amp; Book), Interactive <strong>Web/HTML</strong>,
+                &amp; Unicode <strong>TXT</strong> in 3 scripts.</div>
+            </div>
+            <div class="flow-step highlight">
+              <span class="num">06 · AUDIT</span>
+              <div class="fname">Automated QA</div>
+              <div class="fdesc">Continuity checks, Sandhi diagnostics, RDC mismatch &amp; Bhāṣya coverage reports.
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card-accent-maroon">
+              <h3>What This Architecture Guarantees</h3>
+              <ul class="clean">
+                <li><strong>Zero Drift Across Formats:</strong> Fixing one akṣara or variant note in <span
+                    class="mono">01_input/</span> updates Web, A4 PDF, Crown Quarto Book PDF, and Plaintext
+                  simultaneously.</li>
+                <li><strong>Script-Agnostic Data:</strong> Devanagari, Grantha (<span
+                    class="mono">U+11300–U+1137F</span>), and Malayalam Kodunthirapully outputs derive from the same
+                  structured model.</li>
+                <li><strong>Liturgical Invariant Checks:</strong> Every build enforces exact Pāṭha, Khaṇḍa, and Sāmam
+                  counts so no verse is ever silently dropped.</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-teal">
+              <h3>Where Manuscriptologists Plug In</h3>
+              <ul class="clean">
+                <li><strong>Stage 01 (Source Texts):</strong> Inspecting &amp; correcting Devanagari/Grantha chant texts
+                  and supplying missing Ṛks or footnote apparatus.</li>
+                <li><strong>Stage 03 (Reconciliation):</strong> Auditing Excel/CSV tables for Ṛṣi–Devatā–Chandas
+                  mismatches and KSV/RV concordances.</li>
+                <li><strong>Stage 06 (Audit Review):</strong> Adjudicating automated Sandhi &amp; RDC mismatch reports
+                  against physical/scanned witnesses.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>JSV Digital Repository · Highlighted stages mark direct volunteer touchpoints</span>
+          <span>Slide 3 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: CURRENT CORPUS INVENTORY -->
+      <section class="slide"
+        data-notes="Share verified current coverage numbers, and highlight the honest editorial status of Kodunthirapully Padḥati: published in Devanagari and Malayalam with JaimineeyaSwara.ttf, with only 3 Khandas verified against the Malayalam manuscript so far.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">03 · Current Project Status</div>
+            <h2 class="slide-h2">What Is Digitized &amp; Published Today</h2>
+          </div>
+          <div class="header-badge">Live at jaimineeyasamavedam.org</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="stat-card">
+              <div>
+                <div class="stat-num">1,226</div>
+                <div class="stat-label">Saṃhitā Sāmans</div>
+              </div>
+              <div class="stat-sub">6 Pāṭhas · 59 Khaṇḍas · 722 Ārṣeyam subsections (Prakṛti Gāna, ed. 3.40)</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-num">295</div>
+                <div class="stat-label">Āraṇyakam Sāmans</div>
+              </div>
+              <div class="stat-sub">6 Parvas (Vrata to Aupaniṣada) · 25 Khaṇḍas · 154 subsections (1,521 unified)</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-num">1,667</div>
+                <div class="stat-label">Ārcikam Ṛk Verses</div>
+              </div>
+              <div class="stat-sub">644 Pūrvārcikam + 1,023 Uttarārcikam Ṛks compiled into print/flow books</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-num">948 / 954</div>
+                <div class="stat-label">Sāyaṇa Bhāṣyam Links</div>
+              </div>
+              <div class="stat-sub">Cross-referenced from Ṛgveda, B.R. Sharma HOS Vol. 57, &amp; Wikisource (+ EN/HI
+                glosses)</div>
+            </div>
+          </div>
+
+          <table class="compact">
+            <thead>
+              <tr>
+                <th>Published Corpus / Edition</th>
+                <th>Scripts Currently Supported</th>
+                <th>Formats Generated</th>
+                <th>Editorial &amp; Validation Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Jaiminīya Saṃhitā &amp; Āraṇyakam</strong></td>
+                <td>Devanagari · Grantha · Malayalam (Saṃhitā)</td>
+                <td>Web Portal, Standalone HTML, A4 &amp; Book PDF, TXT</td>
+                <td>Master Devanagari baseline; Grantha auto-transliterated (needs MS check)</td>
+              </tr>
+              <tr>
+                <td><strong>Pūrvārcikam &amp; Uttarārcikam (Ṛk)</strong></td>
+                <td>Devanagari</td>
+                <td>Print Book &amp; A4 Flow PDFs, HTML Readers</td>
+                <td>JSV Ṛk text + KSV Ārcikam reconciliation tables</td>
+              </tr>
+              <tr>
+                <td><strong>Kodunthirapully Padḥati (Malayalam)</strong></td>
+                <td>Malayalam + Grantha Swaras · Devanagari KPully</td>
+                <td>Web Edition, Standalone HTML, Print PDF (<span class="mono">JaimineeyaSwara.ttf</span>)</td>
+                <td>Saṃhitā published; <strong>only 3 Khaṇḍas checked</strong> against Malayalam MS so far</td>
+              </tr>
+              <tr>
+                <td><strong>Sāma Saṅgrahaḥ (Collections)</strong></td>
+                <td>Devanagari</td>
+                <td>Web &amp; Single-File HTML + Prayoga Guides</td>
+                <td>Sūktamālā, Prayogamālā (Pūrva &amp; Uttara): <em>Aupāsanam, Ātmāropaṇam, Udakaśānti</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>Corpus Inventory · All counts verified from canonical JSON ASTs &amp; reports</span>
+          <span>Slide 4 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: MULTI-SCRIPT & SWARA REPRESENTATION -->
+      <section class="slide"
+        data-notes="Show manuscriptologists how texts and swaras are represented across Devanagari, Grantha, and Malayalam-Grantha (Kodunthirapully Padḥati) using SubSection 1 (Gautamasya Parkah).">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">04 · Multi-Script &amp; Swara Encoding</div>
+            <h2 class="slide-h2">How Mantras &amp; Jaiminīya Swaras Are Represented</h2>
+          </div>
+          <div class="header-badge">Example: Āgneya Pāṭha 1.1 · Gautamasya Parkaḥ</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="script-box">
+              <span class="script-tag tag-deva">Devanagari (Master Input)</span>
+              <div class="mantra-sample deva">
+                ओ<span class="swara-red">(त)</span> ग्ना<span class="swara-red">(त)</span> इ<span
+                  class="swara-red">(श)</span> । आ या<span class="swara-red">(थाच्)</span> ही<span
+                  class="mod-blue">(s1)</span> वा<span class="swara-red">(चा)</span> इ<span class="swara-red">(श)</span>
+                । ता या<span class="swara-red">(टा)</span> इ<span class="swara-red">(श)</span><span
+                  class="mod-blue">(s2)</span> ता या<span class="swara-red">(टि)</span> इ<span
+                  class="swara-red">(श)</span> ॥ १ ॥
+              </div>
+              <p style="font-size:12.5px; color:var(--muted);">
+                Parenthesized syllables encode pitch/chant markers; <span class="mono">(s1), (s2)</span> bind directly
+                to critical footnotes (<span class="deva">s1 - हि</span>).
+              </p>
+            </div>
+
+            <div class="script-box">
+              <span class="script-tag tag-grantha">Grantha (Auto-Transliterated)</span>
+              <div class="mantra-sample grantha">
+                𑌓<span class="swara-red">(𑌤)</span> 𑌗𑍍𑌨𑌾<span class="swara-red">(𑌤)</span> 𑌇<span
+                  class="swara-red">(𑌶)</span> । 𑌆 𑌯𑌾<span class="swara-red">(𑌥𑌾𑌚𑍍)</span> 𑌹𑍀 𑌵𑌾<span
+                  class="swara-red">(𑌚𑌾)</span> 𑌇<span class="swara-red">(𑌶)</span> । 𑌤𑌾 𑌯𑌾<span
+                  class="swara-red">(𑌟𑌾)</span> 𑌇<span class="swara-red">(𑌶)</span> 𑌤𑌾 𑌯𑌾<span
+                  class="swara-red">(𑌟𑌿)</span> 𑌇<span class="swara-red">(𑌶)</span> ॥ ௧ ॥
+              </div>
+              <p style="font-size:12.5px; color:var(--muted);">
+                Rendered via <span class="mono">NotoSerifGrantha</span>. Needs direct MS collation!
+              </p>
+            </div>
+
+            <div class="script-box">
+              <span class="script-tag tag-mal">Malayalam + Grantha (Kodunthirapully)</span>
+              <div class="mantra-sample mal">
+                ഓ<span class="swara-red">(𑌤)</span><span class="mod-blue">(·)</span> ഗ്നാ<span
+                  class="swara-red">(𑌤)</span> ഇ<span class="swara-red">(𑌶)</span> । ആയാ<span
+                  class="swara-red">(𑌥𑌾𑌚𑍍)</span> ഹിവാ<span class="swara-red">(𑌚𑌾)</span> ഇ<span
+                  class="swara-red">(𑌶)</span> । താ<span class="mod-blue">(·)</span>യാ<span
+                  class="mod-blue">_</span><span class="swara-red">(𑌟𑌾)</span>ഇ<span class="swara-red">(𑌶)</span> ॥ 1
+                ॥
+              </div>
+              <p style="font-size:12.5px; color:var(--muted);">
+                Malayalam base text with Grantha <em>Ayugma</em> swaras &amp; sky-blue phrasing modifiers (<span
+                  class="mono">⁀, ∧, ·, \, ┃</span>).
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card-accent-saffron">
+              <h3>Visual Hierarchy Rendered in PDF &amp; HTML</h3>
+              <ul class="clean">
+                <li><strong style="color:#0f172a;">Mantrākṣara (Black):</strong> Base syllabic text rendered cleanly at
+                  16–20 pt for chanting legibility.</li>
+                <li><strong style="color:#c62828;">Swara Markers (Sacred Red):</strong> Positioned strictly above
+                  (Kodunthirapully mode) or below (Standard mode) the akṣara without horizontal distortion.</li>
+                <li><strong style="color:#0284c7;">Modifiers (Sky Blue):</strong> Phrasing and melodic modifiers for
+                  <strong>Kodunthirapully Padḥati</strong>—ties (<span class="mono">⁀</span>), peaks (<span
+                    class="mono">∧</span>), and pauses (<span class="mono">·, ┃, \</span>).
+                </li>
+              </ul>
+            </div>
+            <div class="card card-accent-indigo">
+              <h3>Why Human Manuscript Eyes Are Essential Here</h3>
+              <p>
+                Computers can align and typeset glyphs at sub-point precision—however it is difficult to do OCR on
+                handwritten MSS in Grantha and achieve a high level of accuracy. The presence of swara markings below
+                the mantrākṣara adds another layer of complexity for OCR systems.
+
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Script &amp; Swara Architecture · Data from Samhita_Devanagari_Unicode.txt, Samhita_Grantha_Unicode.txt
+            &amp; Samam_Malayalam_Unicode.txt</span>
+          <span>Slide 5 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: SEVEN HIGH-IMPACT AREAS WHERE VOLUNTEERS HELP -->
+      <section class="slide"
+        data-notes="Present the 7 concrete volunteer areas. Emphasize the top 3 immediate priorities on the top row: (1) Grantha Source Collation—most urgently Aranyakam within the next 2 weeks, (2) Critical Apparatus Pathabheda footnotes, and (3) Kodunthirapully Padḥati Validation (where Malayalam familiarity helps). Then cover areas 4–7 on the bottom row.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">05 · Volunteer Impact Areas</div>
+            <h2 class="slide-h2">Seven High-Impact Areas Where Your Expertise Helps</h2>
+          </div>
+          <div class="header-badge">Grantha, Devanagari &amp; Malayalam MSS</div>
+        </div>
+
+        <div class="slide-body" style="gap:14px;">
+          <!-- Top Row: 3 Urgent / Primary Tracks -->
+          <div class="grid-3">
+            <div class="card card-accent-indigo" style="padding:15px 17px; background:#f8f9ff;">
+              <h3>1. Grantha Source Collation <span class="tag-pill priority-high">Urgent · 2 Wks</span></h3>
+              <p>Inspect auto-transliterated <strong>Grantha Saṃhitā &amp; Āraṇyakam</strong> against Grantha palm-leaf
+                MSS (Thogur-1/Thogur-2) and Thogur/Guruji prints. <strong>Most urgent: Āraṇyakam within the next 2
+                  weeks.</strong></p>
+            </div>
+
+            <div class="card card-accent-maroon" style="padding:15px 17px;">
+              <h3>2. Critical Apparatus <span class="tag-pill priority-high">Top Priority</span></h3>
+              <p>Populate lineage footnotes (<em>Pāṭhabheda</em>)—especially <strong>को.प</strong> (Kodunthirapully) vs.
+                <strong>तो.प</strong> (Togur). Currently only <strong>3 / 722</strong> Saṃhitā and <strong>0 /
+                  154</strong> Āraṇyakam subsections have footnotes.
+              </p>
+            </div>
+
+            <div class="card card-accent-teal" style="padding:15px 17px;">
+              <h3>3. Kodunthirapully Validation <span class="tag-pill priority-mal">Malayalam</span></h3>
+              <p>Saṃhitā is published in Devanagari &amp; Malayalam (<span class="mono">JaimineeyaSwara.ttf</span>), but
+                <strong>only 3 Khaṇḍas</strong> are verified against the Malayalam MS; remaining sections need thorough
+                validation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Row: 4 Focused Scholarly Tracks -->
+          <div class="grid-4">
+            <div class="card card-compact card-accent-saffron">
+              <h3>4. Text &amp; Ṛk Gaps</h3>
+              <p>Supply missing Ṛks &amp; metadata in <strong>Āraṇyakam</strong> (8 empty <em>rik_text</em>, 23 empty
+                <em>rik_metadata</em>) and <strong>Saṃhitā</strong> (10 empty <em>rik_metadata</em>), plus source new
+                texts.
+              </p>
+            </div>
+
+            <div class="card card-compact card-accent-amber">
+              <h3>5. Sandhi &amp; Scribal Audit</h3>
+              <p>Adjudicate <strong>249 automated Sandhi flags</strong> (130 High, 119 Medium) in Saṃhitā to separate
+                genuine musical <em>vikāra</em> from OCR/copyist errors.</p>
+            </div>
+
+            <div class="card card-compact card-accent-teal">
+              <h3>6. RDC Reconciliation</h3>
+              <p>Verify <strong>156 missing</strong> and <strong>164 mismatched</strong> <em>Ṛṣi–Devatā–Chandas</em>
+                attributions across 1,667 Ārcikam Ṛks against <em>Ārṣānukramaṇī</em> MSS.</p>
+            </div>
+
+            <div class="card card-compact card-accent-maroon">
+              <h3>7. Rare Texts &amp; Glosses</h3>
+              <p>Locate witnesses for the <strong>6 JSV-only Ṛks</strong> lacking Sāyaṇa Bhāṣyam and prepare future
+                corpora (<em>Ūhagāna</em>, <em>Ūhyagāna</em>, Malayalam Āraṇyakam).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Volunteer Scope · Deep dives on Grantha, Apparatus, Gaps, Sandhi &amp; RDC follow in Slides 7–11</span>
+          <span>Slide 6 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: DEEP DIVE 1 - GRANTHA SOURCES -->
+      <section class="slide"
+        data-notes="Reconciled directly to the user's tightened Slide 7: explain how Grantha outputs are auto-transliterated right now, highlight the urgent need to compare published Aranyakam PDFs against scanned Grantha MSS (Thogur-1/Thogur-2) and printed Grantha editions, and ask volunteers to supply scans or transcriptions of additional Grantha MSS.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">06 · Deep Dive 1 · Grantha Script &amp; Sources</div>
+            <h2 class="slide-h2">Moving Grantha From Auto-Transliteration to MS Truth</h2>
+          </div>
+          <div class="header-badge">Samhita_Grantha &amp; Aaranam_Grantha</div>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:grid; grid-template-columns: 1fr 1fr 0.68fr; gap:18px; align-items:stretch;">
+            <div class="card card-accent-indigo">
+              <h3>Current Technical State</h3>
+              <ul class="clean">
+                <li>The pipeline (<span class="mono">src/run_grantha_pipeline.py</span>) produces Color &amp; B&amp;W
+                  Flow PDFs, standalone HTML readers, and Unicode TXT for both <strong>Saṃhitā</strong> and
+                  <strong>Āraṇyakam</strong>.
+                </li>
+                <li><strong>Limitation:</strong> Every Grantha character is currently derived via automated
+                  <strong>Devanagari → Grantha</strong> transliteration (<span class="mono">aksharamukha</span>).
+                </li>
+                <li>It has <strong>not yet been systematically collated</strong> against primary Grantha palm-leaf MSS
+                  or printed Grantha editions.</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-saffron">
+              <h3>What Grantha Volunteers Will Do</h3>
+              <ul class="clean">
+                <li><strong>Collate Against Thogur MSS &amp; Prints:</strong> Review <span
+                    class="mono">Samhita_Grantha.html</span>, <span class="mono">Aaranam_Grantha.html</span>, and
+                  published PDFs against physical or scanned Grantha palm-leaf manuscripts (<strong>Thogur-1 /
+                    Thogur-2</strong>) and printed Grantha editions.</li>
+                <li><strong>Source Additional Grantha Witnesses:</strong> Supply scans, photographs, or transcriptions
+                  of additional Grantha MSS (<em>Saṃhitā, Āraṇyakam, Ārcikam, Prayoga</em>) for direct comparison.</li>
+              </ul>
+            </div>
+
+            <div class="spot-art-card">
+              <img class="spot-art" src="assets/manuscript_collation.jpg"
+                alt="Palm-leaf manuscript bundle with stylus and magnifying glass" />
+              <div class="spot-caption">Line-by-line collation of Grantha <em>ōlai cuvaṭi</em> &amp; printed witnesses
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-urgent">
+            <strong>Most Urgent (Within 2 Weeks — Deadline Dec 27, 2026):</strong> Compare the <a class="ext-link"
+              href="https://drive.google.com/drive/folders/1dkN8Ml1J3CFm-l95iP3XpvdSxPnyPqwB?usp=drive_link"
+              target="_blank" rel="noopener">Scanned Grantha MSS ↗</a> against the <a class="ext-link"
+              href="https://drive.google.com/drive/folders/1J7PfuqP9pZNMSiCaJwLXQCzJQZW7P-wG?usp=drive_link"
+              target="_blank" rel="noopener">Published Āraṇyakam PDF (Reference) ↗</a> and apply edits to the <a
+              class="ext-link"
+              href="https://drive.google.com/drive/folders/1c1j1isY0aK4GBKFzop37RvUhTRISfTlb?usp=drive_link"
+              target="_blank" rel="noopener">Āraṇyakam TXT (For Publishing) ↗</a>.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Area 1 · Grantha Manuscript Collation (Thogur-1 / Thogur-2 &amp; Printed Grantha Editions)</span>
+          <span>Slide 7 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: DEEP DIVE 2 - CRITICAL APPARATUS & FOOTNOTES -->
+      <section class="slide"
+        data-notes="Highlight that the LaTeX typesetting engine ALREADY supports flowing critical apparatus footnotes (footmisc para mode) built for Kodunthirapully vs Togur variants, but only 4 footnotes exist across the entire corpus.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">07 · Deep Dive 2 · Critical Apparatus</div>
+            <h2 class="slide-h2">Recording Pāṭhabheda: Togur (तो.प) vs. Kodunthirapully (को.प)</h2>
+          </div>
+          <div class="header-badge">Engine Ready · Content Needed</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2-wide-left">
+            <div class="card card-accent-maroon">
+              <h3>What the Engine Already Supports</h3>
+              <ul class="clean">
+                <li>Master text files support inline footnote anchors <span class="mono">(s1), (s2)…</span> paired with
+                  structured <span class="mono"># Start of Footnote</span> blocks.</li>
+                <li>The LuaLaTeX book &amp; flow templates render <strong>paragraph-flowing footnotes</strong> (<span
+                    class="mono">\usepackage[perpage,para]{footmisc}</span>) with tab separators and swara-safe
+                  clearance—built expressly for short manuscript variant readings.</li>
+                <li><strong>Apparatus Abbreviations Defined:</strong> <span class="deva">को.प</span> (Kodunthirapully
+                  Pāṭha) and <span class="deva">तो.प</span> (Togur Pāṭha).</li>
+              </ul>
+              <div class="mantra-sample deva" style="font-size:14.5px; margin-top:4px;">
+                <strong>Example in <span class="mono">Samhita_Devanagari_Unicode.txt</span> (SubSection
+                  1–3):</strong><br />
+                <span class="mono">s1 - हि</span> &nbsp;|&nbsp; <span class="mono">s2 - इ(श)</span> &nbsp;|&nbsp; <span
+                  class="mono">s3 - षी(टख)</span> &nbsp;|&nbsp; <span class="mono">s4 - दा(यूप)</span>
+              </div>
+            </div>
+
+            <div class="card card-accent-saffron">
+              <h3>The Current Gap</h3>
+              <div style="display:flex; flex-direction:column; gap:12px; margin-top:4px;">
+                <div class="stat-card" style="padding:12px 14px; background:#fef2f2; border-color:#fecaca;">
+                  <div class="stat-num" style="font-size:28px;">3 / 722</div>
+                  <div class="stat-label">Saṃhitā Subsections with Footnotes</div>
+                  <div class="stat-sub">Only 4 variant notes (<span class="mono">s1–s4</span>) exist across 1,226
+                    Sāmans.</div>
+                </div>
+                <div class="stat-card" style="padding:12px 14px; background:#fef2f2; border-color:#fecaca;">
+                  <div class="stat-num" style="font-size:28px;">0 / 154</div>
+                  <div class="stat-label">Āraṇyakam Subsections with Footnotes</div>
+                  <div class="stat-sub">Zero apparatus entries recorded yet across all 6 Parvas.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-saffron">
+            <strong>How Volunteers Help:</strong> While reading Devanagari &amp; Grantha witnesses side-by-side, record
+            syllable variants, alternate swaras, and stobha differences with source sigla (<span class="deva">तो.प /
+              को.प</span> or MS IDs)—we will inject them directly into the critical apparatus.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Area 2 · Turning Single-Witness Texts into a Multi-Witness Critical Edition</span>
+          <span>Slide 8 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: DEEP DIVE 3 - TEXTUAL GAPS & SOURCE SOURCING -->
+      <section class="slide"
+        data-notes="Give volunteers the exact itemized list of missing fields, Kodunthirapully validation status, and unrepresented texts verified directly from our ASTs and coverage reports.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">08 · Deep Dive 3 · Missing Content &amp; New Sources</div>
+            <h2 class="slide-h2">Closing Textual Gaps &amp; Sourcing Un-Digitized Portions</h2>
+          </div>
+          <div class="header-badge">Itemized Corpus Needs</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="compact">
+            <thead>
+              <tr>
+                <th style="width:24%;">Corpus / Area</th>
+                <th style="width:28%;">Verified Gap in Repository</th>
+                <th style="width:48%;">What Manuscriptology Volunteers Can Provide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Āraṇyakam (Parvas 7–12)</strong></td>
+                <td><strong>8</strong> subsections lack <span class="mono">rik_text</span>;<br /><strong>23</strong>
+                  lack <span class="mono">rik_metadata</span> (of 154)</td>
+                <td>Check Grantha/Devanagari Āraṇyakam MSS to verify whether underlying Ṛks exist (or are <em>anṛca</em>
+                  chants) and supply missing Ṛṣi/Devatā/Chandas lines.</td>
+              </tr>
+              <tr>
+                <td><strong>Saṃhitā (Pāṭhas 1–6)</strong></td>
+                <td><strong>10</strong> subsections lack <span class="mono">rik_metadata</span> (of 722)</td>
+                <td>Verify Ṛṣi–Devatā–Chandas headers from Devanagari/Grantha <em>Ārṣeyam</em> sources for the 10
+                  unannotated subsections.</td>
+              </tr>
+              <tr>
+                <td><strong>Kodunthirapully Padḥati</strong></td>
+                <td>Saṃhitā published, but <strong>only 3 Khaṇḍas</strong> checked vs. Malayalam MS</td>
+                <td>Validate remaining Khaṇḍas against Brahmasri Sahasranama Iyer's manuscript (Malayalam script
+                  familiarity helpful); cross-verify Āraṇyakam baseline.</td>
+              </tr>
+              <tr>
+                <td><strong>6 JSV-Only Ṛks</strong></td>
+                <td>No KSV/RV parallel Sāyaṇa Bhāṣyam (<span class="mono">JSV-SAM-115, 116, 234</span>; <span
+                    class="mono">JSV-AAR-16, 20, 77</span>)</td>
+                <td>Check Jaiminīya <em>Brāhmaṇa</em> / <em>Upaniṣad Brāhmaṇa</em> (e.g. JUB 3.1.2, 3.2.1, 3.2.2) and
+                  Grantha/Devanagari commentaries for traditional glosses &amp; readings.</td>
+              </tr>
+              <tr>
+                <td><strong>Future JSV Corpora</strong></td>
+                <td>Malayalam Āraṇyakam, <em>Ūhagāna</em>, <em>Ūhyagāna</em>, &amp; additional <em>Prayoga</em> MSS</td>
+                <td>Identify, photograph/scan, or provide reliable Devanagari &amp; Grantha witnesses for the next phase
+                  of digitization.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout callout-teal">
+            <strong>Already Extracted &amp; Ready for Review:</strong> All 6 Āraṇyakam Parvas are cleanly split into
+            individual Devanagari text files (<span class="mono">Parva_7_Vrata_Parva...</span> to <span
+              class="mono">Parva_12_Aupanishada_Parva...</span>) for easy proofreading per Parva.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Areas 3, 4 &amp; 7 · Verified against Samhita_ast.json, Aaranam_vargeekaran.json &amp;
+            JSV_Sayana_Bhashya_Coverage.md</span>
+          <span>Slide 9 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: DEEP DIVE 4 - SANDHI & PHONETIC AUDIT -->
+      <section class="slide"
+        data-notes="Explain why automated Sandhi checking found 249 cases—and why we deliberately did NOT auto-fix them. In Samaveda, chant elongation and stobha breaking follow oral/musical rules rather than classical Paninian sandhi. Manuscriptologists must tell us which ones are genuine chanting forms vs typos.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">09 · Deep Dive 4 · Textual &amp; Phonetic Accuracy</div>
+            <h2 class="slide-h2">Adjudicating the 249 Flagged Sandhi Cases in Saṃhitā</h2>
+          </div>
+          <div class="header-badge">SANDHI_AUDIT_REPORT.md</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <table class="compact">
+                <thead>
+                  <tr>
+                    <th>Pāṇinian Rule Flagged</th>
+                    <th style="white-space:nowrap;">Severity</th>
+                    <th style="text-align:right;">Cases</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>पूर्वरूप-सन्ध्यभावः</strong> (<span class="deva">एङ्ः पदान्तादति
+                        ६.१.१०९</span>)<br /><span style="font-size:11.5px; color:var(--muted);">Missing <em>avagraha /
+                          pūrvarūpa</em> (<span class="deva">वो अग्ना</span> vs <span class="deva">वोऽग्ना</span>) in
+                        Sāmam</span></td>
+                    <td><span class="tag-pill">Medium</span></td>
+                    <td style="text-align:right;"><strong>119</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>अचि अनुस्वार-दोषः</strong> (<span class="deva">मोऽनुस्वारः ८.३.२३</span>)<br /><span
+                        style="font-size:11.5px; color:var(--muted);">Anusvāra before vowel (<span class="deva">आहं
+                          आसि</span> vs <span class="deva">आहम् आसि</span>): 70 Sāmam + 31 Ṛk</span></td>
+                    <td><span class="tag-pill priority-high">High</span></td>
+                    <td style="text-align:right;"><strong>101</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>परसवर्णः</strong> (<span class="deva">अनुस्वारस्य ययि परसवर्णः ८.४.५८</span>)<br /><span
+                        style="font-size:11.5px; color:var(--muted);">Anusvāra before stops in Sāmam (17 velar, 9
+                        dental, 3 palatal)</span></td>
+                    <td><span class="tag-pill priority-high">High</span></td>
+                    <td style="text-align:right;"><strong>29</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total Flagged Across 722 Subsections</strong></td>
+                    <td style="white-space:nowrap; font-size:12px;">130 High · 119 Med</td>
+                    <td style="text-align:right;"><strong>249</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card card-accent-amber">
+              <h3>Why We Never Auto-Correct Without Scholars</h3>
+              <ul class="clean">
+                <li>In Sāmagāna, musical syllables (<em>vikāra, gati, stobha</em>) intentionally split or preserve
+                  vowels across boundaries—e.g. <span class="deva">ओ(त) ग्ना(त) इ(श)</span> or <span
+                    class="deva">चित्रंराधो अमा</span>.</li>
+                <li>An automated script cannot tell whether <span class="deva">माहं आसि</span> vs <span
+                    class="deva">माहम् आसि</span> reflects a <strong>scribal/OCR error</strong> or an <strong>authentic
+                    Devanagari/Grantha manuscript convention</strong>.</li>
+                <li><strong>Your Task:</strong> Review the HTML audit report (<span
+                    class="mono">SANDHI_AUDIT_REPORT.html</span>) line-by-line against Devanagari &amp; Grantha sources
+                  and mark each case: <em>Fix</em> vs. <em>Keep as Chanted</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Visual Proportion Bar (SVG) -->
+          <div style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px 16px;">
+            <div
+              style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;">
+              <span>249 Flagged Cases Breakdown (across 722 Subsections)</span>
+              <span style="color:var(--muted);">Pūrvarūpa 47.8% · Anusvāra+Vowel 40.6% · Parasavarṇa 11.6%</span>
+            </div>
+            <svg width="100%" height="18" viewBox="0 0 1000 18" preserveAspectRatio="none"
+              style="border-radius:9px; overflow:hidden; display:block;">
+              <rect x="0" y="0" width="478" height="18" fill="#d97706" />
+              <rect x="478" y="0" width="406" height="18" fill="#dc2626" />
+              <rect x="884" y="0" width="116" height="18" fill="#7d2020" />
+            </svg>
+          </div>
+
+          <div class="callout callout-amber">
+            <strong>High-Leverage Win:</strong> Note that <strong>31 High-Severity cases</strong> occur inside the
+            <strong>Ṛk text itself</strong> (where standard Vedic Sandhi normally holds)—these are especially strong
+            candidates for quick manuscript verification.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Area 5 · Protecting Oral Authenticity While Eliminating Typographical Errors</span>
+          <span>Slide 10 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: DEEP DIVE 5 - RDC ANUKRAMANI RECONCILIATION -->
+      <section class="slide"
+        data-notes="Present the exact findings from Rik_RDC_Mismatch_Report.md across Purvarchikam and Uttararchikam (1,667 Riks). Note the Post-It callout: RDC reconciliation is currently 'Not in scope' for this immediate sprint and is queued for a later phase once Grantha Aranyakam validation wraps up.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">10 · Deep Dive 5 · Ārṣeyam &amp; Anukramaṇī Metadata</div>
+            <h2 class="slide-h2">Reconciling Ṛṣi, Devatā &amp; Chandas Across 1,667 Ṛks</h2>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:14px; flex-shrink:0;">
+            <div class="postit-note" style="margin-top:-10px; margin-bottom:-18px;">
+              <div class="pn-kicker">Scope Note</div>
+              <div class="pn-main">Currently “Not in scope”</div>
+              <div class="pn-sub">Deferred to a later phase</div>
+            </div>
+            <div class="header-badge">Rik_RDC_Mismatch_Report.md</div>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <table class="compact">
+            <thead>
+              <tr>
+                <th>Ārcikam Corpus</th>
+                <th style="text-align:right;">Total Ṛks</th>
+                <th style="text-align:right;">Existing JSV RDC</th>
+                <th style="text-align:right;">Auto-Enriched (KSV)</th>
+                <th style="text-align:right;">Unmatched (Missing)</th>
+                <th style="text-align:right;">Cross-Source Mismatches</th>
+                <th style="text-align:right;">Low Confidence (&lt;0.88)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pūrvārcikam</strong></td>
+                <td style="text-align:right;">644</td>
+                <td style="text-align:right;">530</td>
+                <td style="text-align:right;">85</td>
+                <td style="text-align:right; color:#b91c1c; font-weight:700;">29</td>
+                <td style="text-align:right; color:#b45309; font-weight:700;">164</td>
+                <td style="text-align:right;">4</td>
+              </tr>
+              <tr>
+                <td><strong>Uttarārcikam</strong></td>
+                <td style="text-align:right;">1,023</td>
+                <td style="text-align:right;">0</td>
+                <td style="text-align:right;">896</td>
+                <td style="text-align:right; color:#b91c1c; font-weight:700;">127</td>
+                <td style="text-align:right;">0</td>
+                <td style="text-align:right; color:#b45309; font-weight:700;">103</td>
+              </tr>
+              <tr style="background:#f7f1e3; font-weight:700;">
+                <td>Total</td>
+                <td style="text-align:right;">1,667</td>
+                <td style="text-align:right;">530</td>
+                <td style="text-align:right;">981</td>
+                <td style="text-align:right; color:#b91c1c;">156</td>
+                <td style="text-align:right; color:#b45309;">164</td>
+                <td style="text-align:right; color:#b45309;">107</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- RDC Coverage Bar (SVG) -->
+          <div style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px 16px;">
+            <div
+              style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;">
+              <span>1,667 Ārcikam Ṛks — RDC Coverage Status</span>
+              <span style="color:var(--muted);">Existing JSV (31.8%) · Auto-Enriched KSV (58.8%) · Unmatched / Missing
+                (9.4%)</span>
+            </div>
+            <svg width="100%" height="16" viewBox="0 0 1000 16" preserveAspectRatio="none"
+              style="border-radius:8px; overflow:hidden; display:block;">
+              <rect x="0" y="0" width="318" height="16" fill="#0f766e" />
+              <rect x="318" y="0" width="588" height="16" fill="#e65c24" />
+              <rect x="906" y="0" width="94" height="16" fill="#b91c1c" />
+            </svg>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card-accent-teal">
+              <h3>Examples of What Needs Scholarly Judgment</h3>
+              <ul class="clean">
+                <li><strong>Meter Granularity:</strong> JSV lists <span class="deva">गायत्री</span> or <span
+                    class="deva">बृहती</span> while KSV specifies <span class="deva">वर्धमाना गायत्री</span> or <span
+                    class="deva">प्रगाथः (विषमा बृहती समा सतोबृहती)</span>.</li>
+                <li><strong>Ṛṣi Lineage Variants:</strong> E.g., <span class="deva">भारद्वाजो बार्हस्पत्यः</span> vs
+                  <span class="deva">भरद्वाजः</span>; or alternate traditions in Pūrvārcikam Khaṇḍa 1.5 (<span
+                    class="deva">उशना</span> vs <span class="deva">पवमानः सोमः</span>).
+                </li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-maroon">
+              <h3>How Volunteers Can Resolve This</h3>
+              <ul class="clean">
+                <li>Consult Devanagari &amp; Grantha <em>Ārṣeyabrāhmaṇa</em> / <em>Ārṣānukramaṇī</em> MSS to confirm
+                  <strong>Jaiminīya-specific</strong> attributions rather than blindly copying Kauthuma metadata.
+                </li>
+                <li>Fill the <strong>156 unmatched Ṛks</strong> (especially 127 in Uttarārcikam) and verify the
+                  <strong>103 low-confidence</strong> fuzzy matches directly in our CSV/Excel sheets.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Area 6 · Building the First 100% Verified Jaiminīya Ārṣeyam Index</span>
+          <span>Slide 11 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: COLLABORATION WORKFLOW & IMMEDIATE TASK -->
+      <section class="slide"
+        data-notes="Close with the friction-free 3-step workflow and the immediate action item: Aranyakam validation by Dec 27, 2026, comparing the scanned Grantha manuscripts in Google Drive against the published Aranyakam PDFs.">
+        <div class="slide-header">
+          <div>
+            <div class="eyebrow">11 · Simple Volunteer Workflow &amp; Kickoff</div>
+            <h2 class="slide-h2">How We Collaborate &amp; First High-Priority Task</h2>
+          </div>
+          <div class="header-badge">Deadline: Dec 27, 2026</div>
+        </div>
+
+        <div class="slide-body" style="gap:15px;">
+          <div class="grid-3">
+            <div class="card card-accent-saffron">
+              <h3>Step 1 · Receive Ready Packs</h3>
+              <ul class="clean">
+                <li>Rendered <strong>Grantha &amp; Devanagari PDFs / HTMLs</strong>.</li>
+                <li>Simple plaintext templates for footnotes &amp; variants.</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-indigo">
+              <h3>Step 2 · Inspect &amp; Annotate</h3>
+              <ul class="clean">
+                <li>Collate against Grantha / Devanagari MSS (Thogur-1/Thogur-2) or printed books.</li>
+                <li>Use whichever medium is easiest: <strong> Handwritten comments</strong>, <strong>Updated Unicode
+                    text files</strong>
+                </li>
+                <li>Tag provenance clearly (<span class="deva">तो.प</span>, <span class="deva">को.प</span>).</li>
+              </ul>
+            </div>
+
+            <div class="card card-accent-teal">
+              <h3>Step 3 · Automated Sync</h3>
+              <ul class="clean">
+                <li>Maintainers ingest your verified edits into <span class="mono">01_input/</span> &amp; <span
+                    class="mono">03_reconciliation/</span>.</li>
+                <li>Automated regression &amp; continuity checks verify <strong>zero structural loss</strong>.</li>
+                <li>Updated editions go live on <span class="mono">jaimineeyasamavedam.org</span> </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout callout-urgent"
+            style="display:flex; justify-content:space-between; align-items:center; gap:22px;">
+            <div>
+              <div
+                style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#b91c1c; margin-bottom:3px;">
+                First High-Priority Task · Deadline: Dec 27, 2026
+              </div>
+              <strong>Āraṇyakam Validation:</strong> Compare <a class="ext-link"
+                href="https://drive.google.com/drive/folders/1dkN8Ml1J3CFm-l95iP3XpvdSxPnyPqwB?usp=drive_link"
+                target="_blank" rel="noopener">Scanned Grantha MSS ↗</a> against <a class="ext-link"
+                href="https://drive.google.com/drive/folders/1J7PfuqP9pZNMSiCaJwLXQCzJQZW7P-wG?usp=drive_link"
+                target="_blank" rel="noopener">Published Āraṇyakam PDF (Reference) ↗</a>, and record edits in <a
+                class="ext-link"
+                href="https://drive.google.com/drive/folders/1c1j1isY0aK4GBKFzop37RvUhTRISfTlb?usp=drive_link"
+                target="_blank" rel="noopener">Āraṇyakam TXT (To Edit for Publishing) ↗</a>.
+            </div>
+            <div style="text-align:right; flex-shrink:0; border-left:1px solid #fecaca; padding-left:18px;">
+              <div style="font-weight:800; color:var(--maroon); font-size:14px;">jaimineeyasamavedam.org</div>
+              <div class="mono" style="font-size:11px; color:#526071;">
+                github.com/sekharnarayanaswamy-del/jaimineeyasamavedam</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>ॐ · Thank You for Helping Preserve the Jaiminīya Sāmaveda Tradition</span>
+          <span>Slide 12 / 12</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Controls Bar -->
+  <div class="controls" aria-label="Presentation controls">
+    <button id="btn-prev" title="Previous (Left Arrow)">← Prev</button>
+    <span class="counter" id="slide-counter">1 / 12</span>
+    <button id="btn-next" title="Next (Right Arrow / Space)">Next →</button>
+    <button id="btn-grid" title="All Slides (G)">Grid</button>
+    <button id="btn-notes" title="Speaker Notes (N)">Notes</button>
+    <button id="btn-print" title="Export / Print to PDF">Print PDF</button>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <div class="notes-drawer" id="notes-drawer">
+    <h4>Speaker Notes</h4>
+    <p id="notes-text"></p>
+  </div>
+
+  <!-- Slide Overview Grid -->
+  <div class="overview-overlay" id="overview-overlay">
+    <div class="overview-top">
+      <h3 style="font-size:18px; font-weight:700;">Slide Overview (Click to Jump)</h3>
+      <button id="btn-close-grid"
+        style="background:var(--saffron); color:#fff; border:none; border-radius:8px; padding:7px 14px; font-weight:700; cursor:pointer;">Close
+        (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const deck = document.getElementById('deck');
+    const counterEl = document.getElementById('slide-counter');
+    const notesDrawer = document.getElementById('notes-drawer');
+    const notesText = document.getElementById('notes-text');
+    const overviewOverlay = document.getElementById('overview-overlay');
+    const overviewGrid = document.getElementById('overview-grid');
+
+    let current = 0;
+
+    function fitDeck() {
+      const padW = 40;
+      const padH = 84;
+      const scaleX = (window.innerWidth - padW) / 1280;
+      const scaleY = (window.innerHeight - padH) / 720;
+      const scale = Math.min(scaleX, scaleY, 1.35);
+      deck.style.transform = `scale(${Math.max(scale, 0.25)})`;
+    }
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counterEl.textContent = `${current + 1} / ${slides.length}`;
+      notesText.textContent = slides[current].dataset.notes || 'No notes for this slide.';
+      updateOverviewActive();
+      history.replaceState(null, '', `#slide-${current + 1}`);
+    }
+
+    function buildOverview() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((s, i) => {
+        const h = s.querySelector('.slide-h2, .title-main');
+        const item = document.createElement('div');
+        item.className = 'overview-item' + (i === current ? ' current' : '');
+        item.innerHTML = `<div class="ov-num">Slide ${i + 1}</div><div class="ov-title">${h ? h.textContent : 'Slide ' + (i + 1)}</div>`;
+        item.addEventListener('click', () => {
+          showSlide(i);
+          overviewOverlay.classList.remove('open');
+        });
+        overviewGrid.appendChild(item);
+      });
+    }
+
+    function updateOverviewActive() {
+      const items = overviewGrid.querySelectorAll('.overview-item');
+      items.forEach((el, i) => el.classList.toggle('current', i === current));
+    }
+
+    document.getElementById('btn-prev').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('btn-next').addEventListener('click', () => showSlide(current + 1));
+    document.getElementById('btn-notes').addEventListener('click', () => notesDrawer.classList.toggle('open'));
+    document.getElementById('btn-grid').addEventListener('click', () => {
+      buildOverview();
+      overviewOverlay.classList.toggle('open');
+    });
+    document.getElementById('btn-close-grid').addEventListener('click', () => overviewOverlay.classList.remove('open'));
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        overviewOverlay.classList.remove('open');
+        notesDrawer.classList.remove('open');
+        return;
+      }
+      if (overviewOverlay.classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key.toLowerCase() === 'g') {
+        buildOverview();
+        overviewOverlay.classList.toggle('open');
+      } else if (e.key.toLowerCase() === 'n') {
+        notesDrawer.classList.toggle('open');
+      } else if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+
+    window.addEventListener('resize', fitDeck);
+    fitDeck();
+
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    if (hashMatch) {
+      showSlide(parseInt(hashMatch[1], 10) - 1);
+    } else {
+      showSlide(0);
+    }
+  </script>
+</body>
+
+</html>

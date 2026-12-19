@@ -1,12 +1,12 @@
 {
   "corpus": "samhita_aranyakam",
   "edition": "3.34+3.28",
-  "engine_version": "v4.1.0+253ed25a-dirty",
-  "git_commit": "253ed25a",
-  "updated_at": "03-12-2026 00:26:36",
+  "engine_version": "v4.1.0+36b3a5e0-dirty",
+  "git_commit": "36b3a5e0",
+  "updated_at": "18-12-2026 21:23:32",
   "hashes": {
     "ast_sha256": "2b2f3684d961a9f9cd699d242bce44b851cbea59aa4b469ca3a0adc74dcc8288",
-    "template_sha256": "da4900f02c7eadf9cd2de3c67dd5e33a491b075b2c8bf717b5e9e5188f4fc044"
+    "template_sha256": "745b3a0a9b32e10b15bfb895d780c3384836be6f8288e043ab46e1a548bcfa05"
   },
   "metrics": {
     "pathas": 12,
@@ -18,13 +18,13 @@
       "status": "DONE",
       "output_mode": "separate",
       "script": "devanagari",
+      "kpully": false,
       "formats": [
         "pdf"
       ],
-      "input_ast_sha256": "2b2f3684d961a9f9cd699d242bce44b851cbea59aa4b469ca3a0adc74dcc8288",
-      "ast_sha256": "2b2f3684d961a9f9cd699d242bce44b851cbea59aa4b469ca3a0adc74dcc8288",
-      "template_sha256": "da4900f02c7eadf9cd2de3c67dd5e33a491b075b2c8bf717b5e9e5188f4fc044",
-      "at": "03-12-2026 00:26:36"
+      "input_ast_sha256": "f59626ad4657ddae289c4da507a30322e98dfb78c0098ab7dbb2c6a4603192e9",
+      "template_sha256": "745b3a0a9b32e10b15bfb895d780c3384836be6f8288e043ab46e1a548bcfa05",
+      "at": "18-12-2026 21:23:32"
     }
   }
 }
