@@ -78,9 +78,9 @@ class SubSection:
     rik_ids: List[int] = field(default_factory=list)
     rik_text: str = ""
     rik_metadata: str = ""
-    rik_rishi: str = ""
-    rik_devata: str = ""
-    rik_chandas: str = ""
+    rik_rishi: Union[str, List[str]] = field(default_factory=list)
+    rik_devata: Union[str, List[str]] = field(default_factory=list)
+    rik_chandas: Union[str, List[str]] = field(default_factory=list)
     saman_metadata: str = ""
     saman_rishi: Union[str, List[str]] = field(default_factory=list)
     saman_devata: Union[str, List[str]] = field(default_factory=list)
@@ -99,9 +99,9 @@ class SubSection:
             "mantra_sets": [],
             "corrected-mantra_sets": [m.to_dict() for m in self.corrected_mantra_sets],
             "footnotes": dict(self.footnotes),
-            "rik_rishi": self.rik_rishi,
-            "rik_devata": self.rik_devata,
-            "rik_chandas": self.rik_chandas,
+            "rik_rishi": list(self.rik_rishi) if isinstance(self.rik_rishi, list) else self.rik_rishi,
+            "rik_devata": list(self.rik_devata) if isinstance(self.rik_devata, list) else self.rik_devata,
+            "rik_chandas": list(self.rik_chandas) if isinstance(self.rik_chandas, list) else self.rik_chandas,
             "saman_rishi": list(self.saman_rishi) if isinstance(self.saman_rishi, list) else self.saman_rishi,
             "saman_devata": list(self.saman_devata) if isinstance(self.saman_devata, list) else self.saman_devata,
             "saman_chandas": list(self.saman_chandas) if isinstance(self.saman_chandas, list) else self.saman_chandas,
@@ -159,9 +159,9 @@ class SubSection:
             rik_ids=list(data.get("rik_ids", [])),
             rik_text=str(data.get("rik_text", "")),
             rik_metadata=str(data.get("rik_metadata", "")),
-            rik_rishi=str(data.get("rik_rishi", "")),
-            rik_devata=str(data.get("rik_devata", "")),
-            rik_chandas=str(data.get("rik_chandas", "")),
+            rik_rishi=_parse_list_or_str(data.get("rik_rishi")),
+            rik_devata=_parse_list_or_str(data.get("rik_devata")),
+            rik_chandas=_parse_list_or_str(data.get("rik_chandas")),
             saman_metadata=str(data.get("saman_metadata", "")),
             saman_rishi=_parse_list_or_str(data.get("saman_rishi")),
             saman_devata=_parse_list_or_str(data.get("saman_devata")),

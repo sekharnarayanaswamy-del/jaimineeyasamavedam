@@ -605,6 +605,30 @@ class WebsiteGenerator:
         text = re.sub(r'\s+', ' ', text)
         return text.strip()
 
+    def _split_rdc_variants(self, text: str) -> list:
+        """Split optional/comma-separated RDC alternatives (e.g., 'X वा Y', 'X, Y') into normalized keys."""
+        if not text:
+            return []
+        t = str(text).strip()
+        stripped = re.sub(r'^\([^)]*\)\s*', '', t)
+        if stripped:
+            t = stripped
+        t = re.sub(r'र्वा(?=\s|$|[,\.])', 'ः | ', t)
+        t = re.sub(r'(?<=\S)\s+वा(?=\s|$|[,\.])', ' | ', t)
+        t = t.replace(',', ' | ')
+        out = []
+        for part in t.split('|'):
+            p = self._normalize_index_key(part)
+            if not p:
+                continue
+            if p.endswith('ो'):
+                p = p[:-1] + 'ः'
+            elif p.endswith('र्'):
+                p = p[:-1] + 'ः'
+            if p and p not in out:
+                out.append(p)
+        return out
+
     def _collect_indices(self):
         """Collect data for all indices and track unique Rik counts"""
         self.rishi_index = defaultdict(list)
@@ -650,14 +674,14 @@ class WebsiteGenerator:
                             ref = {'link': link_rel, 'location': location, 'rik_num': rik_num}
                             
                             if c.get('Rishi'):
-                                key = self._normalize_index_key(c['Rishi'])
-                                if key: self.rishi_index[key].append(ref)
+                                for key in self._split_rdc_variants(c['Rishi']):
+                                    self.rishi_index[key].append(ref)
                             if c.get('Devata'):
-                                key = self._normalize_index_key(c['Devata'])
-                                if key: self.devata_index[key].append(ref)
+                                for key in self._split_rdc_variants(c['Devata']):
+                                    self.devata_index[key].append(ref)
                             if c.get('Chandas'):
-                                key = self._normalize_index_key(c['Chandas'])
-                                if key: self.chandas_index[key].append(ref)
+                                for key in self._split_rdc_variants(c['Chandas']):
+                                    self.chandas_index[key].append(ref)
 
                     # Samam RDC Indices (from Pada-cheda enriched fields)
                     s_ref = {'link': link_rel, 'location': location}
@@ -668,8 +692,7 @@ class WebsiteGenerator:
                     ):
                         items = field_val if isinstance(field_val, list) else ([field_val] if field_val else [])
                         for item in items:
-                            key = self._normalize_index_key(str(item))
-                            if key:
+                            for key in self._split_rdc_variants(str(item)):
                                 target_idx[key].append(s_ref)
                 per_khanda_rik_total += len(seen_khanda_riks)
 

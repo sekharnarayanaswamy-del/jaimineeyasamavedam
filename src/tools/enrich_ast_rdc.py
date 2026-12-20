@@ -197,6 +197,29 @@ def padacheda_word(w):
         return w + 'ः'
     return w
 
+def split_rdc_variants(text):
+    """Split optional/comma-separated RDC alternatives (e.g., 'X वा Y', 'X, Y') into normalized entries."""
+    if not text:
+        return []
+    t = str(text).strip()
+    # Only strip leading parenthetical Saman-name note if text remains after it
+    stripped = re.sub(r'^\([^)]*\)\s*', '', t)
+    if stripped:
+        t = stripped
+    t = re.sub(r'र्वा(?=\s|$|[,\.])', 'ः | ', t)
+    t = re.sub(r'(?<=\S)\s+वा(?=\s|$|[,\.])', ' | ', t)
+    t = t.replace(',', ' | ')
+    out = []
+    for part in t.split('|'):
+        p = part.strip(' \t\n\r.|॥,:;()\'"')
+        if not p:
+            continue
+        p = padacheda_phrase(p)
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
 def padacheda_phrase(phrase):
     """Apply Pada-cheda across all words of a phrase"""
     if not phrase:
@@ -319,9 +342,9 @@ def enrich_ast(ast, rik_recon):
                     if not r_chandas: r_chandas = fallback['chandas']
                     if not r_devata: r_devata = fallback['devata']
                     
-                sub_data['rik_rishi'] = r_rishi
-                sub_data['rik_chandas'] = r_chandas
-                sub_data['rik_devata'] = r_devata
+                sub_data['rik_rishi'] = split_rdc_variants(r_rishi)
+                sub_data['rik_chandas'] = split_rdc_variants(r_chandas)
+                sub_data['rik_devata'] = split_rdc_variants(r_devata)
                 
                 # Update / ensure rik_classifications
                 sub_data['rik_classifications'] = [{
@@ -337,12 +360,20 @@ def enrich_ast(ast, rik_recon):
                 sm = sub_data.get('saman_metadata', '')
                 s_list = extract_multi_saman_rdc(
                     sm,
-                    default_chandas=sub_data['rik_chandas'],
-                    default_devata=sub_data['rik_devata']
+                    default_chandas=r_chandas,
+                    default_devata=r_devata
                 )
-                sub_data['saman_rishi'] = [item['rishi'] for item in s_list]
-                sub_data['saman_chandas'] = [item['chandas'] for item in s_list]
-                sub_data['saman_devata'] = [item['devata'] for item in s_list]
+                def _flatten_variants(items):
+                    seen = []
+                    for item in items:
+                        for v in split_rdc_variants(item):
+                            if v not in seen:
+                                seen.append(v)
+                    return seen
+
+                sub_data['saman_rishi'] = _flatten_variants([item['rishi'] for item in s_list])
+                sub_data['saman_chandas'] = _flatten_variants([item['chandas'] for item in s_list])
+                sub_data['saman_devata'] = _flatten_variants([item['devata'] for item in s_list])
                 
     return total_subs
 

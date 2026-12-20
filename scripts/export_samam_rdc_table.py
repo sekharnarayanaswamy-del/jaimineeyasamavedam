@@ -82,12 +82,13 @@ def main():
                 s_devatas = _as_list(sub.get("saman_devata"))
                 s_chandas = _as_list(sub.get("saman_chandas"))
 
-                r_rishi = (sub.get("rik_rishi") or "").strip()
-                r_devata = (sub.get("rik_devata") or "").strip()
-                r_chandas = (sub.get("rik_chandas") or "").strip()
+                r_rishi = "; ".join(_as_list(sub.get("rik_rishi")))
+                r_devata = "; ".join(_as_list(sub.get("rik_devata")))
+                r_chandas = "; ".join(_as_list(sub.get("rik_chandas")))
 
                 mantra_sets = sub.get("corrected-mantra_sets") or sub.get("mantra_sets") or []
-                n_entries = max(len(mantra_sets), len(s_rishis), len(s_devatas), len(s_chandas), 1)
+                clauses = [c.strip() for c in re.split(r"\s*।।\s*", raw_meta.strip(" ।॥")) if c.strip()] if raw_meta else []
+                n_entries = max(len(mantra_sets), len(clauses), 1)
                 for idx in range(1, n_entries + 1):
                     global_samam += 1
                     khanda_samam_num += 1
@@ -95,10 +96,19 @@ def main():
                     s_name = ((ms.get("samam_name") or "").strip() if isinstance(ms, dict) else "") or hdr_title
                     s_id = str(khanda_samam_num)
 
-                    # Match per-Samam RDC index (clamp to last if fewer parsed entries than mantra_sets)
-                    i_r = s_rishis[idx - 1] if idx - 1 < len(s_rishis) else (s_rishis[-1] if s_rishis else "")
-                    i_d = s_devatas[idx - 1] if idx - 1 < len(s_devatas) else (s_devatas[-1] if s_devatas else "")
-                    i_c = s_chandas[idx - 1] if idx - 1 < len(s_chandas) else (s_chandas[-1] if s_chandas else "")
+                    # Match per-Samam RDC index (or join all if alternatives expanded)
+                    if n_entries == 1 and len(s_rishis) > 1:
+                        i_r = "; ".join(s_rishis)
+                    else:
+                        i_r = s_rishis[idx - 1] if idx - 1 < len(s_rishis) else (s_rishis[-1] if s_rishis else "")
+                    if n_entries == 1 and len(s_devatas) > 1:
+                        i_d = "; ".join(s_devatas)
+                    else:
+                        i_d = s_devatas[idx - 1] if idx - 1 < len(s_devatas) else (s_devatas[-1] if s_devatas else "")
+                    if n_entries == 1 and len(s_chandas) > 1:
+                        i_c = "; ".join(s_chandas)
+                    else:
+                        i_c = s_chandas[idx - 1] if idx - 1 < len(s_chandas) else (s_chandas[-1] if s_chandas else "")
 
                     rows.append({
                         "Global_Samam_Num": global_samam,
