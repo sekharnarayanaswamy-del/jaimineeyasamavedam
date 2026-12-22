@@ -86,11 +86,16 @@ def escape_and_wrap(text: str, lang: str, plain_bookmark: bool = False) -> str:
 
 def format_inline(text: str, lang: str, in_table: bool = False, plain_bookmark: bool = False) -> str:
     """Convert inline markdown (**bold**, *italic*, `code`, [label](url)) into LaTeX."""
+    anchors = []
+    def _save_anchor(m_anc):
+        anchors.append(m_anc.group(1).strip())
+        return f"@@HYPERTARGET_{len(anchors)-1}@@"
+    text = re.sub(r'<a\s+(?:id|name)="([^"]+)"\s*>\s*</a>', _save_anchor, text, flags=re.IGNORECASE)
     text = re.sub(r"</?[^>]+>", "", text)
 
     pattern = re.compile(
         r"(`[^`]+`)"
-        r"|(\[[^\]]+\]\([^)]+\))"
+        r"|(\[(?:\[[^\]]*\]|[^\]])+\]\([^)]+\))"
         r"|(\*\*\*(?:(?!\*\*\*).)+\*\*\*)"
         r"|(\*\*(?:(?!\*\*).)+\*\*)"
         r"|(\*[^*]+\*)"
@@ -114,15 +119,26 @@ def format_inline(text: str, lang: str, in_table: bool = False, plain_bookmark: 
                 else:
                     out_parts.append(r"{\devafont " + esc + r"}")
             else:
-                esc_tt = escape_tex(inner).replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}")
-                out_parts.append(r"{\small\ttfamily " + esc_tt + r"}")
+                is_code_token = bool(
+                    re.search(
+                        r"(?:\\|^--|^U\+[0-9A-Fa-f]+|/|_|::|[{}()\[\]=<>]|\.(?:py|md|ttf|org|in|pdf|tex|txt|html|csv|yaml|json)\b)",
+                        inner,
+                        re.IGNORECASE,
+                    )
+                )
+                if not is_code_token and re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]", inner):
+                    out_parts.append(r"\textit{" + escape_and_wrap(inner, lang, plain_bookmark) + r"}")
+                else:
+                    out_parts.append(escape_and_wrap(inner, lang, plain_bookmark))
         elif tok.startswith("[") and "](" in tok:
-            m_link = re.match(r"^\[([^\]]+)\]\(([^)]+)\)$", tok)
+            m_link = re.match(r"^\[((?:\[[^\]]*\]|[^\]])+)\]\(([^)]+)\)$", tok)
             if m_link:
                 lbl, url = m_link.group(1), m_link.group(2)
                 lbl_tex = format_inline(lbl, lang, in_table=in_table, plain_bookmark=plain_bookmark)
                 if not plain_bookmark and url.startswith("http"):
                     out_parts.append(r"\href{" + escape_tex(url) + r"}{" + lbl_tex + r"}")
+                elif not plain_bookmark and url.startswith("#"):
+                    out_parts.append(r"\hyperlink{" + escape_tex(url[1:]) + r"}{" + lbl_tex + r"}")
                 else:
                     out_parts.append(lbl_tex)
             else:
@@ -160,6 +176,10 @@ def format_inline(text: str, lang: str, in_table: bool = False, plain_bookmark: 
     res = "".join(out_parts)
     if not plain_bookmark:
         res = res.replace("→", r"$\rightarrow$")
+    for idx_a, aid in enumerate(anchors):
+        tok_a = f"@@HYPERTARGET_{idx_a}@@"
+        rep_a = "" if plain_bookmark else rf"\phantomsection\hypertarget{{{escape_tex(aid)}}}{{}}"
+        res = res.replace(escape_tex(tok_a), rep_a).replace(tok_a, rep_a)
     return res
 
 
@@ -169,6 +189,8 @@ def get_table_col_specs(headers: list[str], is_book: bool) -> str:
     # With \tabcolsep=4pt, n columns consume ~2.8mm * n in padding + rules.
     if n == 4 and ("Anatomical" in headers[2] or "शारीरिक" in headers[2]):
         return r"r p{34mm} p{72mm} p{36mm}" if not is_book else r"r p{28mm} p{56mm} p{30mm}"
+    if n == 4 and ("Hand Gesture" in headers[3] or "हस्त-चेष्टा" in headers[3]):
+        return r"r c p{40mm} p{86mm}" if not is_book else r"r c p{32mm} p{66mm}"
     if n == 5:  # Group 1-5 Svara tables (col 4 wraps long 'Compound (...)' cleanly)
         return r"r c p{44mm} >{\centering\arraybackslash}p{22mm} p{58mm}" if not is_book else r"r c p{36mm} >{\centering\arraybackslash}p{18mm} p{44mm}"
     if n == 4 and ("Accent" in headers[1] or "स्वर-चिह्न" in headers[1]):
@@ -177,6 +199,55 @@ def get_table_col_specs(headers: list[str], is_book: bool) -> str:
         return r"p{44mm} c r p{70mm}" if not is_book else r"p{36mm} c r p{56mm}"
     w = int((152 if not is_book else 124) / n)
     return " ".join([f"p{{{w}mm}}"] * n)
+
+
+def resolve_latex_image_path(img_abs: Path) -> Path:
+    """For .svg images, convert to a crisp vector .pdf via headless Chrome for LuaLaTeX."""
+    if img_abs.suffix.lower() != ".svg":
+        return img_abs
+    pdf_out = img_abs.with_suffix(".pdf")
+    if pdf_out.exists() and pdf_out.stat().st_mtime >= img_abs.stat().st_mtime:
+        return pdf_out
+    chrome_exe = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    if chrome_exe.exists():
+        try:
+            import tempfile, pymupdf
+            with tempfile.TemporaryDirectory() as td:
+                html_file = Path(td) / "wrap.html"
+                raw_pdf = Path(td) / "raw.pdf"
+                html_file.write_text(
+                    "<!DOCTYPE html><html><head><style>"
+                    "@page { size: 13.3333in 7.9167in; margin: 0; }"
+                    "html, body { margin: 0; padding: 0; width: 1280px; height: 760px; overflow: hidden; }"
+                    "img { display: block; width: 1280px; height: 760px; }"
+                    f"</style></head><body><img src='file:///{img_abs.as_posix()}'/></body></html>",
+                    encoding="utf-8",
+                )
+                subprocess.run(
+                    [
+                        str(chrome_exe),
+                        "--headless=new",
+                        "--disable-gpu",
+                        "--no-pdf-header-footer",
+                        f"--user-data-dir={Path(td) / 'prof'}",
+                        f"--print-to-pdf={raw_pdf}",
+                        f"file:///{html_file.as_posix()}",
+                    ],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                doc = pymupdf.open(raw_pdf)
+                out_doc = pymupdf.open()
+                out_doc.insert_pdf(doc, from_page=0, to_page=0)
+                out_doc.save(pdf_out)
+                out_doc.close()
+                doc.close()
+                return pdf_out
+        except Exception as e:
+            print(f"[WARNING] SVG->PDF conversion failed for {img_abs.name}: {e}")
+    png_fallback = img_abs.with_suffix(".png")
+    return png_fallback if png_fallback.exists() else img_abs
 
 
 def parse_markdown_to_latex(md_text: str, lang: str, is_book: bool, add_toc: bool = True) -> tuple[str, str]:
@@ -207,8 +278,28 @@ def parse_markdown_to_latex(md_text: str, lang: str, is_book: bool, add_toc: boo
             i += 1
             continue
 
+        if stripped in ("<!-- pagebreak -->", "[PAGEBREAK]", "\\clearpage", "\\newpage"):
+            target.append(r"\clearpage")
+            i += 1
+            continue
+
         if stripped.startswith("## 8.") or stripped.startswith("## ८."):
             target = bib_out
+
+        # Markdown image: ![caption](path)
+        m_img = re.match(r"^!\[(.*?)\]\((.*?)\)$", stripped)
+        if m_img:
+            cap_text, img_rel = m_img.group(1).strip(), m_img.group(2).strip()
+            img_abs = (DOCS_DIR / img_rel).resolve()
+            if img_abs.exists():
+                latex_img = resolve_latex_image_path(img_abs)
+                target.append(r"\begin{center}")
+                target.append(rf"\includegraphics[width=0.98\textwidth]{{{latex_img.as_posix()}}}")
+                if cap_text:
+                    target.append(r"\par\vspace{3pt}{\small\itshape " + format_inline(cap_text, lang) + r"}")
+                target.append(r"\end{center}")
+            i += 1
+            continue
 
         # Headings (use \texorpdfstring so PDF outlines are clean)
         if stripped.startswith("## "):
@@ -239,7 +330,7 @@ def parse_markdown_to_latex(md_text: str, lang: str, is_book: bool, add_toc: boo
         if stripped.startswith("#### "):
             heading = stripped[5:].strip()
             h_tex = format_inline(heading, lang)
-            target.append(r"\jsvprefacesubsubheading{" + h_tex + r"}")
+            target.append(r"\needspace{9\baselineskip}\jsvprefacesubsubheading{" + h_tex + r"}\nopagebreak")
             i += 1
             continue
 
@@ -273,7 +364,7 @@ def parse_markdown_to_latex(md_text: str, lang: str, is_book: bool, add_toc: boo
             col_spec = get_table_col_specs(header_cells, is_book)
             hdr_tex = " & ".join(r"\textbf{" + format_inline(h, lang, in_table=True) + r"}" for h in header_cells) + r" \\"
             cont_label = "Continued..." if lang == "en" else "क्रमशः..."
-            target.append(r"\begin{center}")
+            target.append(r"\par\nopagebreak\vspace{4pt}")
             target.append(r"{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.26}")
             target.append(r"\begin{longtable}{" + col_spec + r"}")
             target.append(r"\toprule")
@@ -291,7 +382,7 @@ def parse_markdown_to_latex(md_text: str, lang: str, is_book: bool, add_toc: boo
                     target.append(r"\arrayrulecolor{black!15}\midrule\arrayrulecolor{black}")
             target.append(r"\end{longtable}")
             target.append(r"}")
-            target.append(r"\end{center}")
+            target.append(r"\par\vspace{4pt}")
             continue
 
         # Lists
@@ -341,7 +432,7 @@ def parse_markdown_to_latex(md_text: str, lang: str, is_book: bool, add_toc: boo
         para_lines = []
         while i < n:
             cur = lines[i].strip()
-            if not cur or cur.startswith("#") or cur.startswith(">") or cur.startswith("|") or cur == "---" or re.match(r"^(\d+\.|\-)\s+", cur):
+            if not cur or cur.startswith("#") or cur.startswith(">") or cur.startswith("|") or cur == "---" or cur in ("<!-- pagebreak -->", "[PAGEBREAK]", "\\clearpage", "\\newpage") or re.match(r"^(\d+\.|\-)\s+", cur):
                 break
             para_lines.append(cur)
             i += 1
@@ -362,7 +453,7 @@ def parse_foreword_to_latex(md_text: str, lang: str = "en") -> str:
         if not stripped or stripped.startswith("# "):
             i += 1
             continue
-        if stripped in ("<!-- pagebreak -->", "\\clearpage", "\\newpage"):
+        if stripped in ("<!-- pagebreak -->", "[PAGEBREAK]", "\\clearpage", "\\newpage"):
             out.append(r"\clearpage")
             i += 1
             continue
@@ -383,7 +474,7 @@ def parse_foreword_to_latex(md_text: str, lang: str = "en") -> str:
         while i < n:
             raw = lines[i]
             cur = raw.strip()
-            if not cur or cur.startswith("#") or cur.startswith(">"):
+            if not cur or cur.startswith("#") or cur.startswith(">") or cur in ("<!-- pagebreak -->", "[PAGEBREAK]", "\\clearpage", "\\newpage"):
                 break
             has_br = raw.endswith("  ")
             para.append((cur, has_br))
@@ -438,7 +529,7 @@ def build_latex_document(front_tex: str, bib_tex: str, lang: str, is_book: bool)
 \newfontfamily\devafont[Scale=1.16, Script=Devanagari, Renderer=Harfbuzz, Path={FONTS_DIR}, BoldFont=AdishilaVedicBold.ttf]{{AdishilaVedic.ttf}}
 \newfontfamily\headerfont[Scale=1.12, Ligatures=TeX]{{Noto Serif}}
 \newcommand{{\contentsheading}}{{Contents}}
-\newcommand{{\pdftitletext}}{{Jaiminiya Samaveda Sangrahah — Preface (Draft)}}
+\newcommand{{\pdftitletext}}{{Jaiminīya Sāmaveda Saṅgrahaḥ — Preface (Draft)}}
 \newcommand{{\subtitlelabel}}{{Preface (Draft) · Two-Volume Edition}}
 \newcommand{{\publabel}}{{Published by Ārṣa Vidyā Vedapāṭhaśālā, Kodunthirapully, Palakkad, Kerala · 2026}}"""
     else:
@@ -449,7 +540,7 @@ def build_latex_document(front_tex: str, bib_tex: str, lang: str, is_book: bool)
 \newfontfamily\headerfont[Scale=1.05, Script=Devanagari, Renderer=Harfbuzz, Path={FONTS_DIR}]{{AdishilaVedicBold.ttf}}
 \newcommand{{\contentsheading}}{{अनुक्रमणिका}}
 \newcommand{{\pdftitletext}}{{जैमिनीय सामवेद संग्रहः — प्राक्कथन (प्रारूप)}}
-\newcommand{{\subtitlelabel}}{{प्राक्कथन (प्रारूप) · द्वि-खण्डीय संस्करण}}
+\newcommand{{\subtitlelabel}}{{प्रस्तावना (प्रारूप) · द्वि-खण्डीय संस्करण}}
 \newcommand{{\publabel}}{{प्रकाशकः — आर्ष विद्या वेदपाठशाला, कोडुन्तिरपुळ्ळि, पालक्काड्, केरळम् · २०२६}}"""
 
     vol_lines = (
@@ -466,6 +557,7 @@ def build_latex_document(front_tex: str, bib_tex: str, lang: str, is_book: bool)
     return rf"""{docclass}
 
 \usepackage{{fontspec}}
+\usepackage{{graphicx}}
 \usepackage{{etoolbox}}
 \usepackage[dvipsnames]{{xcolor}}
 \usepackage{{colortbl}}
@@ -482,6 +574,7 @@ def build_latex_document(front_tex: str, bib_tex: str, lang: str, is_book: bool)
 \usepackage{{bbding}}
 \usepackage[titles]{{tocloft}}
 \usepackage[stretch=15, shrink=15]{{microtype}}
+\raggedbottom
 
 % --- COLOR PALETTE (Matching Book Templates) ---
 \definecolor{{AccentBlue}}{{HTML}}{{1565C0}}
@@ -667,39 +760,160 @@ def compile_tex(tex_path: Path, pdf_dest: Path) -> bool:
     return True
 
 
+def generate_preface_html(md_text: str, lang: str, html_dest: Path, title_label: str) -> None:
+    """Render a Preface Markdown file to a standalone styled HTML page."""
+    import markdown as _md
+    clean_lines = [
+        ln for ln in md_text.splitlines()
+        if ln.strip() not in ("<!-- pagebreak -->", "[PAGEBREAK]", "\\clearpage", "\\newpage")
+    ]
+    body_html = _md.markdown("\n".join(clean_lines), extensions=["tables", "sane_lists"])
+    html_lang = "hi" if lang == "hi" else "en"
+    html_doc = f"""<!DOCTYPE html>
+<html lang="{html_lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title_label}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {{
+      --bg: #fdfaf3;
+      --surface: #ffffff;
+      --ink: #241e18;
+      --muted: #66584a;
+      --accent: #6b2d0c;
+      --swara: #c62828;
+      --border: #e2d5c1;
+      --callout-bg: #fdf6e7;
+    }}
+    body {{
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Crimson Pro", "Noto Serif Devanagari", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+    }}
+    main.container {{
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 6px 24px rgba(60, 35, 15, 0.06);
+    }}
+    h1, h2, h3, h4 {{
+      color: var(--accent);
+      margin-top: 1.6em;
+      margin-bottom: 0.5em;
+      line-height: 1.3;
+    }}
+    h1 {{ margin-top: 0; font-size: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; }}
+    h2 {{ font-size: 1.45rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }}
+    h3 {{ font-size: 1.18rem; }}
+    h4 {{ font-size: 1.05rem; color: var(--swara); }}
+    blockquote {{
+      margin: 1.2rem 0;
+      padding: 0.9rem 1.2rem;
+      background: var(--callout-bg);
+      border-left: 4px solid #b45309;
+      border-radius: 0 6px 6px 0;
+    }}
+    table {{
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0 1.4rem;
+      font-size: 0.95rem;
+    }}
+    th, td {{
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }}
+    thead th {{
+      border-top: 2px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      background: #faf3e4;
+      color: var(--accent);
+    }}
+    code {{
+      font-family: inherit;
+      font-style: italic;
+    }}
+    img {{
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.2rem auto;
+      border-radius: 6px;
+    }}
+    a {{ color: #1565c0; text-decoration: none; }}
+    a:hover {{ text-decoration: underline; }}
+    hr {{ border: none; border-top: 1px solid var(--border); margin: 1.8rem 0; }}
+    @media (max-width: 700px) {{
+      main.container {{ padding: 1.4rem 1.1rem; }}
+    }}
+  </style>
+</head>
+<body>
+  <main class="container">
+    {body_html}
+  </main>
+</body>
+</html>
+"""
+    html_dest.write_text(html_doc, encoding="utf-8")
+    print(f"[SUCCESS] {html_dest.relative_to(ROOT_DIR)} ({html_dest.stat().st_size:,} bytes)")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Build A4 and B5 Crown PDFs for the Preface")
-    parser.add_argument("--en-only", action="store_true", help="Build English PDFs only")
+    parser = argparse.ArgumentParser(description="Build A4 and B5 Crown PDFs (and HTMLs) for the Prefaces")
+    parser.add_argument("--en-only", action="store_true", help="Build English outputs only")
     args = parser.parse_args()
 
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     PARTIALS_DIR.mkdir(parents=True, exist_ok=True)
 
-    jobs = [
-        ("en", DOCS_DIR / "PREFACE_DRAFT_.md", False, DOCS_DIR / "PREFACE_DRAFT_A4.pdf", "PREFACE_DRAFT_A4.tex"),
-        ("en", DOCS_DIR / "PREFACE_DRAFT_.md", True, DOCS_DIR / "PREFACE_DRAFT_Book_B5_Crown.pdf", "PREFACE_DRAFT_Book_B5_Crown.tex"),
+    sources = [
+        ("en", DOCS_DIR / "PREFACE_DRAFT_Vol 1.md", DOCS_DIR / "PREFACE_DRAFT_Vol 1.html", "Preface (Draft) — Volume I", "Vol_1"),
+        ("en", DOCS_DIR / "PREFACE_DRAFT_Vol 2.md", DOCS_DIR / "PREFACE_DRAFT_Vol 2.html", "Preface (Draft) — Volume II", "Vol_2"),
     ]
     if not args.en_only:
-        jobs.extend([
-            ("hi", DOCS_DIR / "PREFACE_DRAFT_HI.md", False, DOCS_DIR / "PREFACE_DRAFT_HI_A4.pdf", "PREFACE_DRAFT_HI_A4.tex"),
-            ("hi", DOCS_DIR / "PREFACE_DRAFT_HI.md", True, DOCS_DIR / "PREFACE_DRAFT_HI_Book_B5_Crown.pdf", "PREFACE_DRAFT_HI_Book_B5_Crown.tex"),
+        sources.extend([
+            ("hi", DOCS_DIR / "PREFACE_DRAFT_Vol 1_HI.md", DOCS_DIR / "PREFACE_DRAFT_Vol 1_HI.html", "प्रस्तावना (प्रारूप) — प्रथम खण्ड", "Vol_1_HI"),
+            ("hi", DOCS_DIR / "PREFACE_DRAFT_Vol 2_HI.md", DOCS_DIR / "PREFACE_DRAFT_Vol 2_HI.html", "प्रस्तावना (प्रारूप) — द्वितीय खण्ड", "Vol_2_HI"),
         ])
 
     ok = True
-    for lang, md_path, is_book, pdf_dest, tex_name in jobs:
+    for lang, md_path, html_dest, html_title, tag in sources:
+        if not md_path.exists():
+            print(f"[WARNING] Missing markdown: {md_path}")
+            continue
         md_text = md_path.read_text(encoding="utf-8")
-        front_tex, bib_tex = parse_markdown_to_latex(md_text, lang, is_book)
+        generate_preface_html(md_text, lang, html_dest, html_title)
 
-        suffix = "b5_book" if is_book else "a4"
-        (PARTIALS_DIR / f"frontmatter_preface_{lang}_{suffix}.tex").write_text(front_tex, encoding="utf-8")
-        (PARTIALS_DIR / f"backmatter_bibliography_{lang}_{suffix}.tex").write_text(bib_tex, encoding="utf-8")
+        for is_book in (False, True):
+            suffix = "Book_B5_Crown" if is_book else "A4"
+            pdf_dest = DOCS_DIR / f"PREFACE_DRAFT_{tag}_{suffix}.pdf"
+            tex_name = f"PREFACE_DRAFT_{tag}_{suffix}.tex"
 
-        full_tex = build_latex_document(front_tex, bib_tex, lang, is_book)
-        tex_path = BUILD_DIR / tex_name
-        tex_path.write_text(full_tex, encoding="utf-8")
+            front_tex, bib_tex = parse_markdown_to_latex(md_text, lang, is_book)
+            part_sfx = "b5_book" if is_book else "a4"
+            (PARTIALS_DIR / f"frontmatter_preface_{tag}_{part_sfx}.tex").write_text(front_tex, encoding="utf-8")
+            (PARTIALS_DIR / f"backmatter_bibliography_{tag}_{part_sfx}.tex").write_text(bib_tex, encoding="utf-8")
 
-        if not compile_tex(tex_path, pdf_dest):
-            ok = False
+            full_tex = build_latex_document(front_tex, bib_tex, lang, is_book)
+            tex_path = BUILD_DIR / tex_name
+            tex_path.write_text(full_tex, encoding="utf-8")
+
+            if not compile_tex(tex_path, pdf_dest):
+                ok = False
 
     sys.exit(0 if ok else 1)
 

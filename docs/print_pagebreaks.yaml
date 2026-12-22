@@ -1,0 +1,32 @@
+# Repeatable PDF page breaks for print editions (Volume I & Volume II).
+# Edits here are preserved across every rebuild from master .txt files without
+# altering the canonical ASTs, HTML/website output, or Golden Baselines.
+#
+# Supported break lists (page break is inserted immediately BEFORE the target):
+#   before_sections:     "<supersection_key>_<section_key>" (globally unique)
+#                        e.g., "supersection_1_section_3"
+#   before_subsections:  "<supersection_key>_<section_key>_<subsection_key>" (globally unique)
+#                        e.g., "supersection_1_section_2_subsection_5"
+#   before_rik_ids:      Global Rik number(s), e.g., [105, 250] (note: in Samam
+#                        editions, multiple Samams sharing a Rik will each break)
+#
+# Scopes:
+#   all:                        Applied to every Devanagari PDF
+#   samhita_aranyakam:          Applied to Volume I (Samhita + Aranyakam)
+#   purvarchikam_uttararchikam: Applied to Volume II (Purvarchikam + Uttararchikam)
+#   samhita / aaranam / purvarchikam / uttararchikam: Individual corpora
+
+all:
+  before_sections: []
+  before_subsections: []
+  before_rik_ids: []
+
+samhita_aranyakam:
+  before_sections: []
+  before_subsections: []
+  before_rik_ids: []
+
+purvarchikam_uttararchikam:
+  before_sections: []
+  before_subsections: []
+  before_rik_ids: []

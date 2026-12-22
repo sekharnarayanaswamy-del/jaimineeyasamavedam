@@ -370,6 +370,7 @@ python scripts/build_combined_ast.py
   - **Vedic PUA Modifiers (`\swarafont`)**: `Scale=1.10` (**13.20 pt**), `JaimineeyaSwara.ttf`.
 - **Alternating Running Headers**: Configured via `fancyhdr` to display `[Supersection Name] — [Section Name] — [Page Number]`.
 - **Flowing Footnote Apparatus**: Configured via `\usepackage[perpage,para,bottom]{footmisc}` with tab separator (`\hskip 2.0em plus 1.0em minus 0.5em`), bottom anchoring, and elevated `\skip\footins` (24pt) to prevent collisions with subscript swaras.
+- **Repeatable Print Page Breaks**: Managed externally via [`docs/print_pagebreaks.yaml`](./print_pagebreaks.yaml) (`before_sections`, `before_subsections`, `before_rik_ids` passed through `src/render.py --pagebreaks-config`) for body text, and via `[PAGEBREAK]` / `<!-- pagebreak -->` in [`docs/FOREWORD.md`](./FOREWORD.md) and [`docs/PREFACE_DRAFT_.md`](./PREFACE_DRAFT_.md) for frontmatter. See [`FORMATTING_AND_TUNING_GUIDE.md`](./FORMATTING_AND_TUNING_GUIDE.md#e-repeatable-print-page-breaks-docsprint_pagebreaksyaml--frontmatter) for full details.
 
 ---
 

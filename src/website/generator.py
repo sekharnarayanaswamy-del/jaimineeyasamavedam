@@ -155,7 +155,7 @@ class WebsiteGenerator:
                 'devata': 'देवताः',
                 'chandas': 'छन्दांसि',
                 'anukramanika': 'अनुक्रमणिका',
-                'varnanukraman': 'वर्णानुक्रमण (Varnanukraman)',
+                'varnanukraman': 'वर्णानुक्रमण (Varṇānukramaṇa)',
                 'top_20': 'प्रमुखाः (Top 20)',
             }
         
@@ -499,7 +499,7 @@ class WebsiteGenerator:
                     </div>
                     <div class="stat-item">
                         <div class="stat-value">{total_kandahs}</div>
-                        <div class="stat-label">{L['kandah']} (Kandah)</div>
+                        <div class="stat-label">{L['kandah']} (Khaṇḍa)</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-value">{total_arsheyams}</div>
@@ -511,7 +511,7 @@ class WebsiteGenerator:
                     </div>""" if getattr(self, 'has_riks', True) else ""}
                     {f"""<div class="stat-item">
                         <div class="stat-value">{total_samas}</div>
-                        <div class="stat-label">{L['sama']} (Sama)</div>
+                        <div class="stat-label">{L['sama']} (Sāma)</div>
                     </div>""" if getattr(self, 'has_samams', True) else ""}
                 </div>
                 
@@ -573,7 +573,7 @@ class WebsiteGenerator:
             </div>
             <div class="search-input-container">
                 <input type="text" class="search-input" id="search-input" placeholder="Search (Malayalam, Devanagari, English, IAST)...">
-                <span class="search-hint">Search for Mantras, Rishis, Devatas, or Chandas</span>
+                <span class="search-hint">Search for Mantras, Ṛṣis, Devatās, or Chandas</span>
             </div>
             <div class="search-results" id="search-results"></div>
         </div>
@@ -706,13 +706,13 @@ class WebsiteGenerator:
         (self.output_dir / 'classification').mkdir(exist_ok=True)
         
         self._generate_anukramanika_page()
-        self._generate_index_page_generic("ऋषयः (Rishis)", self.rishi_index, "rishi.html", item_label="Rishis", show_top_20=True)
-        self._generate_index_page_generic("देवताः (Devatas)", self.devata_index, "devata.html", item_label="Devatas", show_top_20=True)
+        self._generate_index_page_generic("ऋषयः (Ṛṣis)", self.rishi_index, "rishi.html", item_label="Ṛṣis", show_top_20=True)
+        self._generate_index_page_generic("देवताः (Devatās)", self.devata_index, "devata.html", item_label="Devatās", show_top_20=True)
         self._generate_index_page_generic("छन्दांसि (Chandas)", self.chandas_index, "chandas.html", item_label="Chandas", show_top_20=True)
         if self.saman_rishi_index:
-            self._generate_index_page_generic("साम-ऋषयः (Sāmam Rishis)", self.saman_rishi_index, "saman-rishi.html", item_label="Sāmam Rishis", show_top_20=True)
+            self._generate_index_page_generic("साम-ऋषयः (Sāmam Ṛṣis)", self.saman_rishi_index, "saman-rishi.html", item_label="Sāmam Ṛṣis", show_top_20=True)
         if self.saman_devata_index:
-            self._generate_index_page_generic("साम-देवताः (Sāmam Devatas)", self.saman_devata_index, "saman-devata.html", item_label="Sāmam Devatas", show_top_20=True)
+            self._generate_index_page_generic("साम-देवताः (Sāmam Devatās)", self.saman_devata_index, "saman-devata.html", item_label="Sāmam Devatās", show_top_20=True)
         if self.saman_chandas_index:
             self._generate_index_page_generic("साम-छन्दांसि (Sāmam Chandas)", self.saman_chandas_index, "saman-chandas.html", item_label="Sāmam Chandas", show_top_20=True)
 
@@ -748,7 +748,7 @@ class WebsiteGenerator:
             </div>
             <div class="search-input-container">
                 <input type="text" class="search-input" id="search-input" placeholder="Search (Devanagari, English, IAST)...">
-                <span class="search-hint">Search for Mantras, Rishis, Devatas, or Chandas in Devanagari or English</span>
+                <span class="search-hint">Search for Mantras, Ṛṣis, Devatās, or Chandas in Devanāgarī or English</span>
             </div>
             <div class="search-results" id="search-results"></div>
         </div>
@@ -903,7 +903,7 @@ class WebsiteGenerator:
             </div>
             <div class="search-input-container">
                 <input type="text" class="search-input" id="search-input" placeholder="Search (Devanagari, English, IAST)...">
-                <span class="search-hint">Search for Mantras, Rishis, Devatas, or Chandas in Devanagari or English</span>
+                <span class="search-hint">Search for Mantras, Ṛṣis, Devatās, or Chandas in Devanāgarī or English</span>
             </div>
             <div class="search-results" id="search-results"></div>
         </div>
@@ -1289,8 +1289,8 @@ class WebsiteGenerator:
                                 <thead>
                                     <tr>
                                         <th>Global #</th>
-                                        <th>ऋषिः (Rishi)</th>
-                                        <th>देवता (Devata)</th>
+                                        <th>ऋषिः (Ṛṣi)</th>
+                                        <th>देवता (Devatā)</th>
                                         <th>छन्दः (Chandas)</th>
                                     </tr>
                                 </thead>
@@ -1415,7 +1415,7 @@ class WebsiteGenerator:
             </div>
             <div class="search-input-container">
                 <input type="text" class="search-input" id="search-input" placeholder="Search (Devanagari, English, IAST)...">
-                <span class="search-hint">Search for Mantras, Rishis, Devatas, or Chandas in Devanagari or English</span>
+                <span class="search-hint">Search for Mantras, Ṛṣis, Devatās, or Chandas in Devanāgarī or English</span>
             </div>
             <div class="search-results" id="search-results"></div>
         </div>
@@ -1520,7 +1520,7 @@ class WebsiteGenerator:
             "title_en": self.config['title_en'],
             "version": self.metadata["version"],
             "generated_at": self.generated_at,
-            "hierarchy": "Parva → Kandah → Sama",
+            "hierarchy": "Parva → Khaṇḍa → Sāma",
             "stats": {
                 "total_parvas": len(self.parvas),
                 "total_kandahs": sum(len(p.kandahs) for p in self.parvas),

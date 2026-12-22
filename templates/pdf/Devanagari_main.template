@@ -2,6 +2,7 @@
 
 % --- LANGUAGE & FONT SETUP ---
 \usepackage{fontspec}
+\usepackage{graphicx}
 \usepackage{polyglossia}
 \setdefaultlanguage{sanskrit}
 \usepackage{etoolbox}
@@ -101,7 +102,7 @@
 \usepackage{longtable}
 \usepackage{titlesec}
 \usepackage[titles]{tocloft}
-\BLOCK{ if preface_tex or bibliography_tex }
+\BLOCK{ if foreword_tex or preface_tex or bibliography_tex }
 \usepackage{colortbl}
 \usepackage{booktabs}
 \usepackage{array}
@@ -148,7 +149,7 @@
 }
 \BLOCK{ endif }
 \titleformat{\chapter}[block]{\normalfont\huge\bfseries\centering}{}{0pt}{\headerfont}
-\titlespacing*{\chapter}{0pt}{-27.5pt}{-4.7pt}
+\titlespacing*{\chapter}{0pt}{-44pt}{2pt}
 \titleformat{\section}[block]{\normalfont\Large\bfseries\centering}{}{0pt}{\headerfont}
 \titlespacing*{\section}{0pt}{0.0pt}{4pt}
 % --- CRITICAL: MICROTYPE FOR SPACING ---
@@ -410,7 +411,7 @@
         % Mangalam & Guruvandana from Cover page.docx
         \vspace*{0.5cm}
         {\fontsize{11pt}{15pt}\selectfont
-        ॥ श्री: ॥\\[0.3em]
+        ॥ श्रीः ॥\\[0.3em]
         ॥ श्रीमते जैमिन्याचार्याय नमः ॥\qquad ॥ श्री तलवकारगुरवे नमः ॥\\[0.3em]
         ॥ श्री गुरुभ्यो नमः ॥\par}
         
@@ -418,17 +419,21 @@
         
         % Title & Subtitle from Cover page.docx
         \BLOCK{ if doc_title_sa and ('संहितारण्य' in doc_title_sa or ('संहिता' in doc_title_sa and 'रण्य' in doc_title_sa)) }
-        {\fontsize{34pt}{42pt}\selectfont \textbf{जैमिनीयसामवेदः}\\[0.25em]\textbf{संहिता आरण्यकम् च}\par}
-        \vskip 0.6em
-        {\fontsize{20pt}{26pt}\selectfont \textbf{तलवकारशाखा-प्रकृति भाग:}\par}
+        {\fontsize{32pt}{40pt}\selectfont \textbf{जैमिनीयसामवेदसंग्रहः}\par}
+        \vskip 0.7em
+        {\fontsize{19pt}{25pt}\selectfont \textbf{तलवकारशाखा — प्रकृतिभागः}\par}
+        \vskip 0.5em
+        {\fontsize{19pt}{25pt}\selectfont \textbf{संपुटः १ — संहिता आरण्यकम् च}\par}
         \BLOCK{ elif doc_title_sa and ('आरण्यक' in doc_title_sa or 'आरण्य' in doc_title_sa) }
         {\fontsize{34pt}{42pt}\selectfont \textbf{जैमिनीयसामवेद-आरण्यकम्}\par}
         \vskip 0.6em
-        {\fontsize{20pt}{26pt}\selectfont \textbf{तलवकारशाखा-आरण्यक भाग:}\par}
+        {\fontsize{20pt}{26pt}\selectfont \textbf{तलवकारशाखा-आरण्यक भागः}\par}
         \BLOCK{ elif doc_title_sa and ('पूर्वार्चिक' in doc_title_sa and 'उत्तरार्चिक' in doc_title_sa) }
-        {\fontsize{34pt}{42pt}\selectfont \textbf{जैमिनीयसामवेदः}\\[0.25em]\textbf{ऋक् – पूर्वार्चिकम् उत्तरार्चिकम् च}\par}
-        \vskip 0.6em
-        {\fontsize{20pt}{26pt}\selectfont \textbf{तलवकारशाखा}\par}
+        {\fontsize{32pt}{40pt}\selectfont \textbf{जैमिनीयसामवेदसंग्रहः}\par}
+        \vskip 0.7em
+        {\fontsize{19pt}{25pt}\selectfont \textbf{तलवकारशाखा}\par}
+        \vskip 0.5em
+        {\fontsize{19pt}{25pt}\selectfont \textbf{संपुटः २ — पूर्वार्चिकम् उत्तरार्चिकम् च}\par}
         \BLOCK{ elif doc_title_sa and ('पूर्वार्चिक' in doc_title_sa or 'उत्तरार्चिक' in doc_title_sa) }
         {\fontsize{34pt}{42pt}\selectfont \textbf{\VAR{doc_title_sa}}\par}
         \vskip 0.6em
@@ -444,6 +449,12 @@
         \BLOCK{ endif }
         
         \vspace{\fill}
+        
+        % Editor from Cover page.docx
+        {\fontsize{17pt}{22pt}\selectfont
+        \textbf{सम्पादनम्}\\[0.3em]
+        शैलेष देशपाण्डे\par}
+        
         \vspace{\fill}
         
         % Publisher & Location & Year from Cover page.docx
@@ -451,7 +462,7 @@
         \textbf{प्रकाशकः}\\[0.4em]
         {\fontsize{14pt}{19pt}\selectfont आर्ष विद्या वेदपाठशाला, कोडुन्तिरपुळ्ळि}\\[0.25em]
         {\fontsize{14pt}{19pt}\selectfont पालक्काड्, केरळम्}\\[0.25em]
-        {\fontsize{14pt}{19pt}\selectfont २०२६}\par}
+        {\fontsize{14pt}{19pt}\selectfont २०२७}\par}
         
         \vspace*{0.5cm}
     \end{center}
@@ -510,8 +521,8 @@
 \BLOCK{ if foreword_tex }
 \clearpage
 \phantomsection
-\chapter*{\centering ॥ Foreword (पुरोवाक्) ॥}
-\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Foreword} (पुरोवाक्)}{Foreword}}
+\chapter*{\centering {\latinfont Foreword}}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Foreword}}{Foreword}}
 \markboth{Foreword}{Foreword}
 {\latinfont\let\devafont\prefacedevafont\let\ttfamily\prefacemono\setstretch{1.34}\setlength{\parskip}{0.48em}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=1200\emergencystretch=3em
 \VAR{foreword_tex}
@@ -520,8 +531,8 @@
 \BLOCK{ if preface_tex }
 \clearpage
 \phantomsection
-\chapter*{\centering ॥ Preface (प्राक्कथनम्) ॥}
-\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Preface} (प्राक्कथनम्)}{Preface}}
+\chapter*{\centering {\latinfont Preface}}
+\addcontentsline{toc}{chapter}{\texorpdfstring{{\latinfont Preface}}{Preface}}
 \markboth{Preface}{Preface}
 {\latinfont\let\devafont\prefacedevafont\let\ttfamily\prefacemono\setstretch{1.34}\setlength{\parskip}{0.48em}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=1200\emergencystretch=3em
 \VAR{preface_tex}
@@ -591,11 +602,13 @@
         \BLOCK{ if section_key != 'count' }
         
             \BLOCK{ if not ns_sec.first_section }
-            \BLOCK{ if flow_variant }
+            \BLOCK{ if flow_variant and not (pagebreaks and (key ~ '_' ~ section_key) in pagebreaks.sections) }
             \par\needspace{4\baselineskip}\vspace{1.2em plus 0.4em minus 0.2em}
             \BLOCK{ else }
             \clearpage
             \BLOCK{ endif }
+            \BLOCK{ elif pagebreaks and (key ~ '_' ~ section_key) in pagebreaks.sections }
+            \clearpage
             \BLOCK{ endif }
             \BLOCK{ set ns_sec.first_section = false }
 
@@ -627,6 +640,10 @@
             \BLOCK{ set ns = namespace(prev_rik_id=none, prev_rik_text=none, first_sub=true) }
             \BLOCK{ for subsection_key, subsection in section.subsections.items() }
                 % --- SUBSECTIONS (Mantras) ---
+                \BLOCK{ set full_sub_key = key ~ '_' ~ section_key ~ '_' ~ subsection_key }
+                \BLOCK{ if pagebreaks and (full_sub_key in pagebreaks.subsections or (subsection.rik_id is defined and (subsection.rik_id|string) in pagebreaks.rik_ids)) }
+                \clearpage
+                \BLOCK{ endif }
                 \BLOCK{ if not ns.first_sub and subsection.rik_id != ns.prev_rik_id and (not ns.prev_rik_text or subsection.rik_text != ns.prev_rik_text) and output_mode not in ('samam', 'samam_nometa', 'rik', 'rik_nometa') }
                 \par\nopagebreak[4]\vskip 0.40em plus 0.05em minus 0.05em\relax\nopagebreak[4]\centerline{\textcolor{black!35}{\rule{3.0cm}{0.35pt}}}\vskip 0.35em plus 0.05em minus 0.05em
                 \BLOCK{ endif }

@@ -72,6 +72,18 @@ Defined in [`templates/pdf/Devanagari_main.template`](file:///c:/Users/sekha/One
 | `\modGUnder` (MOD-G) | Lines 190–195 | `\raisebox{-0.18ex}[0pt][0pt]{\hspace{0.22em}\char"E003}` | Lower under-slash positioned at bottom-center of syllable. |
 | `\caretWithSwara` (MOD-B) | Lines 201–209 | `\raisebox{2.35ex}[0pt][0pt]` | Positions apex swara exactly on the horizontal swara line atop the caret. |
 
+### E. Repeatable Print Page Breaks (`docs/print_pagebreaks.yaml` & Frontmatter)
+Custom page breaks are kept **outside** the canonical `.txt` master files so they survive every rebuild without affecting ASTs, HTML/website output, or Golden Baselines:
+
+1. **Body Text (Volume I & Volume II) — [`docs/print_pagebreaks.yaml`](./print_pagebreaks.yaml):**
+   - Loaded automatically by `src/render.py` (`--pagebreaks-config`, defaulting to `docs/print_pagebreaks.yaml`) for Devanāgarī PDFs (`Devanagari_book.template` and `Devanagari_main.template`).
+   - Add entries under `all`, `samhita_aranyakam` (Volume I), `purvarchikam_uttararchikam` (Volume II), or individual corpus keys (`samhita`, `aaranam`, `purvarchikam`, `uttararchikam`):
+     - `before_sections`: Globally unique `"<supersection_key>_<section_key>"` (e.g., `"supersection_1_section_3"` — inserts `\clearpage` before that *Khaṇḍa*, even in `--flow` mode).
+     - `before_subsections`: Globally unique `"<supersection_key>_<section_key>_<subsection_key>"` (e.g., `"supersection_1_section_2_subsection_5"` — inserts `\clearpage` before that *SubSection*).
+     - `before_rik_ids`: List of `rik_id` numbers (e.g., `[105, 250]`). *(Note: in Sāmam editions, every Sāmam sharing that `rik_id` will break, so prefer `before_sections` / `before_subsections` for single-point breaks in Volume I.)*
+2. **Foreword & Preface — [`docs/FOREWORD.md`](./FOREWORD.md) & [`docs/PREFACE_DRAFT_.md`](./PREFACE_DRAFT_.md):**
+   - Insert `[PAGEBREAK]` or `<!-- pagebreak -->` (or `\clearpage` / `\newpage`) on its own line immediately before the heading or paragraph where the new page should start (`scripts/build_preface_pdfs.py` emits `\clearpage`).
+
 ---
 
 ## 2. Devanagari HTML (Web)

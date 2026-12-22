@@ -1,15 +1,15 @@
 {
   "corpus": "Rik",
   "edition": "1.03",
-  "engine_version": "v4.1.0+36b3a5e0-dirty",
-  "git_commit": "36b3a5e0",
-  "updated_at": "18-12-2026 21:22:46",
+  "engine_version": "v4.1.0+c9a533f2-dirty",
+  "git_commit": "c9a533f2",
+  "updated_at": "21-12-2026 10:48:40",
   "hashes": {
     "input_sha256": "910ab0774cbcfa7b57697858cb37d5aefaa94e05c2553bc1d4b810fb766732c5",
     "ast_sha256": "d68c03a8ea7188990bd5c0662b63eade6c4f7a88d04d407d9cd5dcda22d0d941",
     "canonical_sha256": "8eb9262eececceb8cea371e9287e55fc0c03d31d19d5ff59449f01e38f00daf7",
     "kpully_input_sha256": null,
-    "template_sha256": "745b3a0a9b32e10b15bfb895d780c3384836be6f8288e043ab46e1a548bcfa05"
+    "template_sha256": "7cf5ce9ca63a9ad33267487621071362b75840874e5411bf8d4379e03d6d6174"
   },
   "metrics": {
     "pathas": 10,
@@ -34,9 +34,9 @@
       "formats": [
         "pdf"
       ],
-      "input_ast_sha256": "3f315f1fa4c7d79f25c15e5706e18e1f053504005cdb8043a0fe5f794d69cacb",
-      "template_sha256": "745b3a0a9b32e10b15bfb895d780c3384836be6f8288e043ab46e1a548bcfa05",
-      "at": "18-12-2026 21:22:46"
+      "input_ast_sha256": "e3200f9e51a50a1cffd8becab19c16bd5279dd0a48fa14e45cf2be7fef73aad8",
+      "template_sha256": "7cf5ce9ca63a9ad33267487621071362b75840874e5411bf8d4379e03d6d6174",
+      "at": "21-12-2026 10:48:40"
     }
   }
 }

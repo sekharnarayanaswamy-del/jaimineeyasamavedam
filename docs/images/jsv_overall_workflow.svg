@@ -32,9 +32,9 @@
 
   <!-- Thogur Grantha Samhita PDF -->
   <rect x="48" y="166" width="246" height="74" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="171" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">Thogur Grantha Samhita PDF </text>
+  <text x="171" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">Thogur Grantha Saṃhitā PDF</text>
   <text x="171" y="207" text-anchor="middle" font-size="11.5" fill="#57534e">Custom non-Unicode "Krishna Vedic" font</text>
-  <text x="171" y="224" text-anchor="middle" font-size="11" fill="#92400e">Stacked Mantra + Swara rows</text>
+  <text x="171" y="224" text-anchor="middle" font-size="11" fill="#92400e">Stacked Mantra + Svara rows</text>
 
   <line x1="171" y1="240" x2="171" y2="266" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
 
@@ -44,7 +44,7 @@
   <text x="171" y="311" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">extract_pdf_text.py (pypdf)</text>
   <text x="171" y="326" text-anchor="middle" font-size="10.5" fill="#475569">Reads embedded font glyph codes directly</text>
   <text x="171" y="346" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">extract_textFromImage.py (OpenCV)</text>
-  <text x="171" y="362" text-anchor="middle" font-size="10.5" fill="#475569">cv2 bounding boxes align swara ↔ syllable</text>
+  <text x="171" y="362" text-anchor="middle" font-size="10.5" fill="#475569">cv2 bounding boxes align svara ↔ syllable</text>
   
 
   <line x1="171" y1="384" x2="171" y2="410" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
@@ -107,7 +107,7 @@
   <text x="499" y="473" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Led by Brahmaśrī Śaileśa Deśpāṇḍe</text>
   <text x="499" y="492" text-anchor="middle" font-size="10.5" fill="#334155">• Collation against Thogur &amp; Kodunthirapully</text>
   <text x="499" y="508" text-anchor="middle" font-size="10.5" fill="#334155">• Pāṭhabheda footnotes </text>
-  <text x="499" y="524" text-anchor="middle" font-size="10.5" fill="#334155">• Swara, sandhi &amp; stobha verification</text>
+  <text x="499" y="524" text-anchor="middle" font-size="10.5" fill="#334155">• Svara, sandhi &amp; stobha verification</text>
   <text x="499" y="540" text-anchor="middle" font-size="10.5" fill="#334155">• JSV–KSV RDC Excel reconciliation</text>
   <text x="499" y="562" text-anchor="middle" font-size="9.3" font-weight="600" fill="#4338ca">(src/generate_json.py --input-mode correction · DEFAULT)</text>
 
@@ -164,7 +164,7 @@
 
   <!-- Swara & Sandhi -->
   <rect x="704" y="592" width="236" height="116" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
-  <text x="822" y="614" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">4. Swara &amp; Sandhi Quality Gates</text>
+  <text x="822" y="614" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">4. Svara &amp; Sandhi Quality Gates</text>
   <text x="822" y="633" text-anchor="middle" font-size="9.8" fill="#064e3b">• Combining-mark order normalization in Ṛk</text>
   <text x="822" y="652" text-anchor="middle" font-size="10.5" fill="#064e3b">• Pāṇinian sandhi audit reports</text>
   <text x="822" y="671" text-anchor="middle" font-size="10.5" fill="#064e3b">• 3-tier version manifest tracking</text>
